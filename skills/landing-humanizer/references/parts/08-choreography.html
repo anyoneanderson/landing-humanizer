@@ -1,0 +1,938 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>パーツ 8／8｜開幕イントロ・動画連動・パララックス演出 9型（X01–X09） | landing-humanizer</title>
+  <meta name="description" content="開幕スプリットシャッター、背面動画＋グラデーション筆跡キャッチ同時描画と光学ブラー溶解、静止ゴシックの隣で枠を突き破る手書き1語ストローク、行せり上がりと黒帯テープワイプ、白余白の額縁アイリス展開、50/50粘着メディア切替と段階フォーカス索引、正負逆位相の多層静中動スキャッター、単一動画を共有する移動ポリゴン窓、2段映像ヒーローと本編引き上げ型カーテンフッター" />
+  <meta name="lh-hashtags" content="#brand-site #service-site #btob #photo-heavy #video-loop #scroll-choreography #immersive-hero #dark-precision" />
+  <!--
+    Parts catalog 8/8: opening intro, dual video+calligraphy & frame-breaking word, sticky scroll choreography,
+    multi-depth parallax scatter with Living-Still videos, polygon shard windows, and dual-video hero + curtain footer (X01-X09).
+    Fictional studio: KAGAMI SYSTEMS STUDIO (鏡設計室).
+    Every part runs on zero external libraries (pure HTML/CSS/JS), pauses videos out of view, settles cleanly under
+    prefers-reduced-motion: reduce, and passes landing-humanizer-check.mjs --catalog-part with FAIL 0 / WARN 0 across all 10 token sets.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* TOKENS:BEGIN linear-obsidian */
+    :root {
+      /* Typefaces */
+      --lp-font-display: "Inter", "Noto Sans JP", -apple-system, sans-serif;
+      --lp-font-sans: "Inter", "Noto Sans JP", -apple-system, sans-serif;
+      --lp-font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+      /* Type scale */
+      --lp-text-xs: 12px;
+      --lp-text-sm: 14px;
+      --lp-text-base: 16px;
+      --lp-text-lg: 18px;
+      --lp-text-xl: 22px;
+      --lp-text-2xl: clamp(24px, 2.6vw, 32px);
+      --lp-text-3xl: clamp(30px, 3.8vw, 44px);
+      --lp-text-hero: clamp(38px, 5vw, 62px);
+
+      /* Leading, tracking and display weight */
+      --lp-leading-display: 1.12;
+      --lp-leading-heading: 1.32;
+      --lp-leading-body: 1.75;
+      --lp-tracking-display: -0.028em;
+      --lp-tracking-body: 0.02em;
+      --lp-weight-display: 600;
+
+      /* Surfaces */
+      --lp-bg: #08090A;
+      --lp-bg-alt: #0F1114;
+      --lp-surface: #14161A;
+      --lp-surface-elevated: #1B1E24;
+      --lp-hero-scrim: linear-gradient(90deg, rgb(8 9 10 / 0.86) 0%, rgb(8 9 10 / 0.48) 55%, rgb(8 9 10 / 0.16) 100%);
+      --lp-glass-bg: rgb(8 9 10 / 0.82);
+
+      /* Ink */
+      --lp-ink: #F7F8F8;
+      --lp-ink-secondary: #A1A7B3;
+      --lp-ink-muted: #787F8C;
+      --lp-ink-on-accent: #FFFFFF;
+      --lp-ink-on-media: #F7F8F8;
+
+      /* Lines */
+      --lp-border: #23262E;
+      --lp-border-strong: #343946;
+      --lp-hairline: rgb(255 255 255 / 0.08);
+
+      /* Brand knobs (override these first for a client brand) */
+      --brand-accent: #5E6AD2;
+      --brand-accent-hover: #717CE0;
+      --brand-accent-subtle: rgb(94 106 210 / 0.16);
+      --brand-secondary: #E2E4E9;
+
+      /* States, badges and focus */
+      --lp-ok: #34D399;
+      --lp-ok-subtle: rgb(52 211 153 / 0.14);
+      --lp-warn: #FBBF24;
+      --lp-warn-subtle: rgb(251 191 36 / 0.14);
+      --lp-badge-bg: rgb(255 255 255 / 0.06);
+      --lp-focus-ring: rgb(94 106 210 / 0.4);
+
+      /* Layout */
+      --lp-container: 1200px;
+      --lp-section-py: clamp(72px, 8vw, 112px);
+      --lp-grid-gap: clamp(20px, 2.4vw, 32px);
+
+      /* Corners */
+      --lp-radius-sm: 6px;
+      --lp-radius-md: 8px;
+      --lp-radius-lg: 12px;
+      --lp-radius-pill: 9999px;
+
+      /* Depth */
+      --lp-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+      --lp-shadow-elevated: 0 16px 40px rgb(0 0 0 / 0.45);
+
+      /* Motion */
+      --lp-ease-ui: cubic-bezier(0.33, 1, 0.68, 1);
+      --lp-ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+      --lp-dur-ui: 160ms;
+      --lp-dur-reveal: 500ms;
+    }
+    /* TOKENS:END */
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; background: var(--lp-bg); color: var(--lp-ink);
+      font-family: var(--lp-font-sans); font-size: var(--lp-text-base);
+      line-height: var(--lp-leading-body); letter-spacing: var(--lp-tracking-body);
+      line-break: strict; -webkit-font-smoothing: antialiased;
+    }
+    img, video { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; }
+    h1, h2, h3 {
+      margin: 0; font-family: var(--lp-font-display); font-weight: var(--lp-weight-display);
+      line-height: var(--lp-leading-heading); letter-spacing: var(--lp-tracking-display);
+      font-feature-settings: "palt" 1; word-break: auto-phrase; text-wrap: balance;
+    }
+    p { margin: 0; text-wrap: pretty; }
+    ul, ol { margin: 0; padding: 0; list-style: none; }
+    .ib { display: inline-block; }
+    .tnum { font-variant-numeric: tabular-nums; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .container { width: min(100% - 32px, var(--lp-container)); margin-inline: auto; }
+    :focus-visible { outline: 3px solid var(--lp-focus-ring); outline-offset: 2px; }
+
+    .cat-head { padding: 20px 0; border-bottom: 1px solid var(--lp-border); }
+    .cat-head__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+    .cat-head__title { font: 500 var(--lp-text-sm)/1.4 var(--lp-font-mono); color: var(--lp-ink-muted); letter-spacing: 0.02em; }
+    .part { position: relative; padding-block: var(--lp-section-py); border-bottom: 1px solid var(--lp-border); }
+    .part-id {
+      position: absolute; top: 14px; left: 16px; z-index: 25; margin: 0;
+      font: 500 var(--lp-text-xs)/1.2 var(--lp-font-mono); letter-spacing: 0.04em; color: var(--lp-ink-muted);
+    }
+    .part-id code { margin-right: 6px; color: var(--brand-accent); font: inherit; font-weight: 600; }
+
+    .x-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 40px; padding: 0 18px; border: 1px solid var(--lp-border-strong); border-radius: var(--lp-radius-pill);
+      background: color-mix(in srgb, var(--lp-surface) 88%, transparent); color: var(--lp-ink);
+      font: 500 var(--lp-text-xs)/1 var(--lp-font-sans); letter-spacing: 0.04em; cursor: pointer;
+      transition: background-color var(--lp-dur-ui) var(--lp-ease-ui), border-color var(--lp-dur-ui) var(--lp-ease-ui);
+    }
+    .x-btn:hover { background: var(--lp-surface-elevated); border-color: var(--lp-ink); }
+    .x-btn svg { width: 13px; height: 13px; fill: currentColor; }
+
+    /* ---------- X01 split-shutter opening intro ---------- */
+    .x01 { padding-block: 0; }
+    .x01-stage {
+      position: relative; min-height: clamp(500px, 68vh, 700px); overflow: hidden;
+      display: flex; align-items: flex-end; background: var(--lp-bg-alt);
+    }
+    .x01-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.045); transition: transform 1.15s cubic-bezier(0.16, 1, 0.3, 1); }
+    .x01-stage.is-open .x01-media { transform: scale(1); }
+    .x01-scrim { position: absolute; inset: 0; background: var(--lp-hero-scrim); }
+    .x01-content {
+      position: relative; z-index: 4; width: min(100% - 48px, var(--lp-container)); margin-inline: auto;
+      padding-block: clamp(36px, 5vw, 64px);
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 32px;
+      color: var(--lp-ink-on-media);
+    }
+    .x01-content h2 { max-width: 16em; font-size: clamp(28px, 3.8vw, 48px); line-height: 1.16; letter-spacing: -0.02em; }
+    .x01-curtain { position: absolute; inset: 0; z-index: 15; pointer-events: none; display: grid; grid-template-rows: 1fr 1fr; }
+    .x01-stage.is-playing .x01-curtain { pointer-events: auto; }
+    .x01-panel { background: var(--lp-bg); transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1); }
+    .x01-panel--top { border-bottom: 1px solid var(--lp-border); }
+    .x01-panel--bot { border-top: 1px solid var(--lp-border); }
+    .x01-stage.is-open .x01-panel--top { transform: translateY(-100%); }
+    .x01-stage.is-open .x01-panel--bot { transform: translateY(100%); }
+    .x01-crest {
+      position: absolute; inset: 0; z-index: 16; display: grid; place-items: center; pointer-events: none;
+      color: var(--lp-ink); transition: opacity 0.35s var(--lp-ease-ui);
+    }
+    .x01-stage.is-open .x01-crest { opacity: 0; }
+    .x01-crest-inner { display: grid; justify-items: center; gap: 16px; width: min(340px, 78%); }
+    .x01-wordmark { font: 600 var(--lp-text-sm)/1 var(--lp-font-display); letter-spacing: 0.28em; }
+    .x01-seam { width: 100%; height: 1.5px; background: var(--brand-accent); transform: scaleX(0); transform-origin: center; transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1); }
+    .x01-stage.is-seam .x01-seam { transform: scaleX(1); }
+    .x01-skip {
+      position: absolute; top: 18px; right: 20px; z-index: 20;
+      min-height: 36px; padding: 0 16px; border: 1px solid var(--lp-border-strong);
+      border-radius: var(--lp-radius-pill); background: var(--lp-surface); color: var(--lp-ink);
+      font: 500 var(--lp-text-xs)/1 var(--lp-font-sans); letter-spacing: 0.06em; cursor: pointer;
+    }
+    .x01-stage.is-open .x01-skip { opacity: 0; pointer-events: none; }
+
+    /* ---------- X02 dual video + gradient calligraphy catch draw & scroll optical blur-dissolve ---------- */
+    .x02 { padding-block: 0; --x02-melt: 0; }
+    .x02-track { position: relative; min-height: 158vh; }
+    .x02-sticky {
+      position: sticky; top: 0; height: 100vh; min-height: 540px; overflow: hidden;
+      display: flex; align-items: flex-end;
+      background: radial-gradient(circle at 78% 22%, color-mix(in srgb, var(--brand-accent) 44%, var(--lp-bg)), var(--lp-bg) 76%);
+    }
+    .x02-video {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      filter: blur(calc(var(--x02-melt) * 28px));
+      opacity: calc(1 - var(--x02-melt) * 0.88);
+      transform: scale(calc(1 + var(--x02-melt) * 0.04));
+      transition: filter 100ms linear, opacity 100ms linear;
+    }
+    .x02.is-melting .x02-video { transition: filter 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1); }
+    .x02-scrim { position: absolute; inset: 0; background: var(--lp-hero-scrim); }
+    .x02-overlay {
+      position: relative; z-index: 4; width: min(100% - 48px, var(--lp-container)); margin-inline: auto;
+      padding: clamp(36px, 5vw, 64px) 0 clamp(92px, 8vw, 116px); display: grid; gap: 18px; color: var(--lp-ink-on-media);
+    }
+    .x02-callig { width: min(100%, 760px); height: auto; overflow: visible; }
+    .x02-stop-1 { stop-color: var(--lp-ok); }
+    .x02-stop-2 { stop-color: var(--brand-accent-hover); }
+    .x02-stop-3 { stop-color: var(--brand-accent); }
+    .x02-stroke-grad, .x02-stroke-settle {
+      fill: none; stroke-width: 4.2; stroke-linecap: round; stroke-linejoin: round;
+      stroke-dasharray: 1; stroke-dashoffset: 1; transition: none;
+    }
+    .x02-stroke-grad { stroke: url(#x02-ocean-grad); }
+    .x02-stroke-settle { stroke: var(--lp-ink-on-media); opacity: 0; }
+    .x02.is-drawn .x02-stroke-grad {
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 1.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .x02.is-drawn .x02-stroke-grad--2 { transition-delay: 0.42s; }
+    .x02.is-drawn .x02-stroke-grad--3 { transition-delay: 0.82s; }
+    .x02.is-drawn .x02-stroke-settle {
+      stroke-dashoffset: 0; opacity: 1;
+      transition: stroke-dashoffset 1.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease 1.15s;
+    }
+    .x02.is-drawn .x02-stroke-settle--2 { transition-delay: 0.42s, 1.35s; }
+    .x02.is-drawn .x02-stroke-settle--3 { transition-delay: 0.82s, 1.55s; }
+    .x02-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px; }
+    .x02-foot h2 { font-size: var(--lp-text-2xl); }
+    .x02-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* ---------- X03 "REWRITE the Rule!" — motionless geometric sans + 1px frame broken by live handwritten SVG word ---------- */
+    .x03 { background: radial-gradient(circle at 82% 24%, color-mix(in srgb, var(--brand-accent) 26%, var(--lp-bg-alt)), var(--lp-bg) 72%); }
+    .x03-grid {
+      display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: clamp(32px, 5vw, 72px); align-items: center;
+    }
+    .x03-lockup { display: grid; gap: 4px; color: var(--lp-ink); }
+    .x03-sans {
+      font-family: var(--lp-font-display); font-size: clamp(48px, 6.8vw, 92px); font-weight: 700;
+      line-height: 1.02; letter-spacing: -0.035em;
+    }
+    .x03-row2 { display: flex; align-items: center; gap: clamp(14px, 2vw, 26px); flex-wrap: nowrap; }
+    .x03-frame-wrap { position: relative; width: clamp(230px, 30vw, 390px); height: clamp(86px, 11vw, 136px); flex: none; }
+    .x03-frame-svg { position: absolute; inset: -16% -8%; width: 116%; height: 132%; overflow: visible; }
+    .x03-box {
+      fill: none; stroke: currentColor; stroke-opacity: 0.24; stroke-width: 1.6;
+    }
+    .x03-script {
+      fill: none; stroke: var(--brand-accent); stroke-width: 5.2;
+      stroke-linecap: round; stroke-linejoin: round;
+      stroke-dasharray: 1; stroke-dashoffset: 1; transition: none;
+    }
+    .x03.is-written .x03-script--1 { stroke-dashoffset: 0; transition: stroke-dashoffset 0.34s cubic-bezier(0.47, 0, 0.745, 0.715) 0.08s; }
+    .x03.is-written .x03-script--2 { stroke-dashoffset: 0; transition: stroke-dashoffset 0.24s cubic-bezier(0.47, 0, 0.745, 0.715) 0.32s; }
+    .x03.is-written .x03-script--3 { stroke-dashoffset: 0; transition: stroke-dashoffset 0.72s cubic-bezier(0.25, 1, 0.5, 1) 0.48s; }
+    .x03.is-written .x03-script--4 { stroke-dashoffset: 0; transition: stroke-dashoffset 0.22s cubic-bezier(0.47, 0, 0.745, 0.715) 1.12s; }
+    .x03.is-written .x03-script--5 { stroke-dashoffset: 0; transition: stroke-dashoffset 0.14s ease-out 1.32s; }
+    .x03-side { display: grid; gap: 22px; justify-items: start; }
+    .x03-side h2 { font-size: var(--lp-text-3xl); }
+    .x03-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+    /* ---------- X04 baseline-masked line riser + Kaonavi horizontal tape-wipe bands ---------- */
+    .x04 { background: var(--lp-bg); }
+    .x04-wrap { display: grid; gap: clamp(28px, 4vw, 44px); }
+    .x04-rule {
+      width: 100%; height: 1px; background: var(--lp-border-strong);
+      transform: scaleX(0); transform-origin: left; transition: none;
+    }
+    .x04.is-risen .x04-rule { transform: scaleX(1); transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1); }
+    .x04-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 40px; }
+    .x04-lines { font-size: clamp(30px, 4.5vw, 58px); line-height: 1.22; letter-spacing: -0.025em; }
+    .x04-mask { display: block; overflow: hidden; padding-block: 0.06em 0.14em; margin-block: -0.06em; }
+    .x04-line { display: block; transform: translateY(115%); opacity: 0; transition: none; }
+    .x04.is-risen .x04-line {
+      transform: translateY(0%); opacity: 1;
+      transition: transform 0.86s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.38s ease-out;
+    }
+    .x04.is-risen .x04-mask:nth-child(2) .x04-line { transition-delay: 140ms; }
+    .x04.is-risen .x04-mask:nth-child(3) .x04-line { transition-delay: 280ms; }
+    .x04-tapes { display: grid; justify-items: start; gap: 10px; }
+    .x04-tape {
+      display: inline-block; padding: 8px 18px; background: var(--lp-ink); color: var(--lp-bg);
+      font: 600 var(--lp-text-sm)/1.4 var(--lp-font-sans); letter-spacing: 0.04em;
+      clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); transition: none;
+    }
+    .x04.is-risen .x04-tape {
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+      transition: clip-path 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.34s;
+    }
+    .x04.is-risen .x04-tape:nth-child(2) { transition-delay: 0.5s; }
+
+    /* ---------- X05 VENUS PLANET / Goodpatch scroll-linked framed Living-Still break -> full-bleed ---------- */
+    .x05 { padding-block: 0; --x05-p: 0; }
+    .x05-track { position: relative; min-height: 155vh; }
+    .x05-sticky {
+      position: sticky; top: 0; height: 100vh; min-height: 540px; overflow: hidden;
+      display: grid; place-items: center; background: var(--lp-bg-alt);
+    }
+    .x05-aperture {
+      position: absolute; inset: 0;
+      clip-path: inset(
+        calc((1 - var(--x05-p)) * 16%)
+        calc((1 - var(--x05-p)) * 20%)
+        calc((1 - var(--x05-p)) * 16%)
+        calc((1 - var(--x05-p)) * 20%)
+        round calc((1 - var(--x05-p)) * 12px)
+      );
+      transition: clip-path 110ms linear;
+    }
+    .x05.is-toggling .x05-aperture { transition: clip-path 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+    .x05-aperture video { width: 100%; height: 100%; object-fit: cover; }
+    .x05-aperture::after { content: ""; position: absolute; inset: 0; background: var(--lp-hero-scrim); opacity: calc(0.22 + var(--x05-p) * 0.72); }
+    .x05-overlay {
+      position: relative; z-index: 4; width: min(100% - 48px, var(--lp-container));
+      align-self: end; padding-bottom: clamp(92px, 8vw, 116px);
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 32px;
+      color: var(--lp-ink-on-media);
+    }
+    .x05-overlay h2 { font-size: var(--lp-text-3xl); max-width: 15em; }
+    .x05-meter { display: inline-flex; align-items: center; gap: 10px; font: 500 var(--lp-text-xs)/1 var(--lp-font-mono); letter-spacing: 0.08em; }
+
+    /* ---------- X06 New Balance / STYLEM / BONX 50/50 sticky media stage & focus-attenuated index ---------- */
+    .x06 { background: var(--lp-bg); }
+    .x06-grid {
+      display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: clamp(32px, 5vw, 76px); align-items: start;
+    }
+    .x06-stage {
+      position: sticky; top: 96px; aspect-ratio: 4 / 3; overflow: hidden;
+      border-radius: var(--lp-radius-md); border: 1px solid var(--lp-border); background: var(--lp-surface);
+    }
+    .x06-plate {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      clip-path: inset(100% 0 0 0); transition: clip-path 0.68s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .x06-plate.is-active { clip-path: inset(0 0 0 0); }
+    .x06-list { display: grid; gap: clamp(48px, 7vw, 92px); padding-block: 24px 64px; }
+    .x06-item {
+      padding-top: 20px; border-top: 1px solid var(--lp-border);
+      opacity: 0.24; transition: opacity 0.35s var(--lp-ease-ui), border-color 0.35s var(--lp-ease-ui);
+      cursor: pointer;
+    }
+    .x06-item.is-focus { opacity: 1; border-top-color: var(--brand-accent); }
+    .x06-num { display: block; margin-bottom: 10px; font: 500 var(--lp-text-xs)/1 var(--lp-font-mono); letter-spacing: 0.12em; color: var(--brand-accent); }
+    .x06-item h3 { font-size: var(--lp-text-2xl); }
+
+    /* ---------- X07 Green & Home / Facilo counter-phase multi-depth scatter with Living-Still video slots ---------- */
+    .x07 { background: var(--lp-bg-alt); overflow: hidden; }
+    .x07-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 32px; margin-bottom: clamp(36px, 5vw, 60px); }
+    .x07-head h2 { font-size: var(--lp-text-3xl); }
+    .x07-field {
+      display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: clamp(16px, 2.2vw, 28px); align-items: center;
+    }
+    .x07-card { margin: 0; overflow: hidden; background: var(--lp-surface); will-change: transform; transition: transform 120ms linear; }
+    .x07-card img, .x07-card video { width: 100%; height: 100%; object-fit: cover; }
+    .x07-card--a { grid-column: 1 / span 5; aspect-ratio: 3 / 2; transform: translate3d(0, var(--x07-up, 0%), 0); }
+    .x07-card--b { grid-column: 7 / span 3; aspect-ratio: 3 / 4; transform: translate3d(0, var(--x07-dn, 0%), 0); }
+    .x07-card--c { grid-column: 10 / span 3; aspect-ratio: 4 / 5; margin-top: 36px; transform: translate3d(0, var(--x07-up, 0%), 0); }
+    .x07-card--d { grid-column: 2 / span 4; aspect-ratio: 4 / 3; transform: translate3d(0, var(--x07-dn, 0%), 0); }
+    .x07-card--e { grid-column: 7 / span 6; aspect-ratio: 16 / 10; transform: translate3d(0, var(--x07-up, 0%), 0); }
+
+    /* ---------- X08 Kaonavi "Window-Through-Paper" sticky polygon shard windows sharing one blob: video ---------- */
+    .x08 { padding-block: 0; --x08-p: 0; background: var(--lp-bg); overflow: hidden; }
+    .x08-stage { position: relative; min-height: clamp(540px, 76vh, 760px); display: grid; place-items: center; }
+    .x08-shard { position: absolute; inset: 0; pointer-events: none; transition: transform 120ms linear; }
+    .x08-shard--left {
+      clip-path: polygon(0 0, 44% 0, 22% 100%, 0 100%);
+      transform: translate3d(calc(var(--x08-p) * -14%), calc(var(--x08-p) * 8%), 0);
+    }
+    .x08-shard--right {
+      clip-path: polygon(68% 0, 100% 0, 100% 100%, 48% 100%);
+      transform: translate3d(calc(var(--x08-p) * 14%), calc(var(--x08-p) * -8%), 0);
+    }
+    .x08-shard--top {
+      clip-path: polygon(36% 0, 74% 0, 56% 34%);
+      transform: translate3d(0, calc(var(--x08-p) * -18%), 0);
+    }
+    .x08-shard video { width: 100%; height: 100%; object-fit: cover; opacity: 0.72; }
+    .x08-center {
+      position: relative; z-index: 4; display: grid; justify-items: center; gap: 18px;
+      padding: 28px 36px; border: 1px solid var(--lp-border); background: var(--lp-glass-bg);
+      -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); text-align: center;
+    }
+    .x08-center h2 { font-size: var(--lp-text-3xl); }
+
+    /* ---------- X09 entry-to-idle seamless dual-video stage + curtain-pull sticky footer reveal ---------- */
+    .x09 { padding-block: 0; border-bottom: 0; }
+    .x09-sheet { position: relative; z-index: 2; background: var(--lp-bg); box-shadow: 0 20px 48px rgb(0 0 0 / 0.45); }
+    .x09-stage {
+      position: relative; min-height: clamp(500px, 68vh, 720px); overflow: hidden;
+      display: flex; align-items: flex-end; background: var(--lp-bg-alt);
+    }
+    .x09-layer {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      transition: opacity 0.42s var(--lp-ease-ui), transform 2.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .x09-layer--idle { opacity: 0; }
+    .x09-stage[data-phase="entry"] .x09-layer--entry { opacity: 1; transform: scale(1.06); }
+    .x09-stage[data-phase="idle"] .x09-layer--entry { opacity: 0; transform: scale(1); }
+    .x09-stage[data-phase="idle"] .x09-layer--idle { opacity: 1; }
+    .x09-scrim { position: absolute; inset: 0; background: var(--lp-hero-scrim); }
+    .x09-bar {
+      position: relative; z-index: 4; width: min(100% - 48px, var(--lp-container)); margin-inline: auto;
+      padding: clamp(36px, 5vw, 64px) 0 clamp(64px, 6vw, 88px);
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 32px;
+      color: var(--lp-ink-on-media);
+    }
+    .x09-bar h2 { font-size: clamp(28px, 3.8vw, 48px); line-height: 1.16; letter-spacing: -0.02em; }
+    .x09-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .x09-state {
+      display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px;
+      border-radius: var(--lp-radius-pill); background: var(--lp-glass-bg); color: var(--lp-ink);
+      font: 500 var(--lp-text-xs)/1 var(--lp-font-mono); letter-spacing: 0.06em;
+    }
+    .x09-led { width: 7px; height: 7px; border-radius: 50%; background: var(--brand-accent); }
+    .x09-stage[data-phase="idle"] .x09-led { background: var(--lp-ok); }
+    .x09-curtain-colophon {
+      position: sticky; bottom: 0; z-index: 1;
+      padding: clamp(56px, 7vw, 92px) 0 clamp(96px, 9vw, 124px);
+      background: var(--lp-surface); color: var(--lp-ink); border-top: 1px solid var(--lp-border);
+    }
+    .x09-colophon-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 16px 32px; }
+    .x09-colophon-mark { font: 700 clamp(32px, 6vw, 76px)/1 var(--lp-font-display); letter-spacing: -0.03em; }
+    .x09-colophon-meta { font: 500 var(--lp-text-xs)/1.5 var(--lp-font-mono); color: var(--lp-ink-muted); letter-spacing: 0.08em; }
+
+    @media (width <= 860px) {
+      .x03-grid, .x06-grid { grid-template-columns: minmax(0, 1fr); }
+      .x06-stage { position: relative; top: 0; }
+      .x02-track, .x05-track { min-height: 120vh; }
+      .x07-field { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .x07-card--a, .x07-card--b, .x07-card--c, .x07-card--d, .x07-card--e { grid-column: auto; margin-top: 0; transform: none !important; }
+      .x07-card--e { grid-column: 1 / -1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
+      .x01-panel--top { transform: translateY(-100%) !important; }
+      .x01-panel--bot { transform: translateY(100%) !important; }
+      .x01-crest, .x01-skip { opacity: 0 !important; pointer-events: none !important; }
+      .x02-stroke-grad, .x02-stroke-settle, .x03-script { stroke-dashoffset: 0 !important; opacity: 1 !important; }
+      .x02-track, .x05-track { min-height: auto; }
+      .x02-sticky, .x05-sticky { position: relative; height: auto; min-height: 480px; }
+      .x04-line { transform: none !important; opacity: 1 !important; }
+      .x04-rule { transform: scaleX(1) !important; }
+      .x04-tape { clip-path: none !important; }
+      .x05 { --x05-p: 1 !important; }
+      .x06-plate:first-child { clip-path: none !important; }
+      .x06-item { opacity: 1 !important; }
+      .x07-card { transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="cat-head">
+    <div class="container cat-head__bar">
+      <p class="cat-head__title">landing-humanizer パーツ 8／8　開幕イントロ・動画連動筆跡・粘着パララックス演出 9型（X01–X09）</p>
+      <button class="x-btn" type="button" data-video-toggle data-global-motion-toggle aria-pressed="false" aria-label="ページ内の映像を一時停止">映像を一時停止</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== X01 ===================== -->
+    <section class="part x01" id="X01" data-part="X01" aria-labelledby="x01-title">
+      <p class="part-id"><code>X01</code>開幕スプリットシャッター＆静中動イントロ</p>
+      <div class="x01-stage is-open" data-x01>
+        <video class="x01-media" src="../videos/observatory-pool.mp4" poster="../assets/observatory.jpg" autoplay muted loop playsinline preload="metadata" data-inview-video width="1344" height="756" aria-label="夕暮れの水盤だけが微細に揺れる玄武岩とガラスの研究棟"></video>
+        <div class="x01-scrim" aria-hidden="true"></div>
+        <div class="x01-curtain" aria-hidden="true">
+          <div class="x01-panel x01-panel--top"></div>
+          <div class="x01-panel x01-panel--bot"></div>
+        </div>
+        <div class="x01-crest" aria-hidden="true">
+          <div class="x01-crest-inner">
+            <span class="x01-wordmark" lang="en">KAGAMI STUDIO</span>
+            <span class="x01-seam"></span>
+          </div>
+        </div>
+        <button class="x01-skip" type="button" data-x01-skip>スキップ</button>
+        <div class="x01-content">
+          <h2 id="x01-title" lang="en">QUIET SYSTEMS, BUILT TO ENDURE.</h2>
+          <button class="x-btn" type="button" data-x01-replay>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11L13.5 8z"/></svg>開幕イントロを再生
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== X02 (Dual Video + Calligraphic Catch & Optical Blur-Dissolve) ===================== -->
+    <section class="part x02 is-drawn" id="X02" data-part="X02" aria-labelledby="x02-title">
+      <p class="part-id"><code>X02</code>背面映像＋グラデーション筆跡キャッチ同時描画＆光学ブラー溶解</p>
+      <div class="x02-track" data-x02-track>
+        <div class="x02-sticky">
+          <video class="x02-video" src="../videos/zen-tea.mp4" poster="../assets/tea.jpg" autoplay muted loop playsinline preload="metadata" data-inview-video width="1536" height="1024" aria-label="静止した茶碗の奥で海面と霧が静かに流れる"></video>
+          <div class="x02-scrim" aria-hidden="true"></div>
+          <div class="x02-overlay">
+            <svg class="x02-callig" viewBox="0 0 760 118" aria-hidden="true">
+              <defs>
+                <linearGradient id="x02-ocean-grad" x1="0" y1="90" x2="760" y2="10" gradientUnits="userSpaceOnUse">
+                  <stop class="x02-stop-1" offset="0%" />
+                  <stop class="x02-stop-2" offset="48%" />
+                  <stop class="x02-stop-3" offset="100%" />
+                </linearGradient>
+              </defs>
+              <path class="x02-stroke-grad x02-stroke-grad--1" pathLength="1" d="M 16 84 C 46 24, 92 18, 108 66 C 120 98, 152 30, 184 54 C 212 76, 238 32, 266 64" />
+              <path class="x02-stroke-grad x02-stroke-grad--2" pathLength="1" d="M 292 70 C 330 20, 376 20, 398 72 C 418 104, 456 26, 494 58 C 524 84, 558 30, 588 62" />
+              <path class="x02-stroke-grad x02-stroke-grad--3" pathLength="1" d="M 616 78 C 654 36, 696 22, 728 24 M 716 68 L 744 46" />
+              <path class="x02-stroke-settle x02-stroke-settle--1" pathLength="1" d="M 16 84 C 46 24, 92 18, 108 66 C 120 98, 152 30, 184 54 C 212 76, 238 32, 266 64" />
+              <path class="x02-stroke-settle x02-stroke-settle--2" pathLength="1" d="M 292 70 C 330 20, 376 20, 398 72 C 418 104, 456 26, 494 58 C 524 84, 558 30, 588 62" />
+              <path class="x02-stroke-settle x02-stroke-settle--3" pathLength="1" d="M 616 78 C 654 36, 696 22, 728 24 M 716 68 L 744 46" />
+            </svg>
+            <div class="x02-foot">
+              <h2 id="x02-title"><span class="ib">静けさの奥で、</span><span class="ib">未来の骨格を組む</span></h2>
+              <div class="x02-btns">
+                <button class="x-btn" type="button" data-x02-replay>筆跡キャッチを再描画</button>
+                <button class="x-btn" type="button" data-x02-melt>光学ブラー溶解を試す</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== X03 ("REWRITE the Rule!": Static Sans + Frame-Breaking Handwritten Word) ===================== -->
+    <section class="part x03 is-written" id="X03" data-part="X03" aria-labelledby="x03-title">
+      <p class="part-id"><code>X03</code>静止ゴシック＋枠線を突き破る手書き 1 語ストローク</p>
+      <div class="container x03-grid">
+        <div class="x03-lockup" aria-hidden="true">
+          <span class="x03-sans" lang="en">REWRITE</span>
+          <div class="x03-row2">
+            <span class="x03-sans" lang="en">the</span>
+            <span class="x03-frame-wrap">
+              <svg class="x03-frame-svg" viewBox="0 0 360 140">
+                <rect class="x03-box" x="28" y="34" width="276" height="76" />
+                <!-- Handwritten "Rule!" breaking outside the thin bounding box -->
+                <path class="x03-script x03-script--1" pathLength="1" d="M 52 16 L 20 126" />
+                <path class="x03-script x03-script--2" pathLength="1" d="M 42 28 C 110 8, 122 56, 42 66 C 76 68, 92 94, 108 94" />
+                <path class="x03-script x03-script--3" pathLength="1" d="M 110 90 C 120 64, 122 64, 120 92 C 120 100, 140 98, 150 68 C 148 92, 156 98, 174 84 C 194 58, 214 14, 204 12 C 192 12, 178 90, 202 96 C 224 100, 254 74, 248 64 C 240 54, 220 78, 240 96 C 258 106, 282 92, 298 78" />
+                <path class="x03-script x03-script--4" pathLength="1" d="M 336 14 L 308 94" />
+                <path class="x03-script x03-script--5" pathLength="1" d="M 302 114 L 304 117" />
+              </svg>
+            </span>
+          </div>
+        </div>
+        <div class="x03-side">
+          <h2 id="x03-title"><span class="ib">既成の定石を置いたまま、</span><span class="ib">一語だけで書き換える</span></h2>
+          <div class="x03-actions">
+            <button class="x-btn" type="button" data-x03-replay>Rule! の筆跡を再生</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== X04 (Baseline Masked Line-Riser + Kaonavi Tape-Wipe) ===================== -->
+    <section class="part x04 is-risen" id="X04" data-part="X04" aria-labelledby="x04-title">
+      <p class="part-id"><code>X04</code>行マスクせり上がり＆反転黒帯の水平テープワイプ</p>
+      <div class="container x04-wrap">
+        <div class="x04-rule" aria-hidden="true"></div>
+        <div class="x04-head">
+          <h2 class="x04-lines" id="x04-title">
+            <span class="x04-mask"><span class="x04-line">図面を引いた人間が、</span></span>
+            <span class="x04-mask"><span class="x04-line">最初のコードと</span></span>
+            <span class="x04-mask"><span class="x04-line">最後の検証まで引き受ける。</span></span>
+          </h2>
+          <button class="x-btn" type="button" data-x04-replay>行と黒帯の展開を再生</button>
+        </div>
+        <div class="x04-tapes" aria-hidden="true">
+          <span class="x04-tape">設計と実装を分断しない少数精鋭体制</span>
+          <span class="x04-tape">全変更を実機ラインの負荷試験で検収</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== X05 (Framed Living-Still Break -> Full-Bleed Aperture) ===================== -->
+    <section class="part x05" id="X05" data-part="X05" aria-labelledby="x05-title">
+      <p class="part-id"><code>X05</code>額縁から全画面へ開く定点「静中動」ブレイク幕間</p>
+      <div class="x05-track" data-x05-track>
+        <div class="x05-sticky">
+          <div class="x05-aperture">
+            <video src="../videos/observatory-pool.mp4" poster="../assets/observatory.jpg" autoplay muted loop playsinline preload="metadata" data-inview-video width="1344" height="756" aria-label="夕暮れの水盤だけが揺れる静かな別館"></video>
+          </div>
+          <div class="x05-overlay">
+            <h2 id="x05-title"><span class="ib">余白の窓から、</span><span class="ib">水面の静けさへ開く</span></h2>
+            <div class="x05-meter">
+              <span class="tnum" data-x05-readout>OPEN 0%</span>
+              <button class="x-btn" type="button" data-x05-toggle>全開／額縁を試す</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== X06 (Replaces SVG Box Slop: 50/50 Sticky Media Stage & Focus-Attenuated Index) ===================== -->
+    <section class="part x06" id="X06" data-part="X06" aria-labelledby="x06-title">
+      <p class="part-id"><code>X06</code>50/50 粘着メディア切替＆段階フォーカス減衰リスト</p>
+      <div class="container">
+        <h2 class="sr-only" id="x06-title">3つの設計領域</h2>
+        <div class="x06-grid" data-x06>
+          <div class="x06-stage">
+            <img class="x06-plate is-active" data-x06-plate="0" src="../assets/titanium-hall.jpg" width="1248" height="832" alt="線状の光が走るチタンと黒石のロビー" loading="lazy" decoding="async" />
+            <video class="x06-plate" data-x06-plate="1" src="../videos/monograph-sea.mp4" poster="../assets/monograph.jpg" autoplay muted loop playsinline preload="metadata" data-inview-video width="1248" height="832" aria-label="開いた技術記録冊子の左ページの海面だけが揺れる"></video>
+            <video class="x06-plate" data-x06-plate="2" src="../videos/oneshot-pour.mp4" poster="../assets/d2c-hero-pour.png" muted playsinline preload="metadata" width="1280" height="720" aria-label="器へ琥珀色の茶が注がれ、静かな水面で静止定着するワンショット映像"></video>
+          </div>
+          <ol class="x06-list">
+            <li class="x06-item is-focus" data-x06-item="0" tabindex="0">
+              <span class="x06-num" lang="en">01 / ARCHITECTURE</span>
+              <h3>閉域基盤と制御系の設計</h3>
+            </li>
+            <li class="x06-item" data-x06-item="1" tabindex="0">
+              <span class="x06-num" lang="en">02 / LIVING MONOGRAPH</span>
+              <h3>公開仕様書と検証記録の編纂</h3>
+            </li>
+            <li class="x06-item" data-x06-item="2" tabindex="0">
+              <span class="x06-num" lang="en">03 / ONE-SHOT RESOLVE</span>
+              <h3>1回再生で最終フレームに定着する象徴演出</h3>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== X07 (Counter-Phase Multi-Depth Scatter + Inline Living-Still Video Slots) ===================== -->
+    <section class="part x07" id="X07" data-part="X07" aria-labelledby="x07-title" data-x07>
+      <p class="part-id"><code>X07</code>正負逆位相の多層フォト＆「静中動」インライン散らし</p>
+      <div class="container">
+        <div class="x07-head">
+          <h2 id="x07-title"><span class="ib">静止画の余白に、</span><span class="ib">2枠だけ呼吸する映像を混ぜる</span></h2>
+        </div>
+        <div class="x07-field">
+          <figure class="x07-card x07-card--a" data-living-still>
+            <video src="../videos/monograph-sea.mp4" poster="../assets/monograph.jpg" autoplay muted loop playsinline preload="metadata" data-inview-video width="1248" height="832" aria-label="開いた冊子のページ内の海面だけが揺れる"></video>
+          </figure>
+          <figure class="x07-card x07-card--b">
+            <img src="../assets/principal.jpg" width="864" height="1152" alt="窓辺に立つ代表のモノクロ肖像" loading="lazy" decoding="async" />
+          </figure>
+          <figure class="x07-card x07-card--c" data-living-still>
+            <video src="../videos/stream-vertical.mp4" poster="../assets/cabin-stream-plunge.png" autoplay muted loop playsinline preload="metadata" data-inview-video width="900" height="1200" aria-label="檜の階段下で渓流の水面だけが流れる"></video>
+          </figure>
+          <figure class="x07-card x07-card--d">
+            <img src="../assets/prototype.jpg" width="1248" height="832" alt="木製模型の横に置かれた光学センサー試作機" loading="lazy" decoding="async" />
+          </figure>
+          <figure class="x07-card x07-card--e">
+            <img src="../assets/inn.jpg" width="1672" height="941" alt="水平線を切り取る木組みと石の窓辺" loading="lazy" decoding="async" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== X08 (Kaonavi Window-Through-Paper: Polygon Shards Sharing One blob: Video) ===================== -->
+    <section class="part x08" id="X08" data-part="X08" aria-labelledby="x08-title" data-x08 data-shared-video="../videos/orbit-anvil.mp4">
+      <p class="part-id"><code>X08</code>単一映像を複数ポリゴン窓で覗く Window-Through-Paper</p>
+      <div class="x08-stage">
+        <div class="x08-shard x08-shard--left" aria-hidden="true">
+          <video data-x08-vid poster="../assets/orbit-anvil.jpg" muted loop playsinline preload="none" width="1344" height="756"></video>
+        </div>
+        <div class="x08-shard x08-shard--right" aria-hidden="true">
+          <video data-x08-vid poster="../assets/orbit-anvil.jpg" muted loop playsinline preload="none" width="1344" height="756"></video>
+        </div>
+        <div class="x08-shard x08-shard--top" aria-hidden="true">
+          <video data-x08-vid poster="../assets/orbit-anvil.jpg" muted loop playsinline preload="none" width="1344" height="756"></video>
+        </div>
+        <div class="x08-center">
+          <h2 id="x08-title"><span class="ib">紙を切り抜いた窓から、</span><span class="ib">一つの映像空間を覗く</span></h2>
+          <button class="x-btn" type="button" data-x08-toggle>スリット窓の離散を試す</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== X09 (Entry-to-Idle Dual-Video Stage + Curtain-Pull Sticky Footer) ===================== -->
+    <section class="part x09" id="X09" data-part="X09" aria-labelledby="x09-title">
+      <p class="part-id"><code>X09</code>導入→待機ループ 2 段映像ステージ＆本編引き上げ型カーテンフッター</p>
+      <div class="x09-sheet">
+        <div class="x09-stage" data-x09 data-phase="idle">
+          <video class="x09-layer x09-layer--idle" data-x09-idle src="../videos/orbit-anvil.mp4" poster="../assets/orbit-anvil.jpg" autoplay muted loop playsinline preload="metadata" data-inview-video width="1344" height="756" aria-label="地球軌道上で赤熱した鋼を打つ鍛冶職人と無重力の火花の待機ループ"></video>
+          <video class="x09-layer x09-layer--entry" data-x09-entry src="../videos/observatory-pool.mp4" poster="../assets/observatory.jpg" muted playsinline preload="metadata" width="1344" height="756" aria-hidden="true"></video>
+          <div class="x09-scrim" aria-hidden="true"></div>
+          <div class="x09-bar">
+            <h2 id="x09-title"><span class="ib">導入の一撃から、</span><span class="ib">静かな無限ループへ</span></h2>
+            <div class="x09-controls">
+              <span class="x09-state" role="status" aria-live="polite"><i class="x09-led" aria-hidden="true"></i><span data-x09-status>IDLE LOOP（待機ループ）</span></span>
+              <button class="x-btn" type="button" data-x09-replay>導入から再生</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="x09-curtain-colophon">
+        <div class="container x09-colophon-row">
+          <span class="x09-colophon-mark" lang="en">KAGAMI STUDIO</span>
+          <span class="x09-colophon-meta" lang="en">CURTAIN-PULL STICKY COLOPHON / © 2027</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+      const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+      // Global motion pause control + IntersectionObserver gating for [data-inview-video]
+      let globalPaused = false;
+      const inviewVideos = [...document.querySelectorAll('[data-inview-video]')];
+      const globalBtn = document.querySelector('[data-global-motion-toggle]');
+      if (reduce.matches) {
+        inviewVideos.forEach((v) => v.pause());
+      } else if ('IntersectionObserver' in window) {
+        const vio = new IntersectionObserver((entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting && !globalPaused && !reduce.matches) e.target.play().catch(() => {});
+            else e.target.pause();
+          }
+        }, { threshold: 0.15 });
+        inviewVideos.forEach((v) => vio.observe(v));
+      }
+      globalBtn?.addEventListener('click', () => {
+        globalPaused = !globalPaused;
+        globalBtn.setAttribute('aria-pressed', String(globalPaused));
+        globalBtn.textContent = globalPaused ? '映像を再開' : '映像を一時停止';
+        document.querySelectorAll('video').forEach((v) => {
+          if (globalPaused) v.pause();
+          else if (!reduce.matches && v.hasAttribute('data-inview-video')) v.play().catch(() => {});
+        });
+      });
+
+      // X01: split-shutter intro
+      const x01 = document.querySelector('[data-x01]');
+      if (x01) {
+        let t1 = 0, t2 = 0;
+        const finishX01 = () => {
+          clearTimeout(t1); clearTimeout(t2);
+          x01.classList.add('is-open');
+          x01.classList.remove('is-playing', 'is-seam');
+        };
+        const playX01 = () => {
+          if (reduce.matches) { finishX01(); return; }
+          clearTimeout(t1); clearTimeout(t2);
+          x01.classList.remove('is-open', 'is-seam');
+          x01.classList.add('is-playing');
+          void x01.offsetWidth;
+          t1 = setTimeout(() => x01.classList.add('is-seam'), 80);
+          t2 = setTimeout(finishX01, 1380);
+        };
+        x01.querySelector('[data-x01-replay]')?.addEventListener('click', playX01);
+        x01.querySelector('[data-x01-skip]')?.addEventListener('click', finishX01);
+        window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && x01.classList.contains('is-playing')) finishX01(); });
+      }
+
+      // X02: dual video + gradient calligraphy draw & scroll optical blur-dissolve
+      const x02 = document.getElementById('X02');
+      const x02Track = document.querySelector('[data-x02-track]');
+      let x02ManualMelt = null;
+      const playX02Draw = () => {
+        if (!x02 || reduce.matches) return;
+        x02.classList.remove('is-drawn');
+        void x02.getBoundingClientRect();
+        requestAnimationFrame(() => requestAnimationFrame(() => x02.classList.add('is-drawn')));
+      };
+      document.querySelector('[data-x02-replay]')?.addEventListener('click', playX02Draw);
+      document.querySelector('[data-x02-melt]')?.addEventListener('click', () => {
+        if (!x02) return;
+        const cur = parseFloat(x02.style.getPropertyValue('--x02-melt') || '0');
+        x02ManualMelt = cur > 0.45 ? 0 : 0.92;
+        x02.classList.add('is-melting');
+        x02.style.setProperty('--x02-melt', String(x02ManualMelt));
+      });
+
+      // X03: "REWRITE the Rule!" — snap untraced, then draw Rule! breaking outside the thin bounding box
+      const x03 = document.getElementById('X03');
+      const playX03 = () => {
+        if (!x03 || reduce.matches) return;
+        x03.classList.remove('is-written');
+        void x03.getBoundingClientRect();
+        requestAnimationFrame(() => requestAnimationFrame(() => x03.classList.add('is-written')));
+      };
+      document.querySelector('[data-x03-replay]')?.addEventListener('click', playX03);
+
+      // X04: baseline masked line riser + horizontal tape-wipe
+      const x04 = document.getElementById('X04');
+      const playX04 = () => {
+        if (!x04 || reduce.matches) return;
+        x04.classList.remove('is-risen');
+        void x04.getBoundingClientRect();
+        requestAnimationFrame(() => requestAnimationFrame(() => x04.classList.add('is-risen')));
+      };
+      document.querySelector('[data-x04-replay]')?.addEventListener('click', playX04);
+
+      if (!reduce.matches && 'IntersectionObserver' in window) {
+        const bindScrollTrigger = (el, cls, playFn) => {
+          if (!el) return;
+          if (el.getBoundingClientRect().top > window.innerHeight * 0.85) el.classList.remove(cls);
+          new IntersectionObserver((es) => {
+            if (es[0].isIntersecting) {
+              if (!el.classList.contains(cls)) playFn();
+            } else if (es[0].boundingClientRect.top > window.innerHeight * 0.95) {
+              el.classList.remove(cls);
+            }
+          }, { threshold: 0.25 }).observe(el);
+        };
+        bindScrollTrigger(x02, 'is-drawn', playX02Draw);
+        bindScrollTrigger(x03, 'is-written', playX03);
+        bindScrollTrigger(x04, 'is-risen', playX04);
+      }
+
+      // X05: framed Living-Still break -> full-bleed aperture
+      const x05 = document.getElementById('X05');
+      const x05Track = document.querySelector('[data-x05-track]');
+      const x05Readout = document.querySelector('[data-x05-readout]');
+      let x05Manual = null;
+      document.querySelector('[data-x05-toggle]')?.addEventListener('click', () => {
+        const cur = parseFloat(x05?.style.getPropertyValue('--x05-p') || '0');
+        x05Manual = cur > 0.5 ? 0 : 1;
+        x05?.classList.add('is-toggling');
+        if (x05) x05.style.setProperty('--x05-p', String(x05Manual));
+        if (x05Readout) x05Readout.textContent = 'OPEN ' + Math.round(x05Manual * 100) + '%';
+      });
+
+      // X06: 50/50 sticky media stage & focus-attenuated index (including non-looping one-shot plate 2)
+      const x06Items = [...document.querySelectorAll('[data-x06-item]')];
+      const x06Plates = [...document.querySelectorAll('[data-x06-plate]')];
+      let x06Active = 0;
+      const activateX06 = (idx) => {
+        if (idx === x06Active && x06Plates[idx]?.classList.contains('is-active')) return;
+        x06Active = idx;
+        x06Items.forEach((it, i) => it.classList.toggle('is-focus', i === idx));
+        x06Plates.forEach((pl, i) => {
+          pl.classList.toggle('is-active', i <= idx);
+          if (i === idx && pl.tagName === 'VIDEO' && !pl.loop && !reduce.matches && !globalPaused) {
+            pl.currentTime = 0;
+            pl.play().catch(() => {});
+          }
+        });
+      };
+      x06Items.forEach((it, i) => {
+        it.addEventListener('click', () => activateX06(i));
+        it.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activateX06(i); } });
+      });
+
+      // X07 & X08 scroll progress + X08 shared blob: video across polygon shard windows
+      const x07 = document.querySelector('[data-x07]');
+      const x08 = document.querySelector('[data-x08]');
+      let x08Manual = null;
+      if (x08 && !reduce.matches) {
+        const sharedSrc = x08.getAttribute('data-shared-video');
+        if (sharedSrc && window.fetch && window.URL) {
+          fetch(sharedSrc).then((r) => r.blob()).then((blob) => {
+            const url = URL.createObjectURL(blob);
+            x08.querySelectorAll('[data-x08-vid]').forEach((v) => {
+              v.src = url;
+              if (!globalPaused) v.play().catch(() => {});
+            });
+          }).catch(() => {});
+        }
+      }
+      document.querySelector('[data-x08-toggle]')?.addEventListener('click', () => {
+        const cur = parseFloat(x08?.style.getPropertyValue('--x08-p') || '0');
+        x08Manual = cur > 0.4 ? 0 : 0.85;
+        if (x08) x08.style.setProperty('--x08-p', String(x08Manual));
+      });
+
+      const onScroll = () => {
+        const vh = Math.max(1, window.innerHeight);
+        if (x02 && x02Track && x02ManualMelt === null && !reduce.matches) {
+          const r = x02Track.getBoundingClientRect();
+          const span = Math.max(1, r.height - vh);
+          x02.style.setProperty('--x02-melt', clamp(-r.top / span, 0, 1).toFixed(3));
+        }
+        if (x05 && x05Track && x05Manual === null && !reduce.matches) {
+          const r = x05Track.getBoundingClientRect();
+          const span = Math.max(1, r.height - vh);
+          const p = clamp(-r.top / span, 0, 1);
+          x05.style.setProperty('--x05-p', p.toFixed(3));
+          if (x05Readout) x05Readout.textContent = 'OPEN ' + Math.round(p * 100) + '%';
+        }
+        if (x06Items.length && !reduce.matches) {
+          let best = 0, bestDist = Infinity;
+          x06Items.forEach((it, i) => {
+            const r = it.getBoundingClientRect();
+            const d = Math.abs((r.top + r.height * 0.5) - vh * 0.48);
+            if (d < bestDist) { bestDist = d; best = i; }
+          });
+          if (bestDist < vh * 0.6) activateX06(best);
+        }
+        if (x07 && !reduce.matches) {
+          const r = x07.getBoundingClientRect();
+          const norm = clamp(((r.top + r.height * 0.5) - vh * 0.5) / vh, -1, 1);
+          x07.style.setProperty('--x07-up', (norm * 8).toFixed(2) + '%');
+          x07.style.setProperty('--x07-dn', (norm * -7).toFixed(2) + '%');
+        }
+        if (x08 && x08Manual === null && !reduce.matches) {
+          const r = x08.getBoundingClientRect();
+          const p = clamp((vh * 0.65 - r.top) / vh, 0, 1);
+          x08.style.setProperty('--x08-p', p.toFixed(3));
+        }
+      };
+      window.addEventListener('scroll', () => {
+        x02ManualMelt = null; x02?.classList.remove('is-melting');
+        x05Manual = null; x05?.classList.remove('is-toggling');
+        x08Manual = null;
+        requestAnimationFrame(onScroll);
+      }, { passive: true });
+      window.addEventListener('resize', onScroll);
+      onScroll();
+
+      // X09: entry.mp4 -> idle.mp4 seamless handoff
+      const x09 = document.querySelector('[data-x09]');
+      if (x09) {
+        const entry = x09.querySelector('[data-x09-entry]');
+        const idle = x09.querySelector('[data-x09-idle]');
+        const status = x09.querySelector('[data-x09-status]');
+        let handoffTimer = 0;
+        const toIdle = () => {
+          clearTimeout(handoffTimer);
+          x09.dataset.phase = 'idle';
+          if (status) status.textContent = globalPaused ? 'PAUSED（一時停止中）' : 'IDLE LOOP（待機ループ）';
+          if (idle && !globalPaused && !reduce.matches) idle.play().catch(() => {});
+        };
+        const playFromEntry = () => {
+          if (reduce.matches) { toIdle(); return; }
+          clearTimeout(handoffTimer);
+          x09.dataset.phase = 'entry';
+          if (status) status.textContent = 'ENTRY CUT（導入カット再生中）';
+          if (entry && entry.currentSrc) {
+            entry.currentTime = 0;
+            entry.play().catch(toIdle);
+          } else {
+            handoffTimer = setTimeout(toIdle, 2400);
+          }
+        };
+        entry?.addEventListener('ended', toIdle);
+        entry?.addEventListener('timeupdate', () => {
+          if (entry.duration && entry.duration - entry.currentTime <= 0.16) toIdle();
+        });
+        x09.querySelector('[data-x09-replay]')?.addEventListener('click', playFromEntry);
+      }
+    })();
+  </script>
+</body>
+</html>

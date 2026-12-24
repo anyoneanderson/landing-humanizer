@@ -1,0 +1,8 @@
+{
+  "name": "landing-humanizer",
+  "description": "Build human-crafted Japanese and English landing pages, brand sites, and service sites with 5-axis hashtag taxonomy, art-directed photography, interactive blocks, and a static anti-slop checker",
+  "author": { "name": "T. Anderson", "url": "https://github.com/anyoneanderson" },
+  "homepage": "https://github.com/anyoneanderson/landing-humanizer",
+  "repository": "https://github.com/anyoneanderson/landing-humanizer",
+  "license": "MIT"
+}

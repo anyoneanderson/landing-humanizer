@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="ja" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PRINT SHIFT｜印刷カンファレンス</title>
+<meta name="lh-hashtags" content="#event-campaign #btoc #physical-product #typography-led #interactive-ui #high-jump">
+<style>
+/* TOKENS:BEGIN stripe-slate */
+:root {
+  /* Typefaces */
+  --lp-font-display: "Inter", "Noto Sans JP", sans-serif;
+  --lp-font-sans: "Inter", "Noto Sans JP", sans-serif;
+  --lp-font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Type scale */
+  --lp-text-xs: 12px;
+  --lp-text-sm: 14px;
+  --lp-text-base: 16px;
+  --lp-text-lg: 18px;
+  --lp-text-xl: 22px;
+  --lp-text-2xl: clamp(24px, 2.6vw, 32px);
+  --lp-text-3xl: clamp(30px, 3.8vw, 44px);
+  --lp-text-hero: clamp(36px, 4.5vw, 52px);
+
+  /* Leading, tracking and display weight */
+  --lp-leading-display: 1.18;
+  --lp-leading-heading: 1.32;
+  --lp-leading-body: 1.82;
+  --lp-tracking-display: -0.02em;
+  --lp-tracking-body: 0.02em;
+  --lp-weight-display: 600;
+
+  /* Surfaces */
+  --lp-bg: #FFFFFF;
+  --lp-bg-alt: #F8FAFD;
+  --lp-surface: #FFFFFF;
+  --lp-surface-elevated: #F1F5F9;
+  --lp-hero-scrim: linear-gradient(90deg, rgb(6 27 49 / 0.82) 0%, rgb(6 27 49 / 0.42) 55%, rgb(6 27 49 / 0.12) 100%);
+  --lp-glass-bg: rgb(255 255 255 / 0.86);
+
+  /* Ink */
+  --lp-ink: #061B31;
+  --lp-ink-secondary: #425466;
+  --lp-ink-muted: #64748D;
+  --lp-ink-on-accent: #FFFFFF;
+  --lp-ink-on-media: #F8FAFD;
+
+  /* Lines */
+  --lp-border: #E3E8EE;
+  --lp-border-strong: #CBD5E1;
+  --lp-hairline: rgb(6 27 49 / 0.08);
+
+  /* Brand knobs (override these first for a client brand) */
+  --brand-accent: #4F46E5;
+  --brand-accent-hover: #4338CA;
+  --brand-accent-subtle: #EEF2FF;
+  --brand-secondary: #0A2540;
+
+  /* States, badges and focus */
+  --lp-ok: #15803D;
+  --lp-ok-subtle: #DCFCE7;
+  --lp-warn: #B45309;
+  --lp-warn-subtle: #FEF3C7;
+  --lp-badge-bg: #EEF2FF;
+  --lp-focus-ring: rgb(79 70 229 / 0.28);
+
+  /* Layout */
+  --lp-container: 1200px;
+  --lp-section-py: clamp(72px, 8vw, 112px);
+  --lp-grid-gap: clamp(20px, 2.4vw, 32px);
+
+  /* Corners */
+  --lp-radius-sm: 4px;
+  --lp-radius-md: 8px;
+  --lp-radius-lg: 14px;
+  --lp-radius-pill: 9999px;
+
+  /* Depth */
+  --lp-shadow-sm: 0 1px 3px rgb(6 27 49 / 0.06);
+  --lp-shadow-elevated: 0 16px 40px rgb(6 27 49 / 0.08);
+
+  /* Motion */
+  --lp-ease-ui: cubic-bezier(0.33, 1, 0.68, 1);
+  --lp-ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  --lp-dur-ui: 220ms;
+  --lp-dur-reveal: 560ms;
+}
+/* TOKENS:END */
+h1,h2,h3,p{word-break:auto-phrase;text-wrap:pretty}h2,h3{text-wrap:balance}
+
+:root{
+--paper:var(--lp-bg);--ink:var(--lp-ink);--font:var(--lp-font-sans);--weight:var(--lp-weight-display);
+--accent:color-mix(in srgb,var(--brand-accent) 68%,var(--lp-ink));
+--button:color-mix(in srgb,var(--brand-accent) 80%,rgb(from var(--lp-ink-on-accent) calc(255 - r) calc(255 - g) calc(255 - b)));
+--on:var(--lp-ink-on-accent);--shade:rgb(from var(--lp-ink-on-media) calc(255 - r + 8) calc(255 - g + 9) calc(255 - b + 15));
+--highlight:color-mix(in srgb,var(--brand-accent) 26%,var(--lp-ink-on-media));--tint:color-mix(in srgb,var(--brand-accent) 9%,var(--lp-bg));--rule:color-mix(in srgb,var(--lp-ink) 30%,var(--lp-bg));
+--round:var(--lp-radius-pill)
+}
+*{box-sizing:border-box}body{background:var(--lp-bg);color:var(--lp-ink);font:var(--lp-text-base)/var(--lp-leading-body) var(--lp-font-sans);margin:0}
+h1,h2,h3{font-family:var(--lp-font-display);font-weight:var(--lp-weight-display)}
+button,input,textarea,select{font:inherit;color:inherit}
+option{background:var(--lp-surface);color:var(--lp-ink)}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+body:has(#catalog-overlay-host){padding-bottom:104px}
+@media (width <= 680px){body:has(#catalog-overlay-host){padding-bottom:188px}}
+
+
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      --blue: var(--lp-ink);
+      --red: var(--tint);
+      --paper: var(--lp-bg);
+      --ink: var(--lp-ink);
+    }
+    body {
+      margin: 0;
+      font:
+        16px/1.85 var(--lp-font-sans);
+      background: var(--paper);
+      color: var(--ink);
+    }
+    a,
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    button {
+      border: 0;
+      background: none;
+      padding: 0;
+    }
+    a:hover {
+      text-decoration: underline;
+      text-underline-offset: 5px;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    header,
+    nav,
+    .bar,
+    .stub,
+    .program-head,
+    .register,
+    footer,
+    .controls,
+    .ticket {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .cover {
+      background: var(--tint);
+      color: var(--lp-ink);
+      isolation: isolate;
+      position: relative;
+      overflow: hidden;
+    }
+    header {
+      margin: 0 4vw;
+      border-bottom: 2px solid;
+      padding: 21px 0;
+      position: relative;
+      z-index: 2;
+    }
+    .logo {
+      font: 1000 24px/0.8 var(--lp-font-display);
+      letter-spacing: -0.07em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo svg {
+      width: 42px;
+    }
+    nav {
+      font-size: 14px;
+      font-weight: bold;
+      gap: 32px;
+    }
+    nav a:last-child {
+      padding: 7px 18px;
+      background: var(--ink);
+      color: var(--lp-bg);
+    }
+    .poster {
+      position: relative;
+      padding: 4.7vw 5vw 3.5vw;
+    }
+    #print {
+      width: 70vw;
+      position: absolute;
+      right: -6vw;
+      top: 50%;
+      transform: translateY(-50%) rotate(-15deg);
+      z-index: -1;
+      mix-blend-mode: multiply;
+    }
+    h1 {
+      font:
+        1000 16.2vw/0.77 var(--lp-font-sans);
+      letter-spacing: -0.063em;
+      color: var(--blue);
+      transform: scaleX(0.91);
+      transform-origin: left;
+      width: 98%;
+      mix-blend-mode: multiply;
+      -webkit-text-stroke: 0.028em;
+    }
+    h1 span {
+      display: block;
+      margin-left: 7vw;
+      margin-top: 0.04em;
+    }
+    .poster p {
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      font-size: clamp(17px, 2vw, 40px);
+      margin: 2.7vw 0 0 7vw;
+    }
+    .stamp {
+      position: absolute;
+      right: 7vw;
+      top: 31%;
+      color: var(--blue);
+      background: var(--paper);
+      font: 900 3.3vw/1 var(--lp-font-display);
+      letter-spacing: -0.07em;
+      padding: 0.55em 0.72em;
+      border-radius: var(--round);
+      transform: rotate(14deg);
+      box-shadow: 5px 5px 0 var(--blue);
+      border: 3px solid;
+    }
+    .bar {
+      border-top: 2px solid;
+      padding: 2.1vw 4vw 2.5vw;
+      position: relative;
+      gap: 24px;
+      background: var(--tint);
+    }
+    .date {
+      font: 900 clamp(54px, 7.5vw, 150px) / 0.9 var(--lp-font-display);
+      letter-spacing: -0.075em;
+    }
+    .date small {
+      font-size: 0.34em;
+      letter-spacing: -0.05em;
+      margin-left: 12px;
+    }
+    .place {
+      margin-right: auto;
+      font-size: clamp(16px, 1.55vw, 32px);
+      font-weight: bold;
+      line-height: 1.45;
+    }
+    .place span {
+      display: block;
+      font:
+        700 0.75em/1.5 var(--lp-font-mono);
+    }
+    .stub {
+      background: var(--blue);
+      color: var(--lp-bg);
+      gap: 1em;
+      padding: 0.8em 1.7em;
+      font-weight: 800;
+      font-size: clamp(16px, 1.55vw, 30px);
+      mask:
+        radial-gradient(circle at left, transparent 0.5em, var(--lp-ink) 0.55em)
+          left/52% 100% no-repeat,
+        radial-gradient(circle at right, transparent 0.5em, var(--lp-ink) 0.55em)
+          right/52% 100% no-repeat;
+    }
+    .stub:after {
+      content: "";
+      width: 1.8em;
+      height: 1.7em;
+      background: repeating-linear-gradient(
+        90deg,
+        currentColor 0 2px,
+        transparent 2px 5px,
+        currentColor 5px 6px,
+        transparent 6px 8px
+      );
+    }
+    .intro {
+      margin: 8vw 7vw 9vw;
+    }
+    h2 {
+      font-size: clamp(30px, 4vw, 90px);
+      line-height: 1.35;
+      letter-spacing: -0.04em;
+    }
+    .program {
+      padding: 6vw 7vw 7vw;
+      background: var(--lp-surface);
+      color: var(--lp-ink);
+      border-top: 1px solid var(--rule);
+    }
+    .program-head {
+      margin-bottom: 32px;
+    }
+    .program-head h2 {
+      font: 900 clamp(44px, 5.4vw, 96px) / 0.95 var(--lp-font-display);
+      letter-spacing: -0.06em;
+    }
+    .controls {
+      gap: 10px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+    .controls button {
+      padding: 7px 15px;
+      border: 1px solid var(--rule);
+      border-radius: var(--lp-radius-pill);
+    }
+    .controls button[aria-pressed="true"] {
+      background: var(--lp-ink);
+      color: var(--lp-bg);
+      border-color: var(--lp-ink);
+    }
+    article:not([hidden]) {
+      display: grid;
+      grid-template-columns: 6.5em minmax(0, 1fr) auto auto;
+      gap: 0 36px;
+      align-items: center;
+      border-top: 1px solid var(--rule);
+      padding: 20px 0;
+    }
+    time {
+      font: 800 clamp(20px, 1.9vw, 28px) / 1 var(--lp-font-display);
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+    h3 {
+      font-size: clamp(17px, 1.4vw, 22px);
+      line-height: 1.5;
+    }
+    article small {
+      font-size: 14px;
+      color: var(--lp-ink-secondary);
+      white-space: nowrap;
+    }
+    article button {
+      font-size: 14px;
+      border: 1px solid var(--rule);
+      border-radius: var(--round);
+      padding: 8px 18px;
+      white-space: nowrap;
+    }
+    article button[aria-pressed="true"] {
+      background: var(--lp-ink);
+      color: var(--lp-bg);
+      border-color: var(--lp-ink);
+    }
+    .controls button:hover,
+    article button:hover {
+      text-decoration: underline;
+      text-underline-offset: 5px;
+    }
+    #empty {
+      padding: 24px 0;
+      border-top: 1px solid var(--rule);
+    }
+    .plan {
+      padding-top: 20px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .plan a {
+      text-decoration: underline;
+      text-underline-offset: 5px;
+      font-weight: bold;
+      color: var(--accent);
+    }
+    .register {
+      padding: 8vw 7vw;
+      gap: 5%;
+    }
+    .register p {
+      margin: 26px 0;
+    }
+    .ticket {
+      position: relative;
+      background: var(--red);
+      font-weight: bold;
+      padding: 0 2vw;
+      gap: 2vw;
+      transform: rotate(-4deg);
+      box-shadow: 7px 7px 0 var(--ink);
+      border: 2px solid;
+      flex-shrink: 0;
+    }
+    .ticket b {
+      font: 900 clamp(42px, 5vw, 90px) / 1 var(--lp-font-display);
+      letter-spacing: -0.08em;
+      padding: 4vw 2vw 4vw 0;
+      border-right: 2px dashed;
+    }
+    .ticket span {
+      font-size: clamp(16px, 1.5vw, 26px);
+    }
+    footer {
+      border-top: 2px solid;
+      margin: 0 4vw;
+      padding: 24px 0;
+      font-weight: bold;
+      font-size: 13px;
+    }
+    @media (width <= 760px) {
+      header {
+        padding: 14px 0;
+        margin: 0 5%;
+      }
+      .logo {
+        font-size: 18px;
+      }
+      .logo svg {
+        width: 32px;
+      }
+      nav {
+        gap: 13px;
+        font-size: 12px;
+      }
+      nav a:last-child {
+        padding: 6px 12px;
+      }
+      .poster {
+        padding: 12vw 5% 9vw;
+        min-height: 108vw;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      h1 {
+        font-size: 25vw;
+        transform: scaleX(0.92);
+      }
+      h1 span {
+        margin-left: 0;
+      }
+      #print {
+        width: 109%;
+        top: 58%;
+        right: -23%;
+      }
+      .stamp {
+        font-size: 7vw;
+        right: 9vw;
+        top: 59%;
+        box-shadow: 3px 3px 0;
+        border-width: 2px;
+      }
+      .poster p {
+        background: var(--tint);
+        width: fit-content;
+        margin: 28vw 0 0;
+        padding: 2px 5px;
+        font-size: 4.35vw;
+      }
+      .bar {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        padding: 6vw 5%;
+        gap: 5vw;
+      }
+      .date {
+        font-size: 13vw;
+      }
+      .date small {
+        margin-left: 5px;
+      }
+      .place {
+        font-size: 3.5vw;
+      }
+      .place span {
+        font-size: 0.85em;
+      }
+      .stub {
+        grid-column: 1/-1;
+        font-size: 16px;
+        padding: 0.75em 1.6em;
+      }
+      .intro,
+      .register {
+        display: block;
+        margin: 0;
+        padding: 62px 6%;
+      }
+      .program {
+        padding: 54px 6%;
+      }
+      .program-head {
+        display: block;
+        margin-bottom: 24px;
+      }
+      .program-head h2 {
+        font-size: 13vw;
+      }
+      .controls {
+        justify-content: flex-start;
+        gap: 8px;
+        margin-top: 18px;
+        font-size: 13px;
+      }
+      article:not([hidden]) {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 6px 16px;
+        padding: 18px 0;
+      }
+      article time {
+        grid-row: 1;
+      }
+      article button {
+        grid-column: 2;
+        grid-row: 1;
+        font-size: 12px;
+        padding: 6px 12px;
+      }
+      article h3,
+      article small {
+        grid-column: 1 / -1;
+      }
+      article small {
+        white-space: normal;
+        font-size: 13px;
+      }
+      .plan {
+        font-size: 14px;
+        gap: 9px;
+      }
+      .plan a:not([hidden]) {
+        display: block;
+        width: 100%;
+      }
+      .ticket {
+        width: 95%;
+        margin: 45px auto 16px;
+        padding: 0 5vw;
+        gap: 4vw;
+        justify-content: space-evenly;
+      }
+      .ticket b {
+        padding: 9vw 5vw 9vw 0;
+      }
+      footer {
+        font-size: 11px;
+      }
+    }
+  
+h1,#print{mix-blend-mode:normal}#print{opacity:.76}
+h1{font-weight:1000;letter-spacing:-.065em;text-shadow:.04em .03em var(--paper)}
+.stamp{background:var(--button);color:var(--on);border-color:var(--lp-ink)}
+.ticket{background:var(--button);color:var(--on);border-color:var(--lp-ink);border-radius:var(--lp-radius-sm)}
+.controls button{border-radius:var(--round)}article button{border-radius:var(--round)}.date{white-space:nowrap}
+@media (width <= 760px){.date{font-size:11.6vw}.poster h1{font-size:23vw}}
+
+</style>
+</head><body>
+
+  <main>
+    <div class="cover" data-part="H17" data-hero>
+      <header data-part="C06"
+        ><a href="#top" class="logo"
+          ><svg viewBox="0 0 40 40" fill="currentColor" aria-hidden="true" data-brand-logo>
+            <path
+              d="M0 4h40v32H0z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <circle cx="13" cy="20" r="9" />
+            <circle cx="27" cy="20" r="9" /></svg
+          >PS27</a
+        ><nav
+          ><a href="#program">タイムテーブル</a
+          ><a href="#join">参加方法</a></nav
+        ></header
+      >
+      <div class="poster">
+        <svg id="print" viewBox="0 0 1000 840" aria-hidden="true" data-diagram></svg>
+        <h1>PRINT <span>SHIFT</span></h1
+        ><div class="stamp">2027</div>
+        <p>紙と印刷のカンファレンス</p>
+      </div>
+      <div class="bar"
+        ><div class="date">06.12<small>SAT</small></div
+        ><div class="place">東京・蔵前印刷会館<span>11:00 – 17:00</span></div
+        ><a class="stub" href="#program">聞きたい講演を選ぶ</a></div
+      >
+    </div>
+    <section class="intro" data-part="T01"
+      ><h2>刷ってみて、<br />はじめてわかる。</h2
+      ></section
+    >
+    <section class="program" data-part="S07" id="program">
+      <div class="program-head"
+        ><h2 lang="en">PROGRAM</h2
+        ><div class="controls"
+          ><button aria-pressed="true">すべて</button
+          ><button aria-pressed="false">自分の時間割</button></div
+        ></div
+      >
+      <article
+        ><time>11:00</time
+        ><h3>赤いインキと、白い紙の相性。</h3
+        ><small>印刷技師　小野 真帆　／　50分</small
+        ><button aria-pressed="false">時間割に追加</button></article
+      >
+      <article
+        ><time>13:00</time
+        ><h3>二色でどこまで描けるか</h3
+        ><small>グラフィックデザイナー　藤澤 律　／　50分</small
+        ><button aria-pressed="false">時間割に追加</button></article
+      >
+      <article
+        ><time>14:30</time
+        ><h3>折るところから本をつくる。</h3
+        ><small>製本家　川井 文　／　50分</small
+        ><button aria-pressed="false">時間割に追加</button></article
+      >
+      <article
+        ><time>16:00</time
+        ><h3>校了前夜の刷り直し会議</h3
+        ><small>小野 真帆・藤澤 律　／　60分</small
+        ><button aria-pressed="false">時間割に追加</button></article
+      >
+      <p id="empty" hidden>「すべて」から、気になる講演を追加してください。</p>
+      <div class="plan"
+        ><output aria-live="polite">選択中の講演　0件</output
+        ><a id="ics" hidden download="print-shift-2027.ics"
+          >予定表に保存（.ics）</a
+        ></div
+      >
+    </section>
+    <section id="join" class="register"
+      ><div
+        ><h2>一日通し券</h2
+        ><p
+          >全講演と試し刷りの展示をご覧いただけます。<br />2027年6月12日（土）　10:30
+          開場<br />蔵前印刷会館 2階　／　税込 2,500円</p
+        ></div
+      ><a
+        class="ticket" data-part="A06"
+        href="mailto:ticket@printshift.example?subject=PRINT%20SHIFT%202027"
+        ><b>6.12</b><span>参加希望を<br />メールで伝える</span></a
+      ></section
+    > </main
+  ><footer data-part="C06">PRINT SHIFT 2027<a href="#top">ページの先頭へ</a></footer>
+  <script>
+    const plate = document.querySelector("#print");
+    let ink = "";
+    for (let i = 0; i < 54; i++) {
+      const t = i / 53,
+        a = t * Math.PI * 1.46,
+        x = 542 + 181 * Math.cos(a),
+        y = 434 + 188 * Math.sin(a);
+      ink +=
+        '<ellipse cx="' +
+        x +
+        '" cy="' +
+        y +
+        '" rx="328" ry="120" transform="rotate(' +
+        (t * 170 - 35) +
+        " " +
+        x +
+        " " +
+        y +
+        ')" fill="var(--brand-accent)" stroke="var(--lp-bg)" stroke-width="4"/>';
+    }
+    plate.innerHTML = ink;
+    const talks = Array.from(document.querySelectorAll("article")),
+      controls = document.querySelectorAll(".controls button"),
+      save = document.querySelector("#ics");
+    let mine = false,
+      url;
+    function refresh() {
+      const chosen = talks.filter(
+        (t) =>
+          t.querySelector("button").getAttribute("aria-pressed") === "true",
+      );
+      talks.forEach((t) => (t.hidden = mine && !chosen.includes(t)));
+      controls.forEach((b, i) =>
+        b.setAttribute("aria-pressed", Boolean(i) === mine),
+      );
+      document.querySelector("#empty").hidden = !mine || chosen.length > 0;
+      document.querySelector("output").textContent =
+        "選択中の講演　" + chosen.length + "件";
+      if (url) URL.revokeObjectURL(url);
+      save.hidden = !chosen.length;
+      if (!chosen.length) {
+        save.removeAttribute("href");
+        return;
+      }
+      const lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Print Shift//Demo//JA",
+      ];
+      const stamp = (d) =>
+        d.toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+      chosen.forEach((t) => {
+        const time = t.querySelector("time").textContent;
+        const start = new Date("2027-06-12T" + time + ":00+09:00");
+        const end = new Date(
+          start.getTime() + (time === "16:00" ? 60 : 50) * 60000,
+        );
+        lines.push(
+          "BEGIN:VEVENT",
+          "UID:demo-" + talks.indexOf(t) + "@printshift.example",
+          "DTSTAMP:" + stamp(new Date()),
+          "DTSTART:" + stamp(start),
+          "DTEND:" + stamp(end),
+          "SUMMARY:" + t.querySelector("h3").textContent,
+          "END:VEVENT",
+        );
+      });
+      lines.push("END:VCALENDAR", "");
+      url = URL.createObjectURL(
+        new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" }),
+      );
+      save.href = url;
+    }
+    controls.forEach(
+      (b, i) =>
+        (b.onclick = () => {
+          mine = Boolean(i);
+          refresh();
+        }),
+    );
+    talks.forEach((t) => {
+      const b = t.querySelector("button");
+      b.onclick = () => {
+        const selected = b.getAttribute("aria-pressed") === "true";
+        b.setAttribute("aria-pressed", !selected);
+        b.textContent = selected ? "時間割に追加" : "時間割から外す";
+        refresh();
+        if (mine && selected) controls[1].focus();
+      };
+    });
+  </script>
+</body></html>

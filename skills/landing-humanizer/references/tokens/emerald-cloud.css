@@ -1,0 +1,88 @@
+/*
+ * emerald-cloud — Deep pine dark with an emerald accent for data and cloud platforms
+ * Measured from Supabase and enterprise data cloud LPs.
+ * Values the measurement did not cover follow the jp-saas-crisp baseline or are derived
+ * from this set's own ink and accent (scrim, glass, hairline, focus ring).
+ * To apply: replace everything from TOKENS:BEGIN through TOKENS:END in a page with the block below.
+ */
+/* TOKENS:BEGIN emerald-cloud */
+:root {
+  /* Typefaces */
+  --lp-font-display: "Inter", "Noto Sans JP", sans-serif;
+  --lp-font-sans: "Inter", "Noto Sans JP", sans-serif;
+  --lp-font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Type scale */
+  --lp-text-xs: 12px;
+  --lp-text-sm: 14px;
+  --lp-text-base: 16px;
+  --lp-text-lg: 18px;
+  --lp-text-xl: 22px;
+  --lp-text-2xl: clamp(24px, 2.6vw, 32px);
+  --lp-text-3xl: clamp(30px, 3.8vw, 44px);
+  --lp-text-hero: clamp(38px, 4.8vw, 58px);
+
+  /* Leading, tracking and display weight */
+  --lp-leading-display: 1.15;
+  --lp-leading-heading: 1.32;
+  --lp-leading-body: 1.78;
+  --lp-tracking-display: -0.024em;
+  --lp-tracking-body: 0.02em;
+  --lp-weight-display: 600;
+
+  /* Surfaces */
+  --lp-bg: #0A0E0D;
+  --lp-bg-alt: #101715;
+  --lp-surface: #141D1B;
+  --lp-surface-elevated: #1B2724;
+  --lp-hero-scrim: linear-gradient(90deg, rgb(10 14 13 / 0.86) 0%, rgb(10 14 13 / 0.48) 55%, rgb(10 14 13 / 0.16) 100%);
+  --lp-glass-bg: rgb(10 14 13 / 0.84);
+
+  /* Ink */
+  --lp-ink: #F0FDF4;
+  --lp-ink-secondary: #A7B8B0;
+  --lp-ink-muted: #73867E;
+  --lp-ink-on-accent: #052E16;
+  --lp-ink-on-media: #F0FDF4;
+
+  /* Lines */
+  --lp-border: #21302C;
+  --lp-border-strong: #2F453F;
+  --lp-hairline: rgb(240 253 244 / 0.08);
+
+  /* Brand knobs (override these first for a client brand) */
+  --brand-accent: #10B981;
+  --brand-accent-hover: #34D399;
+  --brand-accent-subtle: rgb(16 185 129 / 0.14);
+  --brand-secondary: #D1FAE5;
+
+  /* States, badges and focus */
+  --lp-ok: #34D399;
+  --lp-ok-subtle: rgb(52 211 153 / 0.14);
+  --lp-warn: #FBBF24;
+  --lp-warn-subtle: rgb(251 191 36 / 0.14);
+  --lp-badge-bg: rgb(16 185 129 / 0.12);
+  --lp-focus-ring: rgb(16 185 129 / 0.36);
+
+  /* Layout */
+  --lp-container: 1200px;
+  --lp-section-py: clamp(72px, 8vw, 112px);
+  --lp-grid-gap: clamp(20px, 2.4vw, 32px);
+
+  /* Corners */
+  --lp-radius-sm: 6px;
+  --lp-radius-md: 8px;
+  --lp-radius-lg: 12px;
+  --lp-radius-pill: 9999px;
+
+  /* Depth */
+  --lp-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --lp-shadow-elevated: 0 16px 40px rgb(0 0 0 / 0.45);
+
+  /* Motion */
+  --lp-ease-ui: cubic-bezier(0.33, 1, 0.68, 1);
+  --lp-ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  --lp-dur-ui: 200ms;
+  --lp-dur-reveal: 560ms;
+}
+/* TOKENS:END */

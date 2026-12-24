@@ -1,0 +1,88 @@
+/*
+ * recruit-vivid — High-jump recruitment type on white with a clear blue accent
+ * Measured from Aflac Recruit (64px / 83.2px display) and Goodpatch (#F0F1F2, #096FC8).
+ * Values the measurement did not cover follow the jp-saas-crisp baseline or are derived
+ * from this set's own ink and accent (scrim, glass, hairline, focus ring).
+ * To apply: replace everything from TOKENS:BEGIN through TOKENS:END in a page with the block below.
+ */
+/* TOKENS:BEGIN recruit-vivid */
+:root {
+  /* Typefaces */
+  --lp-font-display: "Plus Jakarta Sans", "Zen Kaku Gothic New", "Noto Sans JP", sans-serif;
+  --lp-font-sans: "Plus Jakarta Sans", "Zen Kaku Gothic New", "Noto Sans JP", sans-serif;
+  --lp-font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Type scale */
+  --lp-text-xs: 12px;
+  --lp-text-sm: 14px;
+  --lp-text-base: 16px;
+  --lp-text-lg: 18px;
+  --lp-text-xl: 22px;
+  --lp-text-2xl: clamp(24px, 2.6vw, 32px);
+  --lp-text-3xl: clamp(32px, 4.2vw, 48px);
+  --lp-text-hero: clamp(42px, 5.6vw, 66px);
+
+  /* Leading, tracking and display weight */
+  --lp-leading-display: 1.26;
+  --lp-leading-heading: 1.32;
+  --lp-leading-body: 1.88;
+  --lp-tracking-display: -0.025em;
+  --lp-tracking-body: 0.02em;
+  --lp-weight-display: 700;
+
+  /* Surfaces */
+  --lp-bg: #FFFFFF;
+  --lp-bg-alt: #F0F2F5;
+  --lp-surface: #FFFFFF;
+  --lp-surface-elevated: #F8FAFC;
+  --lp-hero-scrim: linear-gradient(90deg, rgb(28 31 36 / 0.82) 0%, rgb(28 31 36 / 0.42) 55%, rgb(28 31 36 / 0.12) 100%);
+  --lp-glass-bg: rgb(255 255 255 / 0.86);
+
+  /* Ink */
+  --lp-ink: #1C1F24;
+  --lp-ink-secondary: #454C56;
+  --lp-ink-muted: #6B7280;
+  --lp-ink-on-accent: #FFFFFF;
+  --lp-ink-on-media: #F8FAFC;
+
+  /* Lines */
+  --lp-border: #DFE3E8;
+  --lp-border-strong: #C4CDD5;
+  --lp-hairline: rgb(28 31 36 / 0.08);
+
+  /* Brand knobs (override these first for a client brand) */
+  --brand-accent: #096FC8;
+  --brand-accent-hover: #06569E;
+  --brand-accent-subtle: #EBF5FF;
+  --brand-secondary: #111827;
+
+  /* States, badges and focus */
+  --lp-ok: #15803D;
+  --lp-ok-subtle: #DCFCE7;
+  --lp-warn: #B45309;
+  --lp-warn-subtle: #FEF3C7;
+  --lp-badge-bg: #EBF5FF;
+  --lp-focus-ring: rgb(9 111 200 / 0.28);
+
+  /* Layout */
+  --lp-container: 1200px;
+  --lp-section-py: clamp(72px, 8vw, 112px);
+  --lp-grid-gap: clamp(20px, 2.4vw, 32px);
+
+  /* Corners */
+  --lp-radius-sm: 6px;
+  --lp-radius-md: 12px;
+  --lp-radius-lg: 20px;
+  --lp-radius-pill: 9999px;
+
+  /* Depth */
+  --lp-shadow-sm: 0 1px 3px rgb(28 31 36 / 0.06);
+  --lp-shadow-elevated: 0 16px 40px rgb(28 31 36 / 0.08);
+
+  /* Motion */
+  --lp-ease-ui: cubic-bezier(0.33, 1, 0.68, 1);
+  --lp-ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  --lp-dur-ui: 200ms;
+  --lp-dur-reveal: 560ms;
+}
+/* TOKENS:END */

@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>御影倶楽部 ATELIER MIKAGE｜書斎と鍛錬室を備えた会員制クラブ</title>
+  <meta name="description" content="石と光の館に、私設の書斎、鍛錬室、食堂を備えた会員制クラブ。見学は月2回、入会案内の冊子は無料でお送りします。" />
+  <meta name="lh-hashtags" content="#brand-site #btoc #hospitality-space #photo-heavy #scroll-choreography #sharp-grid" />
+  <!--
+    Showcase 09: luxury editorial brand top for a fictional members' club (御影倶楽部 / ATELIER MIKAGE).
+    Composition: C08 frosted-glass header floating over the hero (the wordmark once) -> H20 sharp 1px-framed photo Bento hero
+    -> V14 a wordless lobby frame stacked over a frame with one smoked-glass band (heading and link only)
+    -> V13 WELLNESS / LIBRARY alternating spine-bleed blocks paired directly with
+    -> V16 staggered CONCIERGE / SECURITY outer-spine cards bridged by an angled membership pass (horizontal-to-vertical contrast)
+    -> V15 photo rails drifting in opposite directions around the staff line
+    -> C07 the angled printed lookbook beside an understated 20px three-line heading and one button -> C09 architectural void sitemap footer.
+    All names, figures and the club itself are fictional.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* TOKENS:BEGIN architect-mono */
+:root {
+  /* Typefaces */
+  --lp-font-display: "Space Grotesk", "Noto Sans JP", sans-serif;
+  --lp-font-sans: "Space Grotesk", "Noto Sans JP", sans-serif;
+  --lp-font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Type scale */
+  --lp-text-xs: 12px;
+  --lp-text-sm: 14px;
+  --lp-text-base: 16px;
+  --lp-text-lg: 18px;
+  --lp-text-xl: 22px;
+  --lp-text-2xl: clamp(24px, 2.6vw, 32px);
+  --lp-text-3xl: clamp(32px, 4.4vw, 52px);
+  --lp-text-hero: clamp(42px, 5.8vw, 72px);
+
+  /* Leading, tracking and display weight */
+  --lp-leading-display: 1.08;
+  --lp-leading-heading: 1.24;
+  --lp-leading-body: 1.78;
+  --lp-tracking-display: -0.03em;
+  --lp-tracking-body: 0.02em;
+  --lp-weight-display: 700;
+
+  /* Surfaces */
+  --lp-bg: #FFFFFF;
+  --lp-bg-alt: #F4F4F5;
+  --lp-surface: #FFFFFF;
+  --lp-surface-elevated: #FAFAFA;
+  --lp-hero-scrim: linear-gradient(90deg, rgb(9 9 11 / 0.82) 0%, rgb(9 9 11 / 0.42) 55%, rgb(9 9 11 / 0.12) 100%);
+  --lp-glass-bg: rgb(255 255 255 / 0.86);
+
+  /* Ink */
+  --lp-ink: #09090B;
+  --lp-ink-secondary: #3F3F46;
+  --lp-ink-muted: #71717A;
+  --lp-ink-on-accent: #FFFFFF;
+  --lp-ink-on-media: #F8FAFC;
+
+  /* Lines */
+  --lp-border: #D4D4D8;
+  --lp-border-strong: #18181B;
+  --lp-hairline: rgb(9 9 11 / 0.08);
+
+  /* Brand knobs (override these first for a client brand) */
+  --brand-accent: #18181B;
+  --brand-accent-hover: #27272A;
+  --brand-accent-subtle: #F4F4F5;
+  --brand-secondary: #DC2626;
+
+  /* States, badges and focus */
+  --lp-ok: #15803D;
+  --lp-ok-subtle: #DCFCE7;
+  --lp-warn: #B45309;
+  --lp-warn-subtle: #FEF3C7;
+  --lp-badge-bg: #F4F4F5;
+  --lp-focus-ring: rgb(220 38 38 / 0.32);
+
+  /* Layout */
+  --lp-container: 1200px;
+  --lp-section-py: clamp(72px, 8vw, 112px);
+  --lp-grid-gap: clamp(20px, 2.4vw, 32px);
+
+  /* Corners */
+  --lp-radius-sm: 0px;
+  --lp-radius-md: 0px;
+  --lp-radius-lg: 0px;
+  --lp-radius-pill: 9999px;
+
+  /* Depth */
+  --lp-shadow-sm: none;
+  --lp-shadow-elevated: 0 0 0 1px rgb(9 9 11 / 0.12);
+
+  /* Motion */
+  --lp-ease-ui: cubic-bezier(0.33, 1, 0.68, 1);
+  --lp-ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  --lp-dur-ui: 200ms;
+  --lp-dur-reveal: 560ms;
+}
+    /* TOKENS:END */
+
+    /* ---------- Base ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 72px; }
+    body {
+      margin: 0;
+      background: var(--lp-bg);
+      color: var(--lp-ink);
+      font-family: var(--lp-font-sans);
+      font-size: var(--lp-text-base);
+      line-height: var(--lp-leading-body);
+      letter-spacing: var(--lp-tracking-body);
+      font-feature-settings: "palt" 1;
+      line-break: strict;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; height: auto; }
+    h1, h2, h3 {
+      font-family: var(--lp-font-display);
+      font-weight: var(--lp-weight-display);
+      line-height: var(--lp-leading-heading);
+      letter-spacing: var(--lp-tracking-display);
+      word-break: auto-phrase;
+      text-wrap: balance;
+      margin: 0;
+    }
+    p, figure { margin: 0; }
+    ul, ol { margin: 0; padding: 0; list-style: none; }
+    p { text-wrap: pretty; }
+    button { font: inherit; color: inherit; }
+    .ib { display: inline-block; }
+    .container { width: min(100% - 40px, var(--lp-container)); margin-inline: auto; }
+    .sec { padding-block: var(--lp-section-py); }
+    :focus-visible { outline: 3px solid var(--lp-focus-ring); outline-offset: 2px; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 48px; padding: 0 24px; border-radius: var(--lp-radius-sm);
+      font: 600 var(--lp-text-base)/1 var(--lp-font-sans); letter-spacing: 0.02em;
+      text-decoration: none; cursor: pointer; border: 1px solid transparent; white-space: nowrap;
+      transition: background-color var(--lp-dur-ui) var(--lp-ease-ui), border-color var(--lp-dur-ui) var(--lp-ease-ui), color var(--lp-dur-ui) var(--lp-ease-ui);
+    }
+    .btn--primary { background: var(--brand-accent); color: var(--lp-ink-on-accent); }
+    .btn--primary:hover { background: var(--brand-accent-hover); }
+    .btn--line { background: transparent; color: var(--lp-ink); border-color: var(--lp-border-strong); }
+    .btn--line:hover { background: var(--lp-bg-alt); }
+    .btn--sm { min-height: 40px; padding: 0 18px; font-size: var(--lp-text-sm); }
+
+    /* ---------- C08 frosted-glass header: 72px, floats over the hero photographs (wordmark once, no rule, no shadow) ---------- */
+    .c08__header {
+      position: sticky; top: 0; z-index: 40; height: 72px; margin-bottom: -72px;
+      background: color-mix(in srgb, var(--lp-bg) 56%, transparent);
+      -webkit-backdrop-filter: blur(12px) saturate(1.25); backdrop-filter: blur(12px) saturate(1.25);
+      border-bottom: 0; box-shadow: none; color: var(--lp-ink);
+    }
+    .c08__bar { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 32px); height: 100%; }
+    .c08__brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font: 600 var(--lp-text-sm)/1 var(--lp-font-display); letter-spacing: 0.16em; white-space: nowrap; }
+    .c08__mark { display: grid; place-items: center; width: 34px; height: 34px; border: 1.5px solid currentColor; }
+    .c08__mark svg { width: 18px; height: 18px; }
+    .c08__bar > nav { margin-left: auto; }
+    .c08__nav { display: flex; gap: clamp(18px, 2vw, 28px); font-size: var(--lp-text-sm); }
+    .c08__nav a { text-decoration: none; }
+    .c08__nav a:hover, .c08__member:hover { text-decoration: underline; text-underline-offset: 6px; }
+    .c08__rule { width: 1px; height: 15px; background: currentColor; opacity: 0.35; }
+    .c08__member { display: inline-flex; align-items: center; gap: 8px; font-size: var(--lp-text-sm); text-decoration: none; white-space: nowrap; }
+    .c08__member svg { width: 18px; height: 18px; }
+    @media (width <= 900px) {
+      .c08__nav, .c08__rule { display: none; }
+      .c08__member { margin-left: auto; }
+    }
+
+    /* ---------- H20 editorial-bento-hero: sharp 1px-framed Bento, one large works photo with a stepped shelf, a story card, two tiles, one inverted block ---------- */
+    .h20 { display: grid; min-height: max(640px, 100svh); min-height: max(640px, 100dvh); padding: clamp(12px, 2vw, 28px); background: var(--lp-bg); color: var(--lp-ink); }
+    .h20-grid {
+      display: grid; grid-template-columns: minmax(0, 48fr) minmax(0, 52fr); gap: 1px;
+      min-height: max(600px, calc(100svh - 2 * clamp(12px, 2vw, 28px)));
+      min-height: max(600px, calc(100dvh - 2 * clamp(12px, 2vw, 28px)));
+      border: 1px solid var(--lp-border); border-radius: var(--lp-radius-sm); overflow: hidden; background: var(--lp-border);
+    }
+    .h20-feature { position: relative; overflow: hidden; min-height: 420px; background: var(--lp-bg-alt); }
+    .h20-feature > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .h20-shelf { position: absolute; z-index: 1; left: 0; bottom: 0; display: flex; flex-direction: column; align-items: flex-start; max-width: 80%; }
+    .h20-step { padding: 16px 20px 0 clamp(18px, 2.4vw, 32px); background: var(--lp-bg); border-top-right-radius: var(--lp-radius-sm); }
+    .h20-pill {
+      display: inline-block; padding: 5px 12px; border: 1px solid var(--lp-border-strong); border-radius: var(--lp-radius-pill);
+      font-size: var(--lp-text-xs); font-weight: 600; letter-spacing: 0.04em;
+    }
+    .h20-base {
+      padding: 14px clamp(22px, 3vw, 44px) clamp(20px, 2.6vw, 32px) clamp(18px, 2.4vw, 32px);
+      background: var(--lp-bg); border-top-right-radius: var(--lp-radius-sm);
+    }
+    .h20-title { font-size: clamp(30px, 3.3vw, 48px); line-height: 1.28; }
+    .h20-link { display: inline-block; margin-top: 14px; font-size: var(--lp-text-sm); font-weight: 600; text-underline-offset: 5px; }
+    .h20-side { display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, 1.2fr) auto; gap: 1px; background: var(--lp-border); }
+    .h20-story { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); background: var(--lp-bg); color: inherit; text-decoration: none; }
+    .h20-media { position: relative; overflow: hidden; min-height: 160px; background: var(--lp-bg-alt); }
+    .h20-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .h20-story-text {
+      display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; padding: clamp(16px, 2vw, 28px);
+      font-size: var(--lp-text-lg); font-weight: 600; line-height: 1.5;
+    }
+    .h20-story-text small { font: 500 var(--lp-text-xs)/1 var(--lp-font-mono); letter-spacing: 0.08em; color: var(--lp-ink-muted); }
+    .h20-story:hover .h20-story-text span { text-decoration: underline; text-underline-offset: 5px; }
+    .h20-tiles { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1px; background: var(--lp-border); }
+    .h20-tile { display: grid; grid-template-rows: minmax(0, 1fr) auto; margin: 0; background: var(--lp-bg); }
+    .h20-tile figcaption { padding: 10px 14px 12px; font-size: var(--lp-text-sm); color: var(--lp-ink-secondary); }
+    .h20-ink {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: clamp(18px, 2.2vw, 28px); background: var(--lp-ink); color: var(--lp-bg);
+    }
+    .h20-ink p { font-size: var(--lp-text-base); font-weight: 600; line-height: 1.6; }
+    .h20-ink-link {
+      flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px;
+      border: 1px solid currentColor; border-radius: var(--lp-radius-pill);
+      font-size: var(--lp-text-sm); font-weight: 600; text-decoration: none;
+      transition: background-color var(--lp-dur-ui) var(--lp-ease-ui);
+    }
+    .h20-ink-link:hover { background: color-mix(in srgb, var(--lp-bg) 16%, transparent); }
+    @media (width <= 860px) {
+      .h20-grid { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+      .h20-feature { min-height: 0; aspect-ratio: 4 / 5; }
+      .h20-shelf { max-width: 92%; }
+      .h20-side { grid-template-rows: auto; }
+      .h20-tiles .h20-media { min-height: 150px; }
+      .h20-ink { flex-wrap: wrap; }
+    }
+
+    /* ---------- V14 stacked frameless lookbook: a wordless wide frame over a frame with one smoked-glass band ---------- */
+    .v14 { display: grid; gap: 16px; padding: 16px; }
+    .v14-frame { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border-radius: var(--lp-radius-sm); background: var(--lp-bg-alt); }
+    .v14-frame--wide { aspect-ratio: 21 / 9; }
+    .v14-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .v14-band {
+      position: absolute; left: clamp(16px, 3vw, 40px); bottom: clamp(16px, 3vw, 40px);
+      display: grid; justify-items: start; gap: 10px; max-width: min(460px, calc(100% - 32px));
+      padding: clamp(18px, 2.4vw, 28px); border-radius: var(--lp-radius-sm);
+      background: var(--lp-glass-bg); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--lp-ink);
+    }
+    .v14-band h2 { font-size: var(--lp-text-2xl); letter-spacing: 0.04em; }
+    .v14-link { margin-top: 4px; font-size: var(--lp-text-sm); font-weight: 600; color: var(--lp-ink); text-underline-offset: 5px; }
+    @media (width <= 760px) {
+      .v14-frame--wide { aspect-ratio: 4 / 3; }
+      .v14-frame { aspect-ratio: 3 / 4; }
+      .v14-band { left: 12px; right: 12px; bottom: 12px; max-width: none; }
+    }
+
+    /* ---------- V15 opposite-drifting uneven photo rails around a center line ---------- */
+    .v15 { padding-block: var(--lp-section-py); }
+    .v15-stage {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 440px) minmax(0, 1fr); align-items: center;
+      gap: clamp(20px, 3vw, 48px); width: min(100% - 32px, 1360px); margin-inline: auto;
+    }
+    .v15-rail { height: 540px; overflow: hidden; border-radius: var(--lp-radius-sm); }
+    .v15-track { display: grid; animation: v15-up 26s linear infinite; }
+    .v15-rail--down .v15-track { animation-name: v15-down; }
+    .v15-stage.is-paused .v15-track { animation-play-state: paused; }
+    @keyframes v15-up { 0% { transform: translateY(0); } 50% { transform: translateY(-25%); } 100% { transform: translateY(-50%); } }
+    @keyframes v15-down { 0% { transform: translateY(-50%); } 50% { transform: translateY(-25%); } 100% { transform: translateY(0); } }
+    .v15-set { display: grid; gap: 16px; padding-bottom: 16px; }
+    .v15-ph { border-radius: var(--lp-radius-sm); background: var(--lp-bg-alt); }
+    .v15-ph--full { width: 100%; }
+    .v15-ph--right { width: 74%; justify-self: end; }
+    .v15-ph--left { width: 86%; justify-self: start; }
+    .v15-center { display: grid; justify-items: center; gap: 20px; text-align: center; }
+    .v15-center h2 { font-size: var(--lp-text-3xl); line-height: 1.4; letter-spacing: 0.02em; }
+    .v15-cta {
+      display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; border-radius: var(--lp-radius-pill);
+      background: var(--brand-accent); color: var(--lp-ink-on-accent); font-size: var(--lp-text-sm); font-weight: 600; text-decoration: none;
+      transition: background-color var(--lp-dur-ui) var(--lp-ease-ui);
+    }
+    .v15-cta:hover { background: var(--brand-accent-hover); }
+    .v15-toggle {
+      display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+      border: 1px solid var(--lp-border-strong); border-radius: 50%; background: transparent; color: var(--lp-ink); cursor: pointer;
+    }
+    .v15-toggle svg { width: 14px; height: 14px; fill: currentColor; }
+    .v15-toggle .is-play { display: none; }
+    .v15-stage.is-paused .v15-toggle .is-play { display: block; }
+    .v15-stage.is-paused .v15-toggle .is-pause { display: none; }
+    @media (width <= 768px) {
+      .v15-stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 12px; }
+      .v15-center { grid-column: 1 / -1; grid-row: 1; margin-bottom: 20px; }
+      .v15-rail { height: auto; }
+      .v15-rail--down { margin-top: 40px; }
+      .v15-track { animation: none; }
+      .v15-set { gap: 12px; padding-bottom: 0; }
+      .v15-set + .v15-set, .v15-toggle { display: none; }
+    }
+    /* ---------- V13 alternating spine-bleed showcase + V16 staggered outer-spine pair ---------- */
+    .v13 {
+      --v13-edge: max(16px, calc((100% - var(--lp-container)) / 2));
+      position: relative; display: grid; gap: clamp(72px, 9vw, 128px);
+      padding-block: var(--lp-section-py); background: var(--lp-bg); overflow-x: clip;
+    }
+    .v13-spine, .v16-spine {
+      writing-mode: vertical-rl; white-space: nowrap;
+      font-family: var(--lp-font-display); font-size: clamp(28px, 2.8vw, 40px); font-weight: 700; line-height: 1;
+      letter-spacing: 0.16em; color: var(--lp-ink);
+    }
+    .v13-block { display: grid; grid-template-columns: var(--v13-edge) 72px minmax(0, 1fr); row-gap: clamp(32px, 3.6vw, 52px); }
+    .v13-block--flip { grid-template-columns: minmax(0, 1fr) 72px var(--v13-edge); }
+    .v13-spine { grid-column: 2; grid-row: 1; justify-self: start; align-self: start; }
+    .v13-block--flip .v13-spine { justify-self: end; }
+    .v13-media { position: relative; overflow: hidden; grid-column: 3; grid-row: 1; aspect-ratio: 16 / 9; border-radius: 0; background: var(--lp-bg-alt); }
+    .v13-media img, .v13-media video { width: 100%; height: 100%; object-fit: cover; }
+    .v13-media--stream img, .v13-media--stream video { object-position: 50% 68%; }
+    .v13-block--flip .v13-media { grid-column: 1; }
+    .v13-head { text-align: center; margin-bottom: clamp(-20px, -2vw, -8px); }
+    .v13-head h2 { font-family: var(--lp-font-display); font-size: clamp(30px, 3.6vw, 48px); font-weight: 600; line-height: 1.12; letter-spacing: -0.02em; }
+    .v13-strip {
+      grid-column: 1 / -1; grid-row: 2;
+      width: min(100% - 48px, 1080px); margin-inline: auto;
+      display: grid; grid-template-columns: minmax(168px, 1fr) minmax(0, 3.25fr) auto;
+      column-gap: clamp(20px, 2.6vw, 36px); align-items: end;
+    }
+    .v13-lead {
+      align-self: start;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 16px;
+      padding-right: clamp(8px, 1.4vw, 18px);
+    }
+    .v13-icon { width: 46px; height: 46px; fill: none; stroke: var(--lp-ink); stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; }
+    .v16-icon { width: 52px; height: 52px; fill: none; stroke: var(--lp-ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .v13-h2 { font-size: var(--lp-text-2xl); letter-spacing: 0.08em; line-height: 1.35; }
+    .v16-pill {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 26px;
+      border-radius: var(--lp-radius-pill); background: var(--brand-accent); color: var(--lp-ink-on-accent);
+      font-size: var(--lp-text-sm); font-weight: 600; text-decoration: none;
+      transition: background-color var(--lp-dur-ui) var(--lp-ease-ui);
+    }
+    .v16-pill:hover { background: var(--brand-accent-hover); }
+    .v13-facts {
+      margin: clamp(34px, 3.4vw, 46px) 0 0; padding: 0; list-style: none;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch;
+    }
+    .v13-facts li {
+      display: grid; align-content: start; gap: 14px;
+      padding: 4px clamp(16px, 1.9vw, 24px) 6px;
+      border-left: 1px solid var(--lp-border);
+      font-size: var(--lp-text-sm); line-height: 1.78; color: var(--lp-ink-secondary); white-space: normal;
+    }
+    .v13-facts li:last-child { border-right: 1px solid var(--lp-border); }
+    .v13-fact-ttl { font-size: var(--lp-text-xs); font-weight: 700; letter-spacing: 0.06em; color: var(--lp-ink-muted); line-height: 1.45; }
+    .v13-more {
+      align-self: end; padding: 4px 0 6px;
+      color: var(--brand-accent); font-size: var(--lp-text-sm); font-weight: 600;
+      letter-spacing: 0.02em; text-decoration: none; white-space: nowrap;
+      transition: opacity var(--lp-dur-ui) var(--lp-ease-ui);
+    }
+    .v13-more:hover { text-decoration: underline; text-underline-offset: 5px; opacity: 0.82; }
+
+    .v16 {
+      --v16-pad: clamp(24px, 3vw, 40px);
+      position: relative; padding-block: var(--lp-section-py); background: var(--lp-bg);
+    }
+    .v13 + .v16 { padding-top: clamp(24px, 3vw, 48px); }
+    .v16-bridge-clip {
+      position: absolute; right: 0; top: clamp(-120px, -7vw, -56px); width: clamp(240px, 24vw, 360px); height: clamp(260px, 26vw, 380px);
+      overflow: hidden; pointer-events: none;
+    }
+    .v16-bridge {
+      position: absolute; right: -72px; top: 50%; width: clamp(230px, 22vw, 320px); aspect-ratio: 1.586 / 1;
+      border-radius: 16px; border: 1px solid color-mix(in srgb, var(--lp-bg) 24%, var(--lp-border));
+      background: linear-gradient(135deg, color-mix(in srgb, var(--lp-ink) 86%, var(--lp-surface)) 0%, color-mix(in srgb, var(--lp-ink) 68%, var(--brand-secondary)) 54%, color-mix(in srgb, var(--lp-ink) 92%, var(--lp-surface)) 100%);
+      box-shadow: 0 24px 48px color-mix(in srgb, var(--lp-ink) 20%, transparent), inset 0 1px 0 color-mix(in srgb, var(--lp-bg) 28%, transparent);
+      transform: translateY(calc(-50% + var(--bridge-shift, 0%))) rotate(calc(-22deg + var(--bridge-tilt, 0deg)));
+      transform-origin: center;
+      transition: transform 140ms linear;
+      display: flex; align-items: flex-end; justify-content: space-between; padding: 22px 26px;
+      color: color-mix(in srgb, var(--lp-bg) 68%, var(--lp-ink-muted));
+      font: 600 var(--lp-text-xs)/1 var(--lp-font-mono); letter-spacing: 0.24em;
+    }
+    .v16-bridge::before {
+      content: ""; width: 34px; height: 26px; border-radius: 5px;
+      border: 1px solid color-mix(in srgb, var(--lp-bg) 32%, transparent);
+      background: linear-gradient(135deg, color-mix(in srgb, var(--lp-bg) 22%, transparent), color-mix(in srgb, var(--lp-bg) 6%, transparent));
+    }
+    .v16-pair {
+      position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(28px, 4.5vw, 64px); align-items: start;
+    }
+    .v16-item { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: start; }
+    .v16-item--b { grid-template-columns: minmax(0, 1fr) auto; margin-top: clamp(140px, 15vw, 220px); }
+    .v16-card {
+      display: grid; justify-items: center; text-align: center; gap: 20px; min-width: 0;
+      padding: clamp(36px, 4vw, 56px) var(--v16-pad) clamp(32px, 3.5vw, 44px);
+      border-radius: var(--lp-radius-lg); background: var(--lp-bg-alt);
+    }
+    .v16-item--b .v16-card { padding-bottom: 0; overflow: hidden; }
+    .v16-card h2 { font-size: clamp(22px, 2.2vw, 30px); line-height: 1.38; letter-spacing: 0.04em; }
+    .v16-card .v16-pill { padding: 0 28px; }
+    .v16-bubbles { display: grid; gap: 14px; width: 100%; margin-top: 12px; text-align: left; }
+    .v16-bubble {
+      justify-self: start; max-width: 82%; padding: 12px 18px;
+      border: 1px solid var(--lp-border); border-radius: 18px 18px 18px 4px;
+      background: var(--brand-accent-subtle); color: var(--lp-ink); font-size: var(--lp-text-sm); line-height: 1.55;
+    }
+    .v16-bubble--reply { justify-self: end; border-radius: 18px 18px 4px 18px; }
+    .v16-shot {
+      display: block; width: calc(100% + 2 * var(--v16-pad)); max-width: none; height: auto; aspect-ratio: 16 / 10; object-fit: cover;
+      margin: 16px calc(-1 * var(--v16-pad)) 0;
+    }
+    @media (width <= 900px) {
+      .v16-pair { grid-template-columns: minmax(0, 1fr); }
+      .v16-item--b { margin-top: 0; }
+      .v16-bridge-clip { display: none; }
+    }
+    @media (width <= 860px) {
+      .v13-block, .v13-block--flip { grid-template-columns: minmax(0, 1fr); row-gap: 20px; }
+      .v13-spine, .v13-block--flip .v13-spine { grid-column: 1; grid-row: 1; justify-self: start; margin-left: 16px; writing-mode: horizontal-tb; font-size: 8vw; }
+      .v13-block--flip .v13-spine { justify-self: end; margin: 0 16px 0 0; }
+      .v13-media, .v13-block--flip .v13-media { grid-column: 1; grid-row: 2; aspect-ratio: 4 / 3; }
+      .v13-strip, .v13-facts { grid-template-columns: minmax(0, 1fr); }
+      .v13-strip { grid-column: 1; grid-row: 3; width: min(100% - 32px, 1080px); gap: 12px; }
+      .v13-lead { padding: 0 0 8px; }
+      .v13-facts { margin-top: 0; }
+      .v13-facts li { padding: 14px 0; border-left: 0; border-top: 1px solid var(--lp-border); }
+      .v13-facts li:last-child { border-right: 0; border-bottom: 1px solid var(--lp-border); }
+      .v13-more { justify-self: end; padding-top: 8px; }
+      .v16-item, .v16-item--b { gap: 10px; }
+    }
+
+    /* ---------- C07 tangible deliverable: angled right-cropped monograph photo + understated 20px medium 3-line request ---------- */
+    .c07 { padding-block: clamp(80px, 8.5vw, 120px); background: var(--lp-bg-alt); }
+    .c07__grid {
+      width: min(100% - 48px, 1000px); margin-inline: auto;
+      display: grid; grid-template-columns: minmax(0, 500fr) minmax(0, 398fr);
+      align-items: center; gap: clamp(40px, 7vw, 102px);
+    }
+    .c07__photo { margin: 0; }
+    .c07__photo img, .c07__photo video { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 0; }
+    .c07__body { display: grid; gap: 22px; justify-items: start; }
+    .c07 .c07__body h2 {
+      font-family: var(--lp-font-sans); font-size: clamp(18px, 1.4vw, 20px); font-weight: 500;
+      line-height: 2; letter-spacing: 0.02em;
+    }
+    .c07__line { display: block; }
+    .c07__btn {
+      margin-top: 2px; min-height: 50px; padding: 0 38px; border-radius: var(--lp-radius-pill);
+      font-size: 13px; font-weight: 500; letter-spacing: 0.04em;
+    }
+
+    /* ---------- Showcase adjustments & editorial scroll choreography ---------- */
+    .h20-title { font-size: clamp(30px, 3.6vw, 52px); }
+    @media (width <= 900px) { .c07__grid { grid-template-columns: minmax(0, 1fr); } }
+
+    @keyframes hero-photo-settle {
+      from { transform: scale(1.055); }
+      to { transform: scale(1); }
+    }
+    .h20-feature > img { animation: hero-photo-settle 1.35s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .v14-frame--wide {
+      clip-path: inset(
+        calc((1 - var(--v14-open, 1)) * 8%)
+        calc((1 - var(--v14-open, 1)) * 12%)
+        calc((1 - var(--v14-open, 1)) * 8%)
+        calc((1 - var(--v14-open, 1)) * 12%)
+      );
+      transition: clip-path 120ms linear;
+    }
+    .js-choreo [data-reveal] {
+      opacity: 0;
+      transform: translateY(15px);
+      transition: none;
+    }
+    .js-choreo [data-reveal].is-in {
+      opacity: 1;
+      transform: translateY(0px);
+      transition: opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1), transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: var(--d, 0ms);
+    }
+    .js-choreo .v13-media[data-reveal] img,
+    .js-choreo .c07__photo[data-reveal] img {
+      transform: scale(1.045);
+      transition: none;
+    }
+    .js-choreo .v13-media[data-reveal].is-in img,
+    .js-choreo .c07__photo[data-reveal].is-in img {
+      transform: scale(1);
+      transition: transform 1.15s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* ---------- C09 architectural void sitemap footer: 44% deliberate empty left air + 3 clean sitemap columns ---------- */
+    .c09__footer {
+      padding-block: clamp(64px, 7.5vw, 104px) 32px;
+      background: var(--lp-ink); color: var(--lp-bg); font-size: var(--lp-text-sm);
+    }
+    .c09__upper {
+      display: grid; grid-template-columns: minmax(0, 4.4fr) minmax(0, 5.6fr);
+      gap: clamp(40px, 6vw, 96px); min-height: clamp(200px, 22vw, 272px);
+    }
+    .c09__void { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 48px; }
+    .c09__brand {
+      display: inline-flex; align-items: center; gap: 12px; text-decoration: none;
+      font: 600 var(--lp-text-sm)/1 var(--lp-font-display); letter-spacing: 0.16em;
+    }
+    .c09__mark { display: grid; place-items: center; width: 32px; height: 32px; border: 1.5px solid currentColor; }
+    .c09__mark svg { width: 16px; height: 16px; }
+    .c09__social { display: flex; align-items: center; gap: 20px; list-style: none; margin: 0; padding: 0; }
+    .c09__social a { display: grid; place-items: center; width: 28px; height: 28px; opacity: 0.76; transition: opacity var(--lp-dur-ui) var(--lp-ease-ui); }
+    .c09__social a:hover { opacity: 1; }
+    .c09__social svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .c09__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 3vw, 44px); align-content: start; }
+    .c09__col { display: grid; gap: 14px; align-content: start; list-style: none; margin: 0; padding: 0; }
+    .c09__col a { text-decoration: none; opacity: 0.84; line-height: 1.45; transition: opacity var(--lp-dur-ui) var(--lp-ease-ui); }
+    .c09__col a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 5px; }
+    .c09__lower {
+      margin-top: clamp(48px, 6vw, 80px); padding-top: 24px;
+      border-top: 1px solid color-mix(in srgb, var(--lp-bg) 16%, transparent);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 28px;
+      font-size: var(--lp-text-xs);
+    }
+    .c09__legal { display: flex; flex-wrap: wrap; gap: 8px 24px; list-style: none; margin: 0; padding: 0; }
+    .c09__legal a { text-decoration: none; opacity: 0.68; }
+    .c09__legal a:hover { opacity: 1; }
+    .c09__copy { opacity: 0.6; }
+    @media (width <= 900px) {
+      .c09__upper { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+      .c09__void { flex-direction: row; align-items: center; gap: 24px; }
+    }
+    @media (max-width: 640px) {
+      .h20-ink-link { width: 100%; min-height: 48px; justify-content: center; }
+      .v13-more {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 100%; min-height: 48px; margin-top: 6px; padding: 0 20px;
+        border: 1px solid var(--lp-border-strong); border-radius: var(--lp-radius-pill);
+      }
+      .v16 { --v16-pad: 20px; }
+      .v16-card { padding: 28px var(--v16-pad) 28px; }
+      .v16-item--b .v16-card { padding-bottom: 28px; }
+      .v16-shot, .v16-card > img, .v16-card > picture, .v16-card > video {
+        order: -1; margin: -28px calc(-1 * var(--v16-pad)) 4px;
+      }
+      .v16-card .v16-pill, .v16-pill {
+        order: 2; width: 100%; min-height: 48px; justify-content: center;
+      }
+      .v15-center { width: 100%; }
+      .v15-cta { width: 100%; min-height: 48px; justify-content: center; }
+      .c07__grid { width: min(100% - 32px, 1000px); gap: 28px; }
+      .c07__body { justify-items: stretch; }
+      .c07__btn { width: 100%; min-height: 48px; justify-content: center; }
+      .c09__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .c09__social { gap: 10px; }
+      .c09__social a { width: 44px; height: 44px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
+      html { scroll-behavior: auto; }
+      .v15-toggle { display: none; }
+      .js-choreo [data-reveal] { opacity: 1 !important; transform: none !important; }
+      .v14-frame--wide { clip-path: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="c08__header" data-part="C08" id="C08">
+    <div class="container c08__bar">
+      <a class="c08__brand" href="#top" aria-label="御影倶楽部 トップへ"><span class="c08__mark"><svg data-brand-logo viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="M2 15V3l7 7 7-7v12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter"/></svg></span>ATELIER MIKAGE</a>
+      <nav aria-label="館の案内"><ul class="c08__nav"><li><a href="#V14">館内</a></li><li><a href="#V13">施設と担当者</a></li><li><a href="#V15">館の人</a></li><li><a href="#C07">資料請求</a></li></ul></nav>
+      <span class="c08__rule" aria-hidden="true"></span>
+      <a class="c08__member" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>会員ログイン</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section data-part="H20" id="H20" data-hero class="h20" aria-labelledby="h20-title">
+      <div class="h20-grid">
+        <div class="h20-feature">
+          <img src="../assets/inn.jpg" width="1672" height="941" alt="夕暮れの水平線を切り取る、木組みと石の窓辺" fetchpriority="high" decoding="async" />
+          <div class="h20-shelf" data-reveal style="--d: 80ms">
+            <div class="h20-step"><p class="h20-pill">会員制クラブ</p></div>
+            <div class="h20-base">
+              <h1 class="h20-title" id="h20-title"><span class="ib">書斎と鍛錬室を、</span><span class="ib">一つの館に</span></h1>
+              <a class="h20-link" href="#V14">館内を見る</a>
+            </div>
+          </div>
+        </div>
+        <div class="h20-side">
+          <a class="h20-story" href="#C07" data-reveal style="--d: 140ms">
+            <span class="h20-media"><img src="../assets/tea.jpg" width="1536" height="1024" alt="静かな海を望む畳の席に置かれた茶碗" decoding="async" /></span>
+            <span class="h20-story-text"><small>茶席</small><span>海を望む朝の茶事（月2回）</span></span>
+          </a>
+          <div class="h20-tiles" data-reveal style="--d: 210ms">
+            <figure class="h20-tile">
+              <span class="h20-media"><img src="../assets/clay.jpg" width="1122" height="1402" alt="重ねた皿の縁と、釉に浮く鉄粉の粒" decoding="async" /></span>
+              <figcaption>食堂の器</figcaption>
+            </figure>
+            <figure class="h20-tile">
+              <span class="h20-media"><img src="../assets/bath.jpg" width="1122" height="1402" alt="朝の静かな水面に開いた檜の湯室" decoding="async" /></span>
+              <figcaption>檜の湯室</figcaption>
+            </figure>
+          </div>
+          <div class="h20-ink" data-reveal style="--d: 270ms">
+            <p>入会は会員の紹介制、見学は月2回</p>
+            <a class="h20-ink-link" href="#C07">見学の日程</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="v14" data-part="V14" id="V14" aria-labelledby="v14-title">
+      <div class="v14-frame v14-frame--wide" data-v14-aperture>
+        <img src="../assets/titanium-hall.jpg" width="1248" height="832" alt="チタンの面材と黒いトラバーチンで組んだ、線状の光が走るロビー" loading="lazy" decoding="async" />
+      </div>
+      <div class="v14-frame" data-reveal>
+        <img src="../assets/observatory.jpg" width="1344" height="756" alt="夕暮れの水盤に映る、玄武岩とガラスの別館" loading="lazy" decoding="async" />
+        <div class="v14-band" data-reveal style="--d: 140ms">
+          <h2 id="v14-title">水盤に面した12席の別館書庫</h2>
+          <a class="v14-link" href="#V13">書庫を見る</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="v13" data-part="V13" id="V13" aria-labelledby="v13-title">
+      <div class="v13-head" data-reveal><h2 id="v13-title" lang="en">Facilities</h2></div>
+      <div class="v13-block">
+        <span class="v13-spine" lang="en" aria-hidden="true" data-reveal>WELLNESS</span>
+        <div class="v13-media v13-media--stream" data-reveal style="--d: 80ms" data-living-still>
+          <video src="../videos/stream-vertical.mp4" poster="../assets/cabin-stream-plunge.png" autoplay muted loop playsinline preload="metadata" data-inview-video width="900" height="1200" aria-label="檜の湯室のデッキから階段で下りる、苔むした岩の澄んだ渓流"></video>
+        </div>
+        <div class="v13-strip" data-reveal style="--d: 150ms">
+          <div class="v13-lead">
+            <svg class="v13-icon" viewBox="0 0 52 52" aria-hidden="true"><path d="M8 34c4 0 4 3 9 3s5-3 9-3 4 3 9 3 5-3 9-3M8 42c4 0 4 3 9 3s5-3 9-3 4 3 9 3 5-3 9-3M18 26c0-4 3-5 3-9M26 26c0-4 3-5 3-9M34 26c0-4 3-5 3-9" /></svg>
+            <h3 class="v13-h2">湯室と鍛錬室</h3>
+          </div>
+          <ul class="v13-facts">
+            <li><strong class="v13-fact-ttl">檜の湯室</strong><span>朝6時から夜11時まで源泉掛け流しで利用でき、貸切枠も前日予約に対応</span></li>
+            <li><strong class="v13-fact-ttl">渓流サウナ</strong><span>白樺薪のサウナ室から外階段でそのまま苔岩の渓流水風呂と外気浴デッキへ直結</span></li>
+            <li><strong class="v13-fact-ttl">鍛錬室</strong><span>フリーウェイトとピラティス設備を備え、木曜から日曜は専属トレーナーが常駐</span></li>
+          </ul>
+          <a class="v13-more" href="#C07">施設の案内を見る</a>
+        </div>
+      </div>
+      <div class="v13-block v13-block--flip">
+        <span class="v13-spine" lang="en" aria-hidden="true" data-reveal>LIBRARY</span>
+        <div class="v13-media" data-reveal style="--d: 80ms">
+          <img src="../assets/corp-boardroom-minimal.png" width="1280" height="720" alt="薄いカーテン越しの光が入る、オークの長机だけの閲覧室" loading="lazy" decoding="async" />
+        </div>
+        <div class="v13-strip" data-reveal style="--d: 150ms">
+          <div class="v13-lead">
+            <svg class="v13-icon" viewBox="0 0 52 52" aria-hidden="true"><path d="M26 14c-5-4-11-4-17-3v27c6-1 12-1 17 3 5-4 11-4 17-3V11c-6-1-12-1-17 3zM26 14v27" /></svg>
+            <h3 class="v13-h2">書庫と書斎</h3>
+          </div>
+          <ul class="v13-facts">
+            <li><strong class="v13-fact-ttl">専門蔵書</strong><span>近代建築・造園・工芸の写真集と図面集を中心に約6,000冊を開架で常時公開</span></li>
+            <li><strong class="v13-fact-ttl">水盤閲覧席</strong><span>別館の水盤に面したオーク長机に12席を設け、全席に調光読書灯と電源を完備</span></li>
+            <li><strong class="v13-fact-ttl">個室書斎</strong><span>防音扉と大型モニターを備えた4名までの個室書斎を滞在中の執務・合宿に貸切利用可</span></li>
+          </ul>
+          <a class="v13-more" href="#C07">書庫の利用案内</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="v16" data-part="V16" id="V16" aria-labelledby="v16-title" data-v16-stage>
+      <div class="v16-bridge-clip" aria-hidden="true"><div class="v16-bridge"><span>MIKAGE</span></div></div>
+      <div class="container v16-pair">
+        <div class="v16-item" data-reveal>
+          <span class="v16-spine" lang="en" aria-hidden="true">CONCIERGE</span>
+          <div class="v16-card">
+            <svg class="v16-icon" viewBox="0 0 52 52" aria-hidden="true"><path d="M10 36h32M14 36a12 12 0 0 1 24 0M26 20v-4M22 16h8M8 41h36" /></svg>
+            <h2 id="v16-title"><span class="ib">気軽に話せる</span><br /><span class="ib">専任コンシェルジュ</span></h2>
+            <a class="v16-pill" href="#C07">担当者に相談する</a>
+            <div class="v16-bubbles" data-ui-preview>
+              <div class="v16-bubble"><strong>土曜の夜</strong>、書斎を4名で使えますか</div>
+              <div class="v16-bubble v16-bubble--reply"><strong>19時から</strong>暖炉側の席を押さえました</div>
+              <div class="v16-bubble"><strong>湯室のあと</strong>に軽い夕食を頼みたい</div>
+            </div>
+          </div>
+        </div>
+        <div class="v16-item v16-item--b" data-reveal style="--d: 150ms">
+          <div class="v16-card">
+            <svg class="v16-icon" viewBox="0 0 52 52" aria-hidden="true"><path d="M26 7l15 6v11c0 10-6.5 17-15 21-8.5-4-15-11-15-21V13z" /><path d="M19 26l5 5 9-10" /></svg>
+            <h2 id="v16-title-2"><span class="ib">入館は顔と鍵の</span><br /><span class="ib">二重確認で守ります</span></h2>
+            <a class="v16-pill" href="#C07">警備の仕組みを見る</a>
+            <img class="v16-shot" src="../assets/prototype.jpg" width="1248" height="832" alt="檜の模型の横に置いた、入館ゲート用の光学センサー" loading="lazy" decoding="async" />
+          </div>
+          <span class="v16-spine" lang="en" aria-hidden="true">SECURITY</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="v15" data-part="V15" id="V15" aria-labelledby="v15-title">
+      <div class="v15-stage" data-v15>
+        <div class="v15-rail v15-rail--up">
+          <div class="v15-track">
+            <div class="v15-set">
+              <img class="v15-ph v15-ph--full" src="../assets/cabin-sauna-interior.png" width="1200" height="900" alt="苔むす渓流にガラス越しに面した檜のサウナ室" loading="lazy" decoding="async" />
+              <img class="v15-ph v15-ph--right" src="../assets/principal.jpg" width="864" height="1152" alt="日の差すコンクリートの窓辺に立つ館長のモノクロの肖像" loading="lazy" decoding="async" />
+            </div>
+            <div class="v15-set" aria-hidden="true">
+              <img class="v15-ph v15-ph--full" src="../assets/cabin-sauna-interior.png" width="1200" height="900" alt="" loading="lazy" decoding="async" />
+              <img class="v15-ph v15-ph--right" src="../assets/principal.jpg" width="864" height="1152" alt="" loading="lazy" decoding="async" />
+            </div>
+          </div>
+        </div>
+        <div class="v15-center">
+          <h2 id="v15-title"><span class="ib">館を整える</span><span class="ib">12人</span></h2>
+          <a class="v15-cta" href="#C07">見学を申し込む</a>
+          <button class="v15-toggle" type="button" aria-pressed="false" aria-label="写真と映像の動きを一時停止" data-rail-toggle data-video-toggle>
+            <svg class="is-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.4" height="12" rx="1" /><rect x="9.6" y="2" width="3.4" height="12" rx="1" /></svg>
+            <svg class="is-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.4v11.2L13.4 8z" /></svg>
+          </button>
+        </div>
+        <div class="v15-rail v15-rail--down">
+          <div class="v15-track">
+            <div class="v15-set">
+              <img class="v15-ph v15-ph--left" src="../assets/meal.jpg" width="1122" height="1402" alt="手びねりの器に盛った季節の夕餉" loading="lazy" decoding="async" />
+              <img class="v15-ph v15-ph--full" src="../assets/cabin-hearth-dining.png" width="1200" height="900" alt="暖炉の火を囲む夜の食堂席" loading="lazy" decoding="async" />
+            </div>
+            <div class="v15-set" aria-hidden="true">
+              <img class="v15-ph v15-ph--left" src="../assets/meal.jpg" width="1122" height="1402" alt="" loading="lazy" decoding="async" />
+              <img class="v15-ph v15-ph--full" src="../assets/cabin-hearth-dining.png" width="1200" height="900" alt="" loading="lazy" decoding="async" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="c07" id="C07" data-part="C07">
+      <div class="container c07__grid">
+        <figure class="c07__photo" data-reveal data-living-still>
+          <video src="../videos/monograph-sea.mp4" poster="../assets/monograph.jpg" autoplay muted loop playsinline preload="metadata" data-inview-video width="1248" height="832" aria-label="白い石の台に開いた館の記録の冊子、左ページの写真の海面だけが静かに揺れる"></video>
+        </figure>
+        <div class="c07__body" data-reveal style="--d: 140ms">
+          <h2><span class="c07__line">資料請求でいまなら</span><span class="c07__line">館の記録『御影の一年』を</span><span class="c07__line">無料でお届けします。</span></h2>
+          <a class="btn btn--primary c07__btn" href="#C07">さらに詳しく</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="c09__footer" data-part="C09" id="C09">
+    <div class="container">
+      <div class="c09__upper">
+        <div class="c09__void">
+          <a class="c09__brand" href="#top"><span class="c09__mark"><svg data-brand-logo viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="M2 15V3l7 7 7-7v12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter"/></svg></span>ATELIER MIKAGE</a>
+          <ul class="c09__social" aria-label="公式アカウント">
+            <li><a href="#top" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg></a></li>
+            <li><a href="#top" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></a></li>
+            <li><a href="#top" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5"/><path d="M10 9.5l5.5 2.5-5.5 2.5z" fill="currentColor" stroke="none"/></svg></a></li>
+          </ul>
+        </div>
+        <nav class="c09__cols" aria-label="フッターの案内">
+          <ul class="c09__col">
+            <li><a href="#V14">別館書庫</a></li>
+            <li><a href="#V13">湯室と鍛錬室</a></li>
+            <li><a href="#V13">書庫と書斎</a></li>
+            <li><a href="#H20">茶席と食堂</a></li>
+          </ul>
+          <ul class="c09__col">
+            <li><a href="#V16">専任コンシェルジュ</a></li>
+            <li><a href="#V16">入館の警備</a></li>
+            <li><a href="#V15">館を整える人</a></li>
+            <li><a href="#C07">資料請求</a></li>
+          </ul>
+          <ul class="c09__col">
+            <li><a href="#C07">会員制度</a></li>
+            <li><a href="#C07">見学の日程</a></li>
+            <li><a href="#top">運営会社</a></li>
+            <li><a href="#top">会員ログイン</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="c09__lower">
+        <ul class="c09__legal">
+          <li><a href="#top">会員規約</a></li>
+          <li><a href="#top">特定商取引法に基づく表記</a></li>
+          <li><a href="#top">プライバシーポリシー</a></li>
+        </ul>
+        <small class="c09__copy">© 2027 Atelier Mikage</small>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
+
+      // V15 + inline Living-Still videos: pause/resume together, and only play videos while in view
+      var stage = document.querySelector('[data-v15]');
+      var toggle = stage ? stage.querySelector('[data-rail-toggle]') : null;
+      var videos = Array.prototype.slice.call(document.querySelectorAll('[data-inview-video]'));
+      var userPaused = false;
+      if (reduce) {
+        videos.forEach(function (v) { v.pause(); });
+      } else if ('IntersectionObserver' in window && videos.length) {
+        var vio = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting && !userPaused) e.target.play().catch(function () {});
+            else e.target.pause();
+          });
+        }, { threshold: 0.15 });
+        videos.forEach(function (v) { vio.observe(v); });
+      }
+      if (stage && toggle) {
+        toggle.addEventListener('click', function () {
+          userPaused = stage.classList.toggle('is-paused');
+          toggle.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
+          toggle.setAttribute('aria-label', userPaused ? '写真と映像の動きを再生' : '写真と映像の動きを一時停止');
+          videos.forEach(function (v) {
+            if (userPaused) v.pause();
+            else if (!reduce) v.play().catch(function () {});
+          });
+        });
+      }
+
+      if (reduce) return;
+
+      // Staggered editorial scroll reveal across H20, V14, V13, V16 and C07
+      document.documentElement.classList.add('js-choreo');
+      var items = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-in');
+            }
+          });
+        }, { threshold: 0.14, rootMargin: '0px 0px -6% 0px' });
+        items.forEach(function (el) {
+          if (el.closest('[data-hero]')) {
+            requestAnimationFrame(function () {
+              requestAnimationFrame(function () { el.classList.add('is-in'); });
+            });
+          } else {
+            io.observe(el);
+          }
+        });
+      } else {
+        items.forEach(function (el) { el.classList.add('is-in'); });
+      }
+
+      // Scroll-linked V14 lookbook frame aperture & V16 angled bridge card parallax
+      var aperture = document.querySelector('[data-v14-aperture]');
+      var v16 = document.querySelector('[data-v16-stage]');
+      var syncScroll = function () {
+        var vh = Math.max(1, window.innerHeight);
+        if (aperture) {
+          var ar = aperture.getBoundingClientRect();
+          var ap = clamp((vh - ar.top) / (vh * 0.72), 0, 1);
+          aperture.style.setProperty('--v14-open', ap.toFixed(3));
+        }
+        if (v16) {
+          var vr = v16.getBoundingClientRect();
+          var vp = clamp((vh * 0.8 - vr.top) / (vh * 1.1), -0.5, 1);
+          v16.style.setProperty('--bridge-shift', (14 - vp * 28).toFixed(1) + '%');
+          v16.style.setProperty('--bridge-tilt', (-3 + vp * 6).toFixed(2) + 'deg');
+        }
+      };
+      window.addEventListener('scroll', function () { requestAnimationFrame(syncScroll); }, { passive: true });
+      window.addEventListener('resize', syncScroll);
+      syncScroll();
+    })();
+  </script>
+</body>
+</html>

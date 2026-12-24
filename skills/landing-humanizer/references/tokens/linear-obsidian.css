@@ -1,0 +1,88 @@
+/*
+ * linear-obsidian — Obsidian dark with 1px hairlines and a lavender accent
+ * Measured from Linear (page ground rgb(8, 9, 10)).
+ * Values the measurement did not cover follow the jp-saas-crisp baseline or are derived
+ * from this set's own ink and accent (scrim, glass, hairline, focus ring).
+ * To apply: replace everything from TOKENS:BEGIN through TOKENS:END in a page with the block below.
+ */
+/* TOKENS:BEGIN linear-obsidian */
+:root {
+  /* Typefaces */
+  --lp-font-display: "Inter", "Noto Sans JP", -apple-system, sans-serif;
+  --lp-font-sans: "Inter", "Noto Sans JP", -apple-system, sans-serif;
+  --lp-font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Type scale */
+  --lp-text-xs: 12px;
+  --lp-text-sm: 14px;
+  --lp-text-base: 16px;
+  --lp-text-lg: 18px;
+  --lp-text-xl: 22px;
+  --lp-text-2xl: clamp(24px, 2.6vw, 32px);
+  --lp-text-3xl: clamp(30px, 3.8vw, 44px);
+  --lp-text-hero: clamp(38px, 5vw, 62px);
+
+  /* Leading, tracking and display weight */
+  --lp-leading-display: 1.12;
+  --lp-leading-heading: 1.32;
+  --lp-leading-body: 1.75;
+  --lp-tracking-display: -0.028em;
+  --lp-tracking-body: 0.02em;
+  --lp-weight-display: 600;
+
+  /* Surfaces */
+  --lp-bg: #08090A;
+  --lp-bg-alt: #0F1114;
+  --lp-surface: #14161A;
+  --lp-surface-elevated: #1B1E24;
+  --lp-hero-scrim: linear-gradient(90deg, rgb(8 9 10 / 0.86) 0%, rgb(8 9 10 / 0.48) 55%, rgb(8 9 10 / 0.16) 100%);
+  --lp-glass-bg: rgb(8 9 10 / 0.82);
+
+  /* Ink */
+  --lp-ink: #F7F8F8;
+  --lp-ink-secondary: #A1A7B3;
+  --lp-ink-muted: #787F8C;
+  --lp-ink-on-accent: #FFFFFF;
+  --lp-ink-on-media: #F7F8F8;
+
+  /* Lines */
+  --lp-border: #23262E;
+  --lp-border-strong: #343946;
+  --lp-hairline: rgb(255 255 255 / 0.08);
+
+  /* Brand knobs (override these first for a client brand) */
+  --brand-accent: #5E6AD2;
+  --brand-accent-hover: #717CE0;
+  --brand-accent-subtle: rgb(94 106 210 / 0.16);
+  --brand-secondary: #E2E4E9;
+
+  /* States, badges and focus */
+  --lp-ok: #34D399;
+  --lp-ok-subtle: rgb(52 211 153 / 0.14);
+  --lp-warn: #FBBF24;
+  --lp-warn-subtle: rgb(251 191 36 / 0.14);
+  --lp-badge-bg: rgb(255 255 255 / 0.06);
+  --lp-focus-ring: rgb(94 106 210 / 0.4);
+
+  /* Layout */
+  --lp-container: 1200px;
+  --lp-section-py: clamp(72px, 8vw, 112px);
+  --lp-grid-gap: clamp(20px, 2.4vw, 32px);
+
+  /* Corners */
+  --lp-radius-sm: 6px;
+  --lp-radius-md: 8px;
+  --lp-radius-lg: 12px;
+  --lp-radius-pill: 9999px;
+
+  /* Depth */
+  --lp-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --lp-shadow-elevated: 0 16px 40px rgb(0 0 0 / 0.45);
+
+  /* Motion */
+  --lp-ease-ui: cubic-bezier(0.33, 1, 0.68, 1);
+  --lp-ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  --lp-dur-ui: 160ms;
+  --lp-dur-reveal: 500ms;
+}
+/* TOKENS:END */

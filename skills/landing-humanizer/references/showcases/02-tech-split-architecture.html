@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>北辰アーキテクチャ｜基幹刷新と API 契約基盤の技術設計</title>
+  <meta name="description" content="基幹システムの刷新を API 契約から設計する技術設計スタジオ　権限、契約、移行の順序、内製チームまでを図面に起こします" />
+  <meta name="lh-hashtags" content="#service-site #corporate #btob #ai-saas #consulting-firm #photo-heavy #interactive-ui #dark-precision #sharp-grid" />
+  <!--
+    Showcase 02: edge-to-edge split architecture (VUILD / Asobica composition note)
+    Rhythm: sticky hairline header -> H02 50:50 split with zero outer padding: a daylit Marunouchi studio
+    photograph x a slate slab drawn on a 1px coordinate grid, a 17-char headline and one editorial
+    hairline-arrow link -> T01 two-line manifesto with three working principles beside it
+    -> V04 four one-line index rows swapping four different photographs -> U02 a three-layer system
+    diagram (legacy record layout, contract gateway, new services, orthogonal connectors with protocol
+    labels) + U05 one-line contract diff with four output lines -> T04 inverted band carrying the
+    cut-over order and three figures -> C04 four-field form with live validation.
+    Every link on the page uses the hairline-arrow anatomy; no decorative discs or arcs.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* TOKENS:BEGIN linear-obsidian */
+    :root {
+      /* Typefaces */
+      --lp-font-display: "Inter", "Noto Sans JP", -apple-system, sans-serif;
+      --lp-font-sans: "Inter", "Noto Sans JP", -apple-system, sans-serif;
+      --lp-font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+      /* Type scale */
+      --lp-text-xs: 12px;
+      --lp-text-sm: 14px;
+      --lp-text-base: 16px;
+      --lp-text-lg: 18px;
+      --lp-text-xl: 22px;
+      --lp-text-2xl: clamp(24px, 2.6vw, 32px);
+      --lp-text-3xl: clamp(30px, 3.8vw, 44px);
+      --lp-text-hero: clamp(38px, 5vw, 62px);
+
+      /* Leading, tracking and display weight */
+      --lp-leading-display: 1.12;
+      --lp-leading-heading: 1.32;
+      --lp-leading-body: 1.75;
+      --lp-tracking-display: -0.028em;
+      --lp-tracking-body: 0.02em;
+      --lp-weight-display: 600;
+
+      /* Surfaces */
+      --lp-bg: #08090A;
+      --lp-bg-alt: #0F1114;
+      --lp-surface: #14161A;
+      --lp-surface-elevated: #1B1E24;
+      --lp-hero-scrim: linear-gradient(90deg, rgb(8 9 10 / 0.86) 0%, rgb(8 9 10 / 0.48) 55%, rgb(8 9 10 / 0.16) 100%);
+      --lp-glass-bg: rgb(8 9 10 / 0.82);
+
+      /* Ink */
+      --lp-ink: #F7F8F8;
+      --lp-ink-secondary: #A1A7B3;
+      --lp-ink-muted: #787F8C;
+      --lp-ink-on-accent: #FFFFFF;
+      --lp-ink-on-media: #F7F8F8;
+
+      /* Lines */
+      --lp-border: #23262E;
+      --lp-border-strong: #343946;
+      --lp-hairline: rgb(255 255 255 / 0.08);
+
+      /* Brand knobs (override these first for a client brand) */
+      --brand-accent: #5E6AD2;
+      --brand-accent-hover: #717CE0;
+      --brand-accent-subtle: rgb(94 106 210 / 0.16);
+      --brand-secondary: #E2E4E9;
+
+      /* States, badges and focus */
+      --lp-ok: #34D399;
+      --lp-ok-subtle: rgb(52 211 153 / 0.14);
+      --lp-warn: #FBBF24;
+      --lp-warn-subtle: rgb(251 191 36 / 0.14);
+      --lp-badge-bg: rgb(255 255 255 / 0.06);
+      --lp-focus-ring: rgb(94 106 210 / 0.4);
+
+      /* Layout */
+      --lp-container: 1200px;
+      --lp-section-py: clamp(72px, 8vw, 112px);
+      --lp-grid-gap: clamp(20px, 2.4vw, 32px);
+
+      /* Corners */
+      --lp-radius-sm: 6px;
+      --lp-radius-md: 8px;
+      --lp-radius-lg: 12px;
+      --lp-radius-pill: 9999px;
+
+      /* Depth */
+      --lp-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+      --lp-shadow-elevated: 0 16px 40px rgb(0 0 0 / 0.45);
+
+      /* Motion */
+      --lp-ease-ui: cubic-bezier(0.33, 1, 0.68, 1);
+      --lp-ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+      --lp-dur-ui: 160ms;
+      --lp-dur-reveal: 500ms;
+    }
+    /* TOKENS:END */
+
+    /* ---------- Base ---------- */
+    :root { --hdr: 60px; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: var(--hdr); }
+    body {
+      margin: 0; background: var(--lp-bg); color: var(--lp-ink);
+      font-family: var(--lp-font-sans); font-size: var(--lp-text-base);
+      line-height: var(--lp-leading-body); letter-spacing: var(--lp-tracking-body);
+      font-feature-settings: "palt" 1; line-break: strict; -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; }
+    h1, h2, h3 {
+      font-family: var(--lp-font-display); font-weight: var(--lp-weight-display);
+      line-height: var(--lp-leading-heading); letter-spacing: var(--lp-tracking-display);
+      word-break: auto-phrase; text-wrap: balance; margin: 0;
+    }
+    p { margin: 0; text-wrap: pretty; }
+    .ib { display: inline-block; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .container { width: min(100% - 32px, var(--lp-container)); margin-inline: auto; }
+    .mono { font-family: var(--lp-font-mono); font-variant-numeric: tabular-nums; letter-spacing: 0; }
+    :focus-visible { outline: 2px solid var(--lp-focus-ring); outline-offset: 3px; }
+
+    /* ---------- Signature link: label + extending hairline + thin circled arrow ---------- */
+    .cta-hairline-arrow {
+      --line: 44px; --line-hover: 68px; --disc: 28px;
+      display: inline-flex; align-items: center; gap: 14px; min-height: 44px; padding: 0;
+      border: 0; background: none; color: var(--lp-ink); cursor: pointer;
+      font: 600 var(--lp-text-sm)/1.2 var(--lp-font-sans); letter-spacing: 0.06em; text-decoration: none; white-space: nowrap;
+    }
+    .cta-hairline-arrow__line { display: block; width: var(--line); height: 1px; background: currentColor; transition: width 260ms var(--lp-ease-ui); }
+    .cta-hairline-arrow__disc {
+      width: var(--disc); height: var(--disc); flex: none; border-radius: 50%; display: grid; place-items: center;
+      border: 1px solid currentColor; transition: background-color var(--lp-dur-ui) var(--lp-ease-ui), color var(--lp-dur-ui) var(--lp-ease-ui), border-color var(--lp-dur-ui) var(--lp-ease-ui);
+    }
+    .cta-hairline-arrow__disc svg { width: 40%; height: 40%; }
+    .cta-hairline-arrow:hover .cta-hairline-arrow__line, .cta-hairline-arrow:focus-visible .cta-hairline-arrow__line { width: var(--line-hover); }
+    .cta-hairline-arrow:hover .cta-hairline-arrow__disc { background: var(--brand-accent); border-color: var(--brand-accent); color: var(--lp-ink-on-accent); }
+    .cta-hairline-arrow--lg { --line: 56px; --line-hover: 92px; --disc: 44px; font-size: var(--lp-text-base); font-weight: 600; }
+    .cta-hairline-arrow--lg .cta-hairline-arrow__disc { border-color: var(--brand-accent); color: var(--brand-accent); }
+    .cta-hairline-arrow--sm { --line: 20px; --line-hover: 32px; --disc: 26px; font-size: var(--lp-text-xs); }
+
+    /* ---------- C06 header: one hairline row ---------- */
+    .c06-head { position: sticky; top: 0; z-index: 50; height: var(--hdr); background: var(--lp-glass-bg); border-bottom: 1px solid var(--lp-border); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+    .c06-head__inner { height: 100%; display: flex; align-items: center; gap: 32px; padding-inline: clamp(16px, 2.4vw, 32px); }
+    .c06-logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; font-size: var(--lp-text-sm); letter-spacing: 0.08em; white-space: nowrap; }
+    .c06-logo svg { width: 24px; height: 24px; }
+    .c06-nav { display: flex; gap: 28px; margin-left: auto; font-size: var(--lp-text-sm); }
+    .c06-nav a { text-decoration: none; color: var(--lp-ink-secondary); }
+    .c06-nav a:hover { color: var(--lp-ink); }
+    @media (width <= 760px) { .c06-nav { display: none; } .c06-head .cta-hairline-arrow { margin-left: auto; } }
+
+    /* ---------- H02 edge-to-edge 50:50 split ---------- */
+    .h02 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: max(580px, calc(100vh - var(--hdr))); }
+    .h02-media { position: relative; overflow: hidden; background: var(--lp-bg-alt); }
+    .h02-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 46% 50%; }
+    .h02-caption {
+      position: absolute; left: clamp(16px, 2.4vw, 32px); bottom: clamp(16px, 2.4vw, 32px);
+      display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px;
+      background: var(--lp-glass-bg); color: var(--lp-ink); border: 1px solid var(--lp-border);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-size: var(--lp-text-xs);
+    }
+    .h02-caption i { width: 6px; height: 6px; background: var(--brand-accent); }
+    .h02-slab {
+      position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+      padding: clamp(56px, 7vw, 112px) clamp(28px, 5.6vw, 96px); background: var(--lp-bg-alt);
+      border-left: 1px solid var(--lp-border);
+    }
+    .h02-grid { position: absolute; inset: 0; pointer-events: none; color: var(--lp-ink-muted); }
+    .h02-grid::before {
+      content: ""; position: absolute; inset: 0;
+      background-image: linear-gradient(var(--lp-border) 1px, transparent 1px), linear-gradient(90deg, var(--lp-border) 1px, transparent 1px);
+      background-size: 25% 25%; background-position: -1px -1px;
+      -webkit-mask-image: linear-gradient(180deg, black 0%, black 70%, transparent 100%); mask-image: linear-gradient(180deg, black 0%, black 70%, transparent 100%);
+    }
+    .h02-tick { position: absolute; width: 11px; height: 11px; transform: translate(-50%, -50%); }
+    .h02-tick::before, .h02-tick::after { content: ""; position: absolute; background: var(--lp-ink-secondary); }
+    .h02-tick::before { left: 5px; top: 0; width: 1px; height: 11px; }
+    .h02-tick::after { top: 5px; left: 0; width: 11px; height: 1px; }
+    .h02-slab h1 { position: relative; z-index: 1; font-size: clamp(36px, 4.4vw, 66px); line-height: 1.12; letter-spacing: -0.035em; max-width: 9em; }
+    .h02-slab p { position: relative; z-index: 1; margin-top: 24px; color: var(--lp-ink-secondary); font-size: var(--lp-text-base); max-width: 24em; }
+    .h02-cta {
+      position: relative; z-index: 1; margin-top: clamp(36px, 5vw, 56px);
+      display: inline-grid; grid-template-columns: auto auto; align-items: stretch; min-height: 58px;
+      background: var(--lp-ink); color: var(--lp-bg); border: 1px solid var(--lp-ink); text-decoration: none;
+      box-shadow: 6px 6px 0 color-mix(in srgb, var(--brand-accent) 75%, transparent);
+      transition: transform var(--lp-dur-ui) var(--lp-ease-ui), box-shadow var(--lp-dur-ui) var(--lp-ease-ui);
+    }
+    .h02-cta:hover { transform: translate(-2px, -2px); box-shadow: 9px 9px 0 color-mix(in srgb, var(--brand-accent) 75%, transparent); }
+    .h02-cta-main { display: flex; align-items: center; padding: 0 26px; font-size: 16px; font-weight: 700; letter-spacing: 0.04em; }
+    .h02-cta-sub { display: inline-flex; align-items: center; gap: 6px; padding: 0 18px; background: var(--brand-accent); color: var(--lp-ink-on-accent); font: 700 13px/1 var(--lp-font-mono); }
+    .h02-cta-sub svg { width: 15px; height: 15px; }
+    @media (width <= 860px) {
+      .h02 { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+      .h02-media { height: 46vh; min-height: 280px; }
+      .h02-slab { border-left: 0; border-top: 1px solid var(--lp-border); padding-block: 72px; }
+      .h02-cta-main { padding: 0 18px; font-size: 15px; }
+      .h02-cta-sub { padding: 0 12px; }
+    }
+
+    /* ---------- Section index row (vuild.co.jp): number | Japanese label ... English label, on a hairline ---------- */
+    .sec-idx {
+      display: flex; align-items: baseline; gap: 14px; margin-bottom: clamp(36px, 5vw, 64px); padding-top: 14px;
+      border-top: 1px solid var(--lp-border-strong); font-size: var(--lp-text-sm); color: var(--lp-ink-secondary);
+    }
+    .sec-idx .mono { color: var(--lp-ink); }
+    .sec-idx i { width: 1px; height: 12px; background: var(--lp-border-strong); }
+    .sec-idx__en { margin-left: auto; font: 500 var(--lp-text-sm)/1 var(--lp-font-sans); letter-spacing: 0.02em; color: var(--lp-ink); }
+    .t04 .sec-idx { border-top-color: color-mix(in srgb, var(--lp-bg) 40%, transparent); color: color-mix(in srgb, var(--lp-bg) 72%, transparent); }
+    .t04 .sec-idx .mono, .t04 .sec-idx__en { color: var(--lp-bg); }
+    .t04 .sec-idx i { background: color-mix(in srgb, var(--lp-bg) 40%, transparent); }
+
+    /* ---------- T01 manifesto + three working principles ---------- */
+    .t01 { padding-block: clamp(88px, 10vw, 150px); }
+    .t01-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--lp-grid-gap); row-gap: 48px; align-items: end; }
+    .t01 h2 { grid-column: 1 / span 8; font-size: clamp(36px, 6vw, 92px); line-height: 1.1; letter-spacing: -0.045em; font-weight: 600; }
+    .t01 h2 .t01-dim { color: var(--lp-ink-muted); }
+    .t01-rules { grid-column: 9 / span 4; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--lp-border-strong); }
+    .t01-rules li { display: grid; grid-template-columns: 3em minmax(0, 1fr); padding: 16px 0; border-bottom: 1px solid var(--lp-border); font-size: var(--lp-text-sm); }
+    .t01-rules .mono { color: var(--brand-accent); font-size: var(--lp-text-xs); padding-top: 3px; }
+    @media (width <= 900px) { .t01 h2, .t01-rules { grid-column: 1 / -1; } }
+
+    /* ---------- V04 one-line index rows swap a large photograph ---------- */
+    .v04 { padding-block: clamp(88px, 10vw, 140px); background: var(--lp-surface); border-block: 1px solid var(--lp-border); }
+    .v04-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+    .v04-media { position: sticky; top: calc(var(--hdr) + 32px); aspect-ratio: 5 / 4; overflow: hidden; background: var(--lp-bg-alt); border: 1px solid var(--lp-border); }
+    .v04-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.03); transition: opacity 260ms var(--lp-ease-ui), transform 900ms var(--lp-ease-reveal); }
+    .v04-media img.is-on { opacity: 1; transform: none; }
+    .v04-count { position: absolute; right: 12px; top: 12px; z-index: 1; padding: 5px 10px; background: var(--lp-glass-bg); color: var(--lp-ink); border: 1px solid var(--lp-border); font-size: var(--lp-text-xs); }
+    .v04-side h2 { font-size: var(--lp-text-2xl); margin-bottom: clamp(28px, 4vw, 48px); }
+    .v04-rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--lp-border-strong); }
+    .v04-row {
+      display: grid; grid-template-columns: 3em minmax(0, 1fr) auto; align-items: center; gap: 4px 16px; width: 100%;
+      padding: clamp(18px, 2.2vw, 26px) 0; border: 0; border-bottom: 1px solid var(--lp-border); background: none; color: var(--lp-ink-muted);
+      font: inherit; text-align: left; cursor: pointer; transition: color var(--lp-dur-ui) var(--lp-ease-ui);
+    }
+    .v04-row .mono { font-size: var(--lp-text-xs); }
+    .v04-name { font-family: var(--lp-font-display); font-size: clamp(22px, 2.4vw, 34px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
+    .v04-tag { font: 500 var(--lp-text-xs)/1 var(--lp-font-mono); padding: 6px 10px; border: 1px solid var(--lp-border-strong); white-space: nowrap; }
+    .v04-note { grid-column: 2 / -1; max-height: 0; overflow: hidden; opacity: 0; font-size: var(--lp-text-sm); color: var(--lp-ink-secondary); transition: max-height var(--lp-dur-reveal) var(--lp-ease-reveal), opacity var(--lp-dur-ui) var(--lp-ease-ui); }
+    .v04-row[aria-pressed="true"] { color: var(--lp-ink); }
+    .v04-row[aria-pressed="true"] .mono { color: var(--brand-accent); }
+    .v04-row[aria-pressed="true"] .v04-tag { border-color: var(--brand-accent); color: var(--brand-accent); }
+    .v04-row[aria-pressed="true"] .v04-note { max-height: 3em; opacity: 1; }
+    .v04-row:hover { color: var(--lp-ink); }
+    @media (width <= 860px) {
+      .v04-grid { grid-template-columns: minmax(0, 1fr); }
+      .v04-media { position: relative; top: 0; aspect-ratio: 4 / 3; }
+    }
+    @media (width <= 420px) { .v04-tag { display: none; } .v04-row { grid-template-columns: 2.4em minmax(0, 1fr); } }
+
+    /* ---------- U02 three-layer system diagram + U05 contract diff ---------- */
+    .u02 {
+      padding-block: clamp(96px, 10vw, 150px); background-color: var(--lp-bg);
+      background-image: linear-gradient(var(--lp-hairline) 1px, transparent 1px), linear-gradient(90deg, var(--lp-hairline) 1px, transparent 1px);
+      background-size: 40px 40px; background-position: -1px -1px;
+    }
+    .u02-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 40px; }
+    .u02 h2 { font-size: var(--lp-text-3xl); max-width: 14em; }
+    .u02-legend { display: flex; gap: 20px; font-size: var(--lp-text-xs); color: var(--lp-ink-muted); }
+    .u02-legend span { display: inline-flex; align-items: center; gap: 8px; }
+    .u02-legend i { width: 22px; height: 0; border-top: 1px solid var(--lp-ink-secondary); }
+    .u02-legend i.is-async { border-top-style: dashed; }
+
+    .arch { display: grid; grid-template-columns: minmax(0, 1fr) 124px minmax(0, 1.1fr) 124px minmax(0, 1fr); align-items: stretch; margin-top: clamp(40px, 5vw, 64px); }
+    .arch-node { position: relative; background: var(--lp-surface); border: 1px solid var(--lp-border-strong); display: flex; flex-direction: column; }
+    .arch-node--gw { border-color: var(--brand-accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-accent) 14%, transparent); }
+    .arch-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--lp-border); }
+    .arch-head h3 { font-size: var(--lp-text-base); font-weight: 600; letter-spacing: 0; }
+    .arch-head .mono { font-size: 11px; color: var(--lp-ink-muted); white-space: nowrap; }
+    .arch-node--gw .arch-head { background: color-mix(in srgb, var(--brand-accent) 12%, var(--lp-surface)); }
+    .arch-body { padding: 16px; display: grid; gap: 14px; align-content: start; flex: 1; }
+    .arch-db { display: flex; align-items: center; gap: 14px; }
+    .arch-db svg { width: 46px; height: 56px; flex: none; color: var(--lp-ink-secondary); }
+    .arch-db b { display: block; font-size: var(--lp-text-sm); }
+    .arch-db span { font: 400 11px/1.5 var(--lp-font-mono); color: var(--lp-ink-muted); }
+    .arch-rec { margin: 0; padding: 12px 14px; background: var(--lp-bg-alt); border: 1px solid var(--lp-border); font: 400 12px/1.75 var(--lp-font-mono); color: var(--lp-ink-secondary); white-space: pre; overflow-x: auto; }
+    .arch-rec .hl { color: var(--lp-warn); }
+    .arch-eps { list-style: none; margin: 0; padding: 0; border: 1px solid var(--lp-border); }
+    .arch-eps li { display: grid; grid-template-columns: 3.6em minmax(0, 1fr); gap: 8px; padding: 9px 12px; border-bottom: 1px solid var(--lp-border); font: 400 12px/1.4 var(--lp-font-mono); }
+    .arch-eps li:last-child { border-bottom: 0; }
+    .arch-eps b { font-weight: 500; color: var(--brand-accent); }
+    .arch-check { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--lp-ok); background: var(--lp-ok-subtle); color: var(--lp-ok); font-size: var(--lp-text-xs); font-weight: 600; }
+    .arch-check svg { width: 16px; height: 16px; flex: none; }
+    .arch-check .mono { margin-left: auto; font-weight: 500; }
+    .arch-svcs { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .arch-svcs li { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 12px; border: 1px solid var(--lp-border); background: var(--lp-bg-alt); font-size: var(--lp-text-sm); }
+    .arch-svcs li i { width: 8px; height: 8px; background: var(--lp-ok); }
+    .arch-svcs .mono { font-size: 11px; color: var(--lp-ink-muted); }
+
+    .arch-link { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; padding-inline: 6px; }
+    .arch-link__wire { position: relative; width: 100%; height: 0; border-top: 1px solid var(--lp-ink-secondary); }
+    .arch-link__wire.is-async { border-top-style: dashed; }
+    .arch-link__wire::after { content: ""; position: absolute; right: -1px; top: -5px; border: 5px solid transparent; border-left: 7px solid var(--lp-ink-secondary); border-right: 0; }
+    .arch-link__wire--back::before { content: ""; position: absolute; left: -1px; top: -5px; border: 5px solid transparent; border-right: 7px solid var(--lp-ink-secondary); border-left: 0; }
+    .arch-link .mono { font-size: 11px; color: var(--lp-ink-secondary); text-align: center; line-height: 1.4; }
+    @media (width <= 980px) {
+      .arch { grid-template-columns: minmax(0, 1fr); }
+      .arch-link { flex-direction: row; justify-content: flex-start; height: 72px; padding: 0 0 0 28px; }
+      .arch-link__wire { width: 0; height: 100%; border-top: 0; border-left: 1px solid var(--lp-ink-secondary); flex: none; }
+      .arch-link__wire.is-async { border-left-style: dashed; }
+      .arch-link__wire::after { right: auto; top: auto; left: -5px; bottom: -1px; border: 5px solid transparent; border-top: 7px solid var(--lp-ink-secondary); border-bottom: 0; }
+      .arch-link__wire--back::before { left: -5px; top: -1px; border: 5px solid transparent; border-bottom: 7px solid var(--lp-ink-secondary); border-top: 0; }
+      .arch-link .mono { text-align: left; padding-left: 14px; }
+    }
+
+    .u05 { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(24px, 5vw, 72px); align-items: start; margin-top: clamp(56px, 7vw, 96px); padding-top: clamp(40px, 5vw, 56px); border-top: 1px solid var(--lp-border); }
+    .u05 h3 { font-size: var(--lp-text-2xl); }
+    .u05-term { border: 1px solid var(--lp-border-strong); background: var(--lp-surface); overflow: hidden; }
+    .u05-cmd { display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 20px; border-bottom: 1px solid var(--lp-border); background: var(--lp-surface-elevated); }
+    .u05-cmd code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; font: 500 var(--lp-text-sm)/1.6 var(--lp-font-mono); color: var(--lp-ink); scrollbar-width: none; }
+    .u05-cmd code::before { content: "$ "; color: var(--brand-accent); }
+    .u05-copy { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--lp-border-strong); background: transparent; color: var(--lp-ink-secondary); cursor: pointer; }
+    .u05-copy:hover { color: var(--lp-ink); border-color: var(--lp-ink-muted); }
+    .u05-copy svg { width: 16px; height: 16px; }
+    .u05-copy .ico-done { display: none; color: var(--lp-ok); }
+    .u05-copy.is-done .ico-done { display: block; }
+    .u05-copy.is-done .ico-copy { display: none; }
+    .u05-out { margin: 0; padding: 18px 20px 20px; font: 400 var(--lp-text-sm)/1.9 var(--lp-font-mono); color: var(--lp-ink-secondary); overflow-x: auto; white-space: pre; }
+    .u05-out .k { display: inline-block; width: 6.5ch; font-weight: 500; }
+    .u05-out .k--info { color: var(--lp-ink-muted); }
+    .u05-out .k--break { color: var(--lp-warn); }
+    .u05-out .k--warn { color: var(--brand-accent); }
+    .u05-out .k--ok { color: var(--lp-ok); }
+    @media (width <= 860px) { .u05 { grid-template-columns: minmax(0, 1fr); } .u05-out { font-size: var(--lp-text-xs); } }
+
+    /* ---------- T04 inverted band: cut-over order + three figures ---------- */
+    .t04 { background: var(--lp-ink); color: var(--lp-bg); padding-block: clamp(96px, 11vw, 160px); }
+    .t04 h2 { font-size: clamp(34px, 5vw, 74px); line-height: 1.12; letter-spacing: -0.04em; max-width: 11em; }
+    .t04-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 7vw, 112px); margin-top: clamp(48px, 6vw, 88px); align-items: start; }
+    .t04-figs { display: grid; border-top: 1px solid color-mix(in srgb, var(--lp-bg) 30%, transparent); }
+    .t04-fig { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 16px; padding: 18px 0; border-bottom: 1px solid color-mix(in srgb, var(--lp-bg) 18%, transparent); }
+    .t04-fig .t04-pre { font-size: var(--lp-text-sm); opacity: 0.72; }
+    .t04-fig b { font: 600 clamp(36px, 4vw, 60px)/1 var(--lp-font-display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+    .t04-fig small { font-size: var(--lp-text-base); font-weight: 500; margin-left: 4px; }
+    .t04-order h3 { font: 500 var(--lp-text-xs)/1 var(--lp-font-mono); letter-spacing: 0.06em; opacity: 0.7; margin-bottom: 18px; }
+    .t04-steps { list-style: none; margin: 0; padding: 0; position: relative; }
+    .t04-steps::before { content: ""; position: absolute; left: 7px; top: 12px; bottom: 12px; border-left: 1px solid color-mix(in srgb, var(--lp-bg) 34%, transparent); }
+    .t04-steps li { position: relative; display: grid; grid-template-columns: 30px 6.5em minmax(0, 1fr); align-items: baseline; gap: 12px; padding: 14px 0; }
+    .t04-steps li i { position: relative; top: 2px; width: 15px; height: 15px; border: 1px solid var(--lp-bg); background: var(--lp-ink); }
+    .t04-steps li.is-done i { background: var(--lp-bg); }
+    .t04-steps .mono { font-size: var(--lp-text-xs); opacity: 0.72; }
+    .t04-steps b { font-size: clamp(17px, 1.6vw, 21px); font-weight: 600; }
+    @media (width <= 860px) { .t04-grid { grid-template-columns: minmax(0, 1fr); } }
+    @media (width <= 420px) { .t04-steps li { grid-template-columns: 26px minmax(0, 1fr); } .t04-steps .mono { grid-column: 2; } .t04-steps b { grid-column: 2; } }
+
+    /* ---------- C04 four-field form ---------- */
+    .c04 { padding-block: clamp(96px, 11vw, 150px); }
+    .c04-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 7vw, 120px); align-items: start; }
+    .c04-side h2 { font-size: var(--lp-text-3xl); }
+    .c04-steps { list-style: none; margin: clamp(32px, 4vw, 48px) 0 0; padding: 0; border-top: 1px solid var(--lp-border); }
+    .c04-steps li { display: grid; grid-template-columns: 3em minmax(0, 1fr); padding: 14px 0; border-bottom: 1px solid var(--lp-border); font-size: var(--lp-text-sm); color: var(--lp-ink-secondary); }
+    .c04-steps .mono { color: var(--brand-accent); font-size: var(--lp-text-xs); padding-top: 3px; }
+    .c04-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 28px; }
+    .c04-form[hidden] { display: none; }
+    .c04-field { display: grid; gap: 6px; }
+    .c04-field--wide { grid-column: 1 / -1; }
+    .c04-field label { font-size: var(--lp-text-xs); letter-spacing: 0.08em; color: var(--lp-ink-muted); }
+    .c04-field input, .c04-field select {
+      width: 100%; min-height: 48px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--lp-border-strong); border-radius: 0;
+      background: transparent; color: var(--lp-ink); font: 500 var(--lp-text-lg)/1.4 var(--lp-font-sans); appearance: none; -webkit-appearance: none;
+      transition: border-color var(--lp-dur-ui) var(--lp-ease-ui);
+    }
+    .c04-field select { background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(-45deg, transparent 50%, currentColor 50%); background-position: calc(100% - 12px) 22px, calc(100% - 6px) 22px; background-size: 6px 6px; background-repeat: no-repeat; }
+    .c04-field select option { background: var(--lp-surface); color: var(--lp-ink); }
+    .c04-field input:focus, .c04-field select:focus { outline: none; border-bottom-color: var(--brand-accent); box-shadow: 0 1px 0 var(--brand-accent); }
+    .c04-field input[aria-invalid="true"] { border-bottom-color: var(--lp-warn); }
+    .c04-field input[aria-invalid="false"].is-touched { border-bottom-color: var(--lp-ok); }
+    .c04-err { min-height: 1.4em; font-size: var(--lp-text-xs); color: var(--lp-warn); }
+    .c04-send { grid-column: 1 / -1; display: flex; align-items: center; gap: 20px; padding-top: 8px; }
+    .c04-done { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: center; padding: 32px; border: 1px solid var(--lp-ok); background: var(--lp-ok-subtle); }
+    .c04-done[hidden] { display: none; }
+    .c04-done svg { width: 48px; height: 48px; color: var(--lp-ok); }
+    .c04-done h3 { font-size: var(--lp-text-xl); }
+    .c04-done p { margin-top: 4px; color: var(--lp-ink-secondary); word-break: auto-phrase; }
+    @media (width <= 860px) { .c04-grid { grid-template-columns: minmax(0, 1fr); } }
+    @media (width <= 520px) { .c04-form { grid-template-columns: minmax(0, 1fr); } }
+
+    /* ---------- C06 footer: three columns ---------- */
+    .c06-foot { padding-block: 72px 40px; border-top: 1px solid var(--lp-border); font-size: var(--lp-text-sm); color: var(--lp-ink-secondary); }
+    .c06-foot__grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
+    .c06-foot .c06-logo { color: var(--lp-ink); }
+    .c06-foot address { font-style: normal; margin-top: 16px; line-height: 1.9; }
+    .c06-foot h3 { font: 500 var(--lp-text-xs)/1 var(--lp-font-mono); letter-spacing: 0.08em; color: var(--lp-ink-muted); margin-bottom: 16px; }
+    .c06-foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .c06-foot a { text-decoration: none; }
+    .c06-foot a:hover { color: var(--lp-ink); }
+    .c06-foot small { display: block; margin-top: 56px; font-size: var(--lp-text-xs); color: var(--lp-ink-muted); }
+    @media (width <= 720px) { .c06-foot__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .c06-foot__brand { grid-column: 1 / -1; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+      .v04-media img { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="c06-head" data-part="C06">
+    <div class="c06-head__inner">
+      <a class="c06-logo" href="#top" aria-label="北辰アーキテクチャ トップへ">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M12 2.5v19M2.5 12h19" stroke="currentColor" stroke-width="1" opacity="0.5" /><rect x="10" y="5" width="4" height="4" fill="var(--brand-accent)" /></svg>
+        北辰アーキテクチャ
+      </a>
+      <nav class="c06-nav" aria-label="ページ内">
+        <a href="#V04">領域</a>
+        <a href="#U02">構成</a>
+        <a href="#T04">実績</a>
+        <a href="#C04">相談</a>
+      </nav>
+      <a class="cta-hairline-arrow cta-hairline-arrow--sm" href="#C04">相談する<span class="cta-hairline-arrow__line" aria-hidden="true"></span><span class="cta-hairline-arrow__disc" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M7 3l3 3-3 3" /></svg></span></a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="h02" data-part="H02" id="H02" data-hero aria-labelledby="h02-title">
+      <div class="h02-media">
+        <img src="../assets/corp-boardroom-minimal.png" width="1280" height="720" alt="薄いカーテン越しに自然光が入る丸の内スタジオの打ち合わせ室とオーク材の長机" fetchpriority="high" decoding="async" />
+      </div>
+      <div class="h02-slab">
+        <div class="h02-grid" aria-hidden="true">
+          <i class="h02-tick" style="left: 25%; top: 25%;"></i><i class="h02-tick" style="left: 75%; top: 25%;"></i><i class="h02-tick" style="left: 50%; top: 75%;"></i>
+        </div>
+        <h1 id="h02-title"><span class="ib">基幹刷新を、</span><span class="ib">API 契約から</span><span class="ib">設計する</span></h1>
+        <p><span class="ib">汎用機の業務を止めずに、</span><span class="ib">新しいサービスへ移す技術設計</span></p>
+        <a class="h02-cta" href="#C04"><span class="h02-cta-main">初回技術相談を予約</span><span class="h02-cta-sub"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="12" height="11" /><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3" /></svg>60 MIN</span></a>
+      </div>
+    </section>
+
+    <section class="t01" data-part="T01" id="T01" aria-labelledby="t01-title">
+      <div class="container t01-grid">
+        <h2 id="t01-title"><span class="ib">作り直す前に、</span><br /><span class="ib t01-dim">つなぎ目を</span><span class="ib">決める</span></h2>
+        <ol class="t01-rules">
+          <li><span class="mono">01</span>データの持ち主を、先に決める</li>
+          <li><span class="mono">02</span>契約を先に書き、実装はあとから</li>
+          <li><span class="mono">03</span>止める順番まで図面に書く</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="v04" data-part="V04" id="V04" aria-labelledby="v04-title">
+      <div class="container"><div class="sec-idx"><span class="mono">01</span><i aria-hidden="true"></i><span>設計の範囲</span><span class="sec-idx__en">Domains</span></div></div>
+      <div class="container v04-grid">
+        <div class="v04-media">
+          <span class="v04-count mono" aria-hidden="true">01 / 04</span>
+          <img class="is-on" src="../assets/saas-backoffice-team.png" width="1280" height="720" alt="オフィスでノートパソコンを前に話し合う情報システム部の二人" loading="lazy" decoding="async" />
+          <img src="../assets/recruit-studio-whiteboard.png" width="1280" height="720" alt="白木のテーブルを囲んで API の設計を話し合う3人" loading="lazy" decoding="async" />
+          <img src="../assets/saas-warehouse-tablet.png" width="1280" height="720" alt="物流倉庫で新しい在庫画面をタブレットで確かめる現場責任者" loading="lazy" decoding="async" />
+          <img src="../assets/conf-foyer-expo.png" width="1280" height="720" alt="社内の成果発表会で試作機を囲んで話すエンジニアたち" loading="lazy" decoding="async" />
+        </div>
+        <div class="v04-side">
+          <h2 id="v04-title">4つの設計領域</h2>
+          <ul class="v04-rows">
+            <li><button type="button" class="v04-row" data-i="0" aria-pressed="true"><span class="mono">01</span><span class="v04-name">権限とデータの所在</span><span class="v04-tag">経営会議</span><span class="v04-note">どの業務がどのデータの持ち主かを、移行前に決める</span></button></li>
+            <li><button type="button" class="v04-row" data-i="1" aria-pressed="false"><span class="mono">02</span><span class="v04-name">API 契約の設計</span><span class="v04-tag">OpenAPI 3.1</span><span class="v04-note">型と互換性の規則を、実装より先に書いて合意する</span></button></li>
+            <li><button type="button" class="v04-row" data-i="2" aria-pressed="false"><span class="mono">03</span><span class="v04-name">現場システムの移行</span><span class="v04-tag">WMS・MES</span><span class="v04-note">倉庫と工場の端末を、止めずに新しい契約へ</span></button></li>
+            <li><button type="button" class="v04-row" data-i="3" aria-pressed="false"><span class="mono">04</span><span class="v04-name">内製チームの設計</span><span class="v04-tag">体制</span><span class="v04-note">契約を守り続けるチームを、採用から一緒に作る</span></button></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="u02" data-part="U02" id="U02" aria-labelledby="u02-title">
+      <div class="container">
+        <div class="sec-idx"><span class="mono">02</span><i aria-hidden="true"></i><span>構成</span><span class="sec-idx__en">Architecture</span></div>
+        <div class="u02-top">
+          <h2 id="u02-title"><span class="ib">既存の基幹を止めずに、</span><span class="ib">契約で切り離す</span></h2>
+          <p class="u02-legend" aria-hidden="true"><span><i></i>同期</span><span><i class="is-async"></i>非同期</span></p>
+        </div>
+        <div class="arch" role="group" aria-label="既存の基幹システムと新サービスの間に契約ゲートウェイを置く構成図">
+          <article class="arch-node">
+            <div class="arch-head"><h3>既存の基幹</h3><span class="mono">z/OS · COBOL</span></div>
+            <div class="arch-body">
+              <div class="arch-db">
+                <svg viewBox="0 0 46 56" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><ellipse cx="23" cy="8" rx="20" ry="6" /><path d="M3 8v40c0 3.3 9 6 20 6s20-2.7 20-6V8" /><path d="M3 21c0 3.3 9 6 20 6s20-2.7 20-6M3 34c0 3.3 9 6 20 6s20-2.7 20-6" /></svg>
+                <div><b>受注マスタ</b><span>Db2 · 夜間バッチ 02:00</span></div>
+              </div>
+<pre class="arch-rec">01 ORD-REC.
+   05 ORD-NO    PIC 9(10).
+   05 CUST-CD   PIC X(8).
+   <span class="hl">05 POST-CD   PIC X(7).</span>
+   05 ORD-QTY   PIC 9(5).</pre>
+            </div>
+          </article>
+          <div class="arch-link">
+            <span class="mono">CDC · MQ</span>
+            <span class="arch-link__wire is-async" aria-hidden="true"></span>
+            <span class="mono">変更だけを送る</span>
+          </div>
+          <article class="arch-node arch-node--gw">
+            <div class="arch-head"><h3>契約ゲートウェイ</h3><span class="mono">OpenAPI 3.1 · gRPC</span></div>
+            <div class="arch-body">
+              <ul class="arch-eps">
+                <li><b>GET</b>/v1/orders/{id}</li>
+                <li><b>POST</b>/v1/orders</li>
+                <li><b>rpc</b>stock.Reserve</li>
+              </ul>
+              <p class="arch-check"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3 3 7-7" /></svg>スキーマを検証<span class="mono">142 paths</span></p>
+            </div>
+          </article>
+          <div class="arch-link">
+            <span class="mono">REST · gRPC</span>
+            <span class="arch-link__wire arch-link__wire--back" aria-hidden="true"></span>
+            <span class="mono">契約どおりの型だけ</span>
+          </div>
+          <article class="arch-node">
+            <div class="arch-head"><h3>新サービス群</h3><span class="mono">Go · Kubernetes</span></div>
+            <div class="arch-body">
+              <ul class="arch-svcs">
+                <li><i aria-hidden="true"></i>受注<span class="mono">orders-svc</span></li>
+                <li><i aria-hidden="true"></i>在庫<span class="mono">stock-svc</span></li>
+                <li><i aria-hidden="true"></i>請求<span class="mono">billing-svc</span></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="u05" data-part="U05" id="U05">
+          <h3><span class="ib">PR ごとに、</span><span class="ib">契約の差分を検査</span></h3>
+          <div class="u05-term">
+            <div class="u05-cmd">
+              <code id="u05-line">npx hokushin contract diff main..HEAD</code>
+              <button type="button" class="u05-copy" aria-label="コマンドをコピー">
+                <svg class="ico-copy" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5" /><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5" /></svg>
+                <svg class="ico-done" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3 3 7-7" /></svg>
+              </button>
+              <span class="u05-status sr-only" aria-live="polite"></span>
+            </div>
+<pre class="u05-out"><span class="k k--info">read</span>openapi/orders.yaml · 142 paths
+<span class="k k--break">BREAK</span>GET /v1/orders/{id}  postal_code string → integer
+<span class="k k--warn">WARN</span>GET /v1/orders  limit max 100 → 50
+<span class="k k--ok">OK</span>互換の変更 9 件</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="t04" data-part="T04" id="T04" aria-labelledby="t04-title">
+      <div class="container">
+        <div class="sec-idx"><span class="mono">03</span><i aria-hidden="true"></i><span>これまでの仕事</span><span class="sec-idx__en">Track record</span></div>
+        <h2 id="t04-title"><span class="ib">止める順番まで、</span><span class="ib">図面に書く</span></h2>
+        <div class="t04-grid">
+          <div class="t04-figs">
+            <div class="t04-fig"><span class="t04-pre">支援した企業</span><b>37<small>社</small></b></div>
+            <div class="t04-fig"><span class="t04-pre">移行を判定したシステム</span><b>1,840<small>本</small></b></div>
+            <div class="t04-fig"><span class="t04-pre">設計者</span><b>6<small>名</small></b></div>
+          </div>
+          <div class="t04-order">
+            <h3>ある物流企業の切り替え順</h3>
+            <ol class="t04-steps">
+              <li class="is-done"><i aria-hidden="true"></i><span class="mono">2025.10</span><b>照会系を API に置き換え</b></li>
+              <li class="is-done"><i aria-hidden="true"></i><span class="mono">2026.02</span><b>受注の登録を新サービスへ</b></li>
+              <li><i aria-hidden="true"></i><span class="mono">2026.07</span><b>在庫引当を契約経由に</b></li>
+              <li><i aria-hidden="true"></i><span class="mono">2027.01</span><b>夜間バッチと汎用機を停止</b></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="c04" data-part="C04" id="C04" aria-labelledby="c04-title">
+      <div class="container"><div class="sec-idx"><span class="mono">04</span><i aria-hidden="true"></i><span>初回相談</span><span class="sec-idx__en">Contact</span></div></div>
+      <div class="container c04-grid">
+        <div class="c04-side">
+          <h2 id="c04-title">初回技術相談 60分</h2>
+          <ol class="c04-steps">
+            <li><span class="mono">01</span>今の構成図とデータの流れを伺う</li>
+            <li><span class="mono">02</span>切り離せるつなぎ目を、その場で3つ</li>
+            <li><span class="mono">03</span>2営業日以内に、メモと次の一手を送付</li>
+          </ol>
+        </div>
+        <div>
+          <form class="c04-form" novalidate>
+            <div class="c04-field">
+              <label for="c04-company">会社名</label>
+              <input id="c04-company" name="company" type="text" autocomplete="organization" required aria-describedby="c04-company-e" />
+              <span class="c04-err" id="c04-company-e" aria-live="polite"></span>
+            </div>
+            <div class="c04-field">
+              <label for="c04-name">お名前</label>
+              <input id="c04-name" name="name" type="text" autocomplete="name" required aria-describedby="c04-name-e" />
+              <span class="c04-err" id="c04-name-e" aria-live="polite"></span>
+            </div>
+            <div class="c04-field c04-field--wide">
+              <label for="c04-mail">メールアドレス</label>
+              <input id="c04-mail" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="c04-mail-e" />
+              <span class="c04-err" id="c04-mail-e" aria-live="polite"></span>
+            </div>
+            <div class="c04-field c04-field--wide">
+              <label for="c04-topic">相談したい領域</label>
+              <select id="c04-topic" name="topic">
+                <option>権限とデータの所在</option>
+                <option>API 契約の設計</option>
+                <option>現場システムの移行</option>
+                <option>内製チームの設計</option>
+              </select>
+            </div>
+            <div class="c04-send">
+              <button type="submit" class="cta-hairline-arrow cta-hairline-arrow--lg">相談を予約する<span class="cta-hairline-arrow__line" aria-hidden="true"></span><span class="cta-hairline-arrow__disc" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h8M7 3l3 3-3 3" /></svg></span></button>
+            </div>
+          </form>
+          <div class="c04-done" hidden tabindex="-1">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="44" height="44" /><path d="M14 25l7 7 13-14" /></svg>
+            <div>
+              <h3>受け付けました</h3>
+              <p class="c04-done-line" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="c06-foot" data-part="C06">
+    <div class="container">
+      <div class="c06-foot__grid">
+        <div class="c06-foot__brand">
+          <a class="c06-logo" href="#top">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M12 2.5v19M2.5 12h19" stroke="currentColor" stroke-width="1" opacity="0.5" /><rect x="10" y="5" width="4" height="4" fill="var(--brand-accent)" /></svg>
+            北辰アーキテクチャ
+          </a>
+        </div>
+        <div>
+          <h3>STUDIO</h3>
+          <ul><li><a href="#V04">設計領域</a></li><li><a href="#U02">構成</a></li><li><a href="#T04">実績</a></li></ul>
+        </div>
+        <div>
+          <h3>COMPANY</h3>
+          <ul><li><a href="#top">会社概要</a></li><li><a href="#C04">初回技術相談</a></li><li><a href="#top">プライバシーポリシー</a></li></ul>
+        </div>
+      </div>
+      <small>© 2026 Hokushin Architecture LLC.</small>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // V04: hover, focus or tap on a row swaps the photograph
+      const rows = [...document.querySelectorAll('.v04-row')];
+      const shots = [...document.querySelectorAll('.v04-media img')];
+      const count = document.querySelector('.v04-count');
+      const pick = (i) => {
+        rows.forEach((r, k) => r.setAttribute('aria-pressed', String(k === i)));
+        shots.forEach((s, k) => s.classList.toggle('is-on', k === i));
+        if (count) count.textContent = '0' + (i + 1) + ' / 0' + rows.length;
+      };
+      rows.forEach((r, i) => {
+        r.addEventListener('mouseenter', () => pick(i));
+        r.addEventListener('focus', () => pick(i));
+        r.addEventListener('click', () => pick(i));
+      });
+
+      // U05: copy the one-line command
+      const copyBtn = document.querySelector('.u05-copy');
+      const cmd = document.getElementById('u05-line');
+      const status = document.querySelector('.u05-status');
+      if (copyBtn && cmd) copyBtn.addEventListener('click', () => {
+        const text = cmd.textContent.trim();
+        const done = () => {
+          copyBtn.classList.add('is-done');
+          if (status) status.textContent = 'コピーしました';
+          setTimeout(() => { copyBtn.classList.remove('is-done'); if (status) status.textContent = ''; }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, done);
+        else done();
+      });
+
+      // C04: live validation after the first blur, inline completion state
+      const form = document.querySelector('.c04-form');
+      const doneBox = document.querySelector('.c04-done');
+      if (form) {
+        const rules = {
+          company: (v) => (v ? '' : '会社名を入力してください'),
+          name: (v) => (v ? '' : 'お名前を入力してください'),
+          email: (v) => (!v ? 'メールアドレスを入力してください' : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'メールアドレスの形式を確認してください'),
+        };
+        const fields = [...form.querySelectorAll('input[required]')];
+        const check = (input) => {
+          const msg = (rules[input.name] || (() => ''))(input.value.trim());
+          const err = document.getElementById(input.getAttribute('aria-describedby'));
+          input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+          if (err) err.textContent = msg;
+          return !msg;
+        };
+        fields.forEach((f) => {
+          f.addEventListener('blur', () => { f.classList.add('is-touched'); check(f); });
+          f.addEventListener('input', () => { if (f.classList.contains('is-touched')) check(f); });
+        });
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          fields.forEach((f) => f.classList.add('is-touched'));
+          const bad = fields.filter((f) => !check(f));
+          if (bad.length) { bad[0].focus(); return; }
+          const data = new FormData(form);
+          const line = doneBox && doneBox.querySelector('.c04-done-line');
+          if (line) line.textContent = data.get('company') + '　' + data.get('name') + ' 様　「' + data.get('topic') + '」について2営業日以内にご連絡';
+          form.hidden = true;
+          if (doneBox) { doneBox.hidden = false; doneBox.focus({ preventScroll: reduce }); }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

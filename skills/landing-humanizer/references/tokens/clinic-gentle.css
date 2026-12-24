@@ -1,0 +1,88 @@
+/*
+ * clinic-gentle — Soft rounded Gothic on mint-white with a calm green accent
+ * Measured from Japanese clinic and local hospitality sites.
+ * Values the measurement did not cover follow the jp-saas-crisp baseline or are derived
+ * from this set's own ink and accent (scrim, glass, hairline, focus ring).
+ * To apply: replace everything from TOKENS:BEGIN through TOKENS:END in a page with the block below.
+ */
+/* TOKENS:BEGIN clinic-gentle */
+:root {
+  /* Typefaces */
+  --lp-font-display: "Zen Maru Gothic", "Noto Sans JP", "Hiragino Maru Gothic ProN", sans-serif;
+  --lp-font-sans: "Zen Maru Gothic", "Noto Sans JP", "Hiragino Maru Gothic ProN", sans-serif;
+  --lp-font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Type scale */
+  --lp-text-xs: 12px;
+  --lp-text-sm: 14px;
+  --lp-text-base: 16px;
+  --lp-text-lg: 18px;
+  --lp-text-xl: 22px;
+  --lp-text-2xl: clamp(24px, 2.6vw, 32px);
+  --lp-text-3xl: clamp(30px, 3.8vw, 44px);
+  --lp-text-hero: clamp(32px, 4.2vw, 46px);
+
+  /* Leading, tracking and display weight */
+  --lp-leading-display: 1.38;
+  --lp-leading-heading: 1.42;
+  --lp-leading-body: 1.9;
+  --lp-tracking-display: 0.01em;
+  --lp-tracking-body: 0.04em;
+  --lp-weight-display: 700;
+
+  /* Surfaces */
+  --lp-bg: #FCFDFB;
+  --lp-bg-alt: #F1F6F3;
+  --lp-surface: #FFFFFF;
+  --lp-surface-elevated: #F7FAF8;
+  --lp-hero-scrim: linear-gradient(90deg, rgb(32 49 44 / 0.82) 0%, rgb(32 49 44 / 0.42) 55%, rgb(32 49 44 / 0.12) 100%);
+  --lp-glass-bg: rgb(252 253 251 / 0.86);
+
+  /* Ink */
+  --lp-ink: #20312C;
+  --lp-ink-secondary: #465A53;
+  --lp-ink-muted: #6A7E77;
+  --lp-ink-on-accent: #FFFFFF;
+  --lp-ink-on-media: #F8FAFC;
+
+  /* Lines */
+  --lp-border: #DCE6E1;
+  --lp-border-strong: #BBD0C6;
+  --lp-hairline: rgb(32 49 44 / 0.08);
+
+  /* Brand knobs (override these first for a client brand) */
+  --brand-accent: #277363;
+  --brand-accent-hover: #1D5B4E;
+  --brand-accent-subtle: #E7F3F0;
+  --brand-secondary: #374E47;
+
+  /* States, badges and focus */
+  --lp-ok: #15803D;
+  --lp-ok-subtle: #DCFCE7;
+  --lp-warn: #B45309;
+  --lp-warn-subtle: #FEF3C7;
+  --lp-badge-bg: #E7F3F0;
+  --lp-focus-ring: rgb(39 115 99 / 0.28);
+
+  /* Layout */
+  --lp-container: 1120px;
+  --lp-section-py: clamp(72px, 8vw, 112px);
+  --lp-grid-gap: clamp(20px, 2.4vw, 32px);
+
+  /* Corners */
+  --lp-radius-sm: 8px;
+  --lp-radius-md: 14px;
+  --lp-radius-lg: 22px;
+  --lp-radius-pill: 9999px;
+
+  /* Depth */
+  --lp-shadow-sm: 0 1px 3px rgb(32 49 44 / 0.06);
+  --lp-shadow-elevated: 0 16px 40px rgb(32 49 44 / 0.08);
+
+  /* Motion */
+  --lp-ease-ui: cubic-bezier(0.33, 1, 0.68, 1);
+  --lp-ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  --lp-dur-ui: 200ms;
+  --lp-dur-reveal: 560ms;
+}
+/* TOKENS:END */

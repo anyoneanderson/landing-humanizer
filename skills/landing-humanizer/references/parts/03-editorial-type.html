@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>パーツ 3／8｜文字組・章見出しと場面転換（T01–T11） | landing-humanizer</title>
+  <meta name="description" content="大判の宣言文、超特大の連番と写真、縦書きと横書きの対比、背景色の反転、斜線と波形の境界、ロゴの横流し、色座布団の見出し、余白に置く3つの数字、説明文ゼロの章見出し3型" />
+  <meta name="lh-hashtags" content="#corporate #brand-site #typography-led #scroll-choreography #sharp-grid" />
+  <!--
+    Parts catalog 3/8: editorial typography, caption-free chapter headings and section turns (T01-T11).
+    Every example belongs to one fictional practice, 「白樺設計室」 (an architecture and timber-structure office).
+    These parts carry the page with type, color fields and dividers instead of boxes: no eyebrow above an h2, no caption under it.
+    Copy a part by taking its <section data-part="..">, the CSS under its ID comment and its script under the same comment.
+    Every part passes landing-humanizer-check.mjs --catalog-part with FAIL 0 under all 10 token sets.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Shippori+Mincho:wght@500;600&family=Space+Grotesk:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* TOKENS:BEGIN architect-mono */
+    :root {
+      /* Typefaces */
+      --lp-font-display: "Space Grotesk", "Noto Sans JP", sans-serif;
+      --lp-font-sans: "Space Grotesk", "Noto Sans JP", sans-serif;
+      --lp-font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+      /* Type scale */
+      --lp-text-xs: 12px;
+      --lp-text-sm: 14px;
+      --lp-text-base: 16px;
+      --lp-text-lg: 18px;
+      --lp-text-xl: 22px;
+      --lp-text-2xl: clamp(24px, 2.6vw, 32px);
+      --lp-text-3xl: clamp(32px, 4.4vw, 52px);
+      --lp-text-hero: clamp(42px, 5.8vw, 72px);
+
+      /* Leading, tracking and display weight */
+      --lp-leading-display: 1.08;
+      --lp-leading-heading: 1.24;
+      --lp-leading-body: 1.78;
+      --lp-tracking-display: -0.03em;
+      --lp-tracking-body: 0.02em;
+      --lp-weight-display: 700;
+
+      /* Surfaces */
+      --lp-bg: #FFFFFF;
+      --lp-bg-alt: #F4F4F5;
+      --lp-surface: #FFFFFF;
+      --lp-surface-elevated: #FAFAFA;
+      --lp-hero-scrim: linear-gradient(90deg, rgb(9 9 11 / 0.82) 0%, rgb(9 9 11 / 0.42) 55%, rgb(9 9 11 / 0.12) 100%);
+      --lp-glass-bg: rgb(255 255 255 / 0.86);
+
+      /* Ink */
+      --lp-ink: #09090B;
+      --lp-ink-secondary: #3F3F46;
+      --lp-ink-muted: #71717A;
+      --lp-ink-on-accent: #FFFFFF;
+      --lp-ink-on-media: #F8FAFC;
+
+      /* Lines */
+      --lp-border: #D4D4D8;
+      --lp-border-strong: #18181B;
+      --lp-hairline: rgb(9 9 11 / 0.08);
+
+      /* Brand knobs (override these first for a client brand) */
+      --brand-accent: #18181B;
+      --brand-accent-hover: #27272A;
+      --brand-accent-subtle: #F4F4F5;
+      --brand-secondary: #DC2626;
+
+      /* States, badges and focus */
+      --lp-ok: #15803D;
+      --lp-ok-subtle: #DCFCE7;
+      --lp-warn: #B45309;
+      --lp-warn-subtle: #FEF3C7;
+      --lp-badge-bg: #F4F4F5;
+      --lp-focus-ring: rgb(220 38 38 / 0.32);
+
+      /* Layout */
+      --lp-container: 1200px;
+      --lp-section-py: clamp(72px, 8vw, 112px);
+      --lp-grid-gap: clamp(20px, 2.4vw, 32px);
+
+      /* Corners */
+      --lp-radius-sm: 0px;
+      --lp-radius-md: 0px;
+      --lp-radius-lg: 0px;
+      --lp-radius-pill: 9999px;
+
+      /* Depth */
+      --lp-shadow-sm: none;
+      --lp-shadow-elevated: 0 0 0 1px rgb(9 9 11 / 0.12);
+
+      /* Motion */
+      --lp-ease-ui: cubic-bezier(0.33, 1, 0.68, 1);
+      --lp-ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+      --lp-dur-ui: 200ms;
+      --lp-dur-reveal: 560ms;
+    }
+    /* TOKENS:END */
+
+    /* ---------- Base (shared by every parts catalog) ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--lp-bg);
+      color: var(--lp-ink);
+      font-family: var(--lp-font-sans);
+      font-size: var(--lp-text-base);
+      line-height: var(--lp-leading-body);
+      letter-spacing: var(--lp-tracking-body);
+      font-feature-settings: "palt" 1;
+      line-break: strict;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; }
+    h1, h2, h3 {
+      font-family: var(--lp-font-display);
+      font-weight: var(--lp-weight-display);
+      line-height: var(--lp-leading-heading);
+      letter-spacing: var(--lp-tracking-display);
+      word-break: auto-phrase;
+      text-wrap: balance;
+      margin: 0;
+    }
+    p { margin: 0; text-wrap: pretty; }
+    ul, ol { margin: 0; padding: 0; list-style: none; }
+    [hidden] { display: none !important; }
+    .ib { display: inline-block; }
+    .tnum { font-variant-numeric: tabular-nums; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .container { width: min(100% - 32px, var(--lp-container)); margin-inline: auto; }
+    :focus-visible { outline: 3px solid var(--lp-focus-ring); outline-offset: 2px; }
+
+    /* Catalog chrome: the file title and the part ID in each section's corner */
+    .cat-head { padding: 20px 0; border-bottom: 1px solid var(--lp-border); }
+    .cat-head__title { font: 500 var(--lp-text-sm)/1.4 var(--lp-font-mono); color: var(--lp-ink-muted); letter-spacing: 0.02em; }
+    .part { position: relative; padding-block: var(--lp-section-py); }
+    .part-id {
+      position: absolute; top: 14px; left: 16px; z-index: 3; margin: 0;
+      font: 500 var(--lp-text-xs)/1.2 var(--lp-font-mono); letter-spacing: 0.04em; color: var(--lp-ink-muted);
+    }
+    .part-id code { margin-right: 6px; color: var(--brand-accent); font: inherit; font-weight: 600; }
+    .part h2 { font-size: var(--lp-text-3xl); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 48px; padding: 0 22px; border: 1px solid transparent; border-radius: var(--lp-radius-md);
+      font: 600 var(--lp-text-base)/1 var(--lp-font-sans); letter-spacing: 0.02em; text-decoration: none; cursor: pointer;
+      transition: background-color var(--lp-dur-ui) var(--lp-ease-ui), color var(--lp-dur-ui) var(--lp-ease-ui);
+    }
+    .btn--primary { background: var(--brand-accent); color: var(--lp-ink-on-accent); }
+    .btn--primary:hover { background: var(--brand-accent-hover); }
+    .btn--ghost { background: transparent; color: inherit; border-color: currentColor; }
+    /* ---------- T01 oversized manifesto ---------- */
+    .t01 { padding-block: clamp(120px, 16vw, 220px); }
+    .t01__text {
+      max-width: 13em; margin-left: clamp(0px, 8vw, 120px);
+      font-size: clamp(40px, 6.6vw, 100px); line-height: 1.12;
+    }
+
+    /* ---------- T02 poster numerals with photo pairs ---------- */
+    .t02 h2 { margin-bottom: clamp(40px, 6vw, 80px); }
+    .t02__list { display: grid; gap: clamp(56px, 8vw, 112px); }
+    .t02__row { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr); gap: clamp(20px, 4vw, 64px); align-items: end; }
+    .t02__row:nth-child(2) { grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.8fr); }
+    .t02__row:nth-child(2) .t02__photo { order: -1; }
+    .t02__num {
+      display: block; font: 600 clamp(56px, 7vw, 92px)/0.9 var(--lp-font-display);
+      letter-spacing: -0.04em; color: var(--brand-accent);
+    }
+    .t02__name { margin-top: 18px; font-size: var(--lp-text-2xl); }
+    .t02__photo img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--lp-radius-md); }
+
+    /* ---------- T03 vertical heading against horizontal specs ---------- */
+    .t03__grid { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 0.9fr); gap: clamp(24px, 5vw, 80px); align-items: start; }
+    .t03__title {
+      writing-mode: vertical-rl; text-orientation: mixed; word-break: normal;
+      font-size: clamp(34px, 4.6vw, 64px); line-height: 1.5; letter-spacing: 0.12em; height: 8.6em;
+    }
+    .t03__photo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+    .t03__specs { align-self: end; border-top: 1px solid var(--lp-border-strong); }
+    .t03__specs div { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--lp-border); }
+    .t03__specs dt { color: var(--lp-ink-muted); font-size: var(--lp-text-sm); }
+    .t03__specs dd { margin: 0; font-weight: 500; }
+
+    /* ---------- T04 color inversion band ---------- */
+    .t04 { background: var(--lp-ink); color: var(--lp-bg); padding-block: clamp(96px, 12vw, 168px); }
+    .t04 .part-id, .t04 .part-id code { color: inherit; opacity: 0.72; }
+    .t04__row { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; gap: clamp(40px, 6vw, 96px); }
+    .t04 h2 { font-size: clamp(30px, 4.2vw, 60px); line-height: 1.2; }
+    .t04 h2 span { display: inline-block; }
+    /* Three process lines ruled by translucent hairlines; the label column stays quiet and the act reads as one line. */
+    .t04__steps { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid color-mix(in srgb, var(--lp-bg) 22%, transparent); }
+    .t04__steps li { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); align-items: baseline; gap: 20px; padding-block: clamp(18px, 1.8vw, 24px); border-top: 1px solid color-mix(in srgb, var(--lp-bg) 22%, transparent); }
+    .t04__steps span { color: color-mix(in srgb, var(--lp-bg) 62%, transparent); font-size: var(--lp-text-sm); letter-spacing: 0.08em; }
+    .t04__steps b { font-weight: 500; font-size: var(--lp-text-lg); line-height: 1.5; }
+
+    /* ---------- T05 angled and wave dividers ---------- */
+    .t05 { padding-block: 0; }
+    .t05__upper { background: var(--lp-bg-alt); padding: clamp(96px, 11vw, 150px) 0 clamp(40px, 5vw, 64px); }
+    .t05__wave { display: block; width: 100%; height: clamp(48px, 7vw, 110px); margin-bottom: -1px; background: var(--brand-accent); }
+    .t05__wave path { fill: var(--lp-bg-alt); }
+    .t05__lower {
+      background: var(--brand-accent); color: var(--lp-ink-on-accent);
+      padding: clamp(40px, 5vw, 72px) 0 clamp(120px, 14vw, 190px);
+      clip-path: polygon(0 0, 100% 0, 100% 78%, 0 100%);
+    }
+    .t05 h2 { font-size: clamp(34px, 5vw, 68px); }
+    .t05__lower .container { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
+
+    /* ---------- T06 two logo marquees drifting in opposite directions ---------- */
+    .t06 { overflow: hidden; }
+    .t06 h2 { margin-bottom: clamp(36px, 5vw, 56px); }
+    .t06__rails {
+      display: grid; gap: clamp(28px, 3.5vw, 44px);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0, black 9%, black 91%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0, black 9%, black 91%, transparent 100%);
+    }
+    .t06__rail { display: flex; width: max-content; animation: t06-drift 46s linear infinite; }
+    .t06__rail--reverse { animation-direction: reverse; animation-duration: 52s; }
+    .t06:hover .t06__rail, .t06:focus-within .t06__rail { animation-play-state: paused; }
+    .t06__set { display: flex; gap: clamp(40px, 5vw, 72px); padding-right: clamp(40px, 5vw, 72px); }
+    .t06__logo {
+      display: inline-flex; align-items: center; gap: 12px; white-space: nowrap;
+      font: 600 clamp(18px, 1.4vw, 20px)/1 var(--lp-font-display); color: var(--lp-ink-secondary);
+    }
+    .t06__logo svg { width: 36px; height: 36px; flex: none; }
+    @keyframes t06-drift { to { transform: translateX(-50%); } }
+
+    /* ---------- T07 knockout highlight statement ---------- */
+    .t07__text { max-width: 15em; font-size: clamp(36px, 5.6vw, 84px); line-height: 1.32; }
+    .t07__plate {
+      padding: 0.02em 0.18em; background: var(--brand-accent); color: var(--lp-ink-on-accent);
+      -webkit-box-decoration-break: clone; box-decoration-break: clone;
+    }
+
+    /* ---------- T08 up to three airy numerals ---------- */
+    .t08 { padding-block: clamp(110px, 13vw, 180px); }
+    /* All figures share one baseline: no staggered offsets between them. */
+    .t08__figs {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: last baseline;
+      gap: 32px clamp(32px, 5vw, 64px); margin-top: clamp(48px, 7vw, 96px);
+    }
+    .t08__fig { display: flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+    .t08__label { font-size: var(--lp-text-base); color: var(--lp-ink-secondary); }
+    .t08__num { font: 600 clamp(64px, 9vw, 128px)/1 var(--lp-font-display); letter-spacing: -0.04em; }
+    .t08__unit { font: 600 var(--lp-text-xl)/1 var(--lp-font-display); }
+
+    /* ---------- T09 centered standalone English chapter heading (zero eyebrow, zero <p> caption) ---------- */
+    .t09 { padding-block: var(--lp-section-py); }
+    .t09__head { text-align: center; margin-bottom: clamp(44px, 5vw, 72px); }
+    .t09__title {
+      font-family: var(--lp-font-display); font-size: clamp(30px, 3.6vw, 48px); font-weight: 600;
+      line-height: 1.12; letter-spacing: -0.02em; color: var(--lp-ink);
+    }
+    .t09__plates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--lp-grid-gap); }
+    .t09__plate { margin: 0; display: grid; gap: 12px; }
+    .t09__plate img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--lp-radius-sm); }
+    .t09__name { font-size: var(--lp-text-base); font-weight: 600; letter-spacing: 0.02em; }
+
+    /* ---------- T10 top-ruled split chapter heading (left large English title + right quiet index link, zero <p>) ---------- */
+    .t10 { padding-block: var(--lp-section-py); }
+    .t10__head {
+      display: flex; flex-wrap: wrap; align-items: last baseline; justify-content: space-between; gap: 16px 32px;
+      padding-top: clamp(22px, 2.8vw, 34px); margin-bottom: clamp(40px, 4.6vw, 64px);
+      border-top: 1px solid var(--lp-border-strong);
+    }
+    .t10__title {
+      font-family: var(--lp-font-display); font-size: clamp(32px, 4.2vw, 56px); font-weight: 600;
+      line-height: 1.06; letter-spacing: -0.025em; color: var(--lp-ink);
+    }
+    .t10__link {
+      font-size: var(--lp-text-sm); font-weight: 600; color: var(--lp-ink); text-decoration: none;
+      padding-bottom: 4px; border-bottom: 1px solid currentColor;
+      transition: opacity var(--lp-dur-ui) var(--lp-ease-ui);
+    }
+    .t10__link:hover { opacity: 0.72; }
+    .t10__rows { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--lp-border); }
+    .t10__rows li {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px;
+      padding: 18px 0; border-bottom: 1px solid var(--lp-border);
+    }
+    .t10__item { font-size: var(--lp-text-lg); font-weight: 600; }
+    .t10__meta { font-size: var(--lp-text-sm); color: var(--lp-ink-muted); }
+
+    /* ---------- T11 short hairline + quiet noun chapter heading (for understated profile / journal chapters, zero <p>) ---------- */
+    .t11 { padding-block: var(--lp-section-py); }
+    .t11__head {
+      display: flex; align-items: center; gap: 16px;
+      margin-bottom: clamp(32px, 3.8vw, 52px);
+    }
+    .t11__head::before { content: ""; width: 28px; height: 1px; background: var(--lp-border-strong); flex: none; }
+    .t11__title {
+      font-family: var(--lp-font-display); font-size: var(--lp-text-base); font-weight: 600;
+      line-height: 1.3; letter-spacing: 0.08em; color: var(--lp-ink);
+    }
+    .t11__ledger {
+      margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px clamp(24px, 4vw, 48px); padding-top: 24px; border-top: 1px solid var(--lp-border);
+    }
+    .t11__ledger div { display: grid; gap: 6px; }
+    .t11__ledger dt { font-size: var(--lp-text-xs); color: var(--lp-ink-muted); letter-spacing: 0.06em; }
+    .t11__ledger dd { margin: 0; font-size: var(--lp-text-base); font-weight: 600; }
+
+    @media (width <= 760px) {
+      .t02__row, .t02__row:nth-child(2), .t09__plates, .t11__ledger { grid-template-columns: 1fr; }
+      .t02__row:nth-child(2) .t02__photo { order: 0; }
+      .t03__grid { grid-template-columns: auto minmax(0, 1fr); }
+      .t03__specs { grid-column: 1 / -1; }
+      .t03__title { height: 7.4em; }
+      .t08__figs { grid-template-columns: minmax(0, 1fr); }
+      .t04__row { grid-template-columns: minmax(0, 1fr); }
+      .t04__steps li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="cat-head">
+    <div class="container"><p class="cat-head__title">landing-humanizer パーツ 3／8　文字組・章見出しと場面転換（T01–T11）</p></div>
+  </header>
+
+  <main>
+    <!-- ===================== T01 ===================== -->
+    <section class="part t01" id="T01" data-part="T01">
+      <p class="part-id"><code>T01</code>大判マニフェスト</p>
+      <div class="container">
+        <h2 class="t01__text"><span class="ib">図面の線を一本減らすと、</span><span class="ib">現場の質問がひとつ減る</span></h2>
+      </div>
+    </section>
+
+    <!-- ===================== T02 ===================== -->
+    <section class="part t02" id="T02" data-part="T02">
+      <p class="part-id"><code>T02</code>超特大連番と写真</p>
+      <div class="container">
+        <h2>手を動かす順番</h2>
+        <ol class="t02__list">
+          <li class="t02__row">
+            <div><span class="t02__num">01</span><h3 class="t02__name">模型で確かめる</h3></div>
+            <div class="t02__photo"><img src="../assets/recruit-hands-prototype.png" width="1200" height="900" alt="作業台で試作部品を組み合わせる手元" loading="lazy" decoding="async" /></div>
+          </li>
+          <li class="t02__row">
+            <div><span class="t02__num">02</span><h3 class="t02__name">壁に貼って議論する</h3></div>
+            <div class="t02__photo"><img src="../assets/recruit-studio-whiteboard.png" width="1280" height="720" alt="白樺材の机を囲んで図を描きながら話す三人" loading="lazy" decoding="async" /></div>
+          </li>
+          <li class="t02__row">
+            <div><span class="t02__num">03</span><h3 class="t02__name">現場で聞き直す</h3></div>
+            <div class="t02__photo"><img src="../assets/recruit-candid-discussion.png" width="1280" height="720" alt="窓際の打ち合わせで資料を見ながら話す二人" loading="lazy" decoding="async" /></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== T03 ===================== -->
+    <section class="part t03" id="T03" data-part="T03">
+      <p class="part-id"><code>T03</code>縦書き×横書き</p>
+      <div class="container t03__grid">
+        <h2 class="t03__title">杉の格子で建てる</h2>
+        <div class="t03__photo"><img src="../assets/corp-timber-architecture.png" width="900" height="1200" alt="杉の格子とコンクリートが接する建物の外壁" loading="lazy" decoding="async" /></div>
+        <dl class="t03__specs">
+          <div><dt>構造</dt><dd>杉の集成材と RC の混構造</dd></div>
+          <div><dt>延床面積</dt><dd class="tnum">412㎡</dd></div>
+          <div><dt>竣工</dt><dd class="tnum">2026年3月</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ===================== T04 ===================== -->
+    <section class="part t04" id="T04" data-part="T04">
+      <p class="part-id"><code>T04</code>背景色の反転</p>
+      <div class="container t04__row">
+        <h2><span>打ち合わせは、</span><span>現場の朝礼から</span><span>始める</span></h2>
+        <ul class="t04__steps">
+          <li><span>現地調査</span><b>朝礼に立ち会い、作業動線を歩く</b></li>
+          <li><span>模型検証</span><b>1/20 の模型で光の入り方を確かめる</b></li>
+          <li><span>現場監理</span><b>竣工まで同じ担当が図面を引く</b></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== T05 ===================== -->
+    <section class="part t05" id="T05" data-part="T05">
+      <p class="part-id"><code>T05</code>斜線・波形の境界</p>
+      <div class="t05__upper">
+        <div class="container">
+          <h2>敷地を読む</h2>
+        </div>
+      </div>
+      <svg class="t05__wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V36C1180 116 860 112 620 64S170 0 0 72Z"/></svg>
+      <div class="t05__lower">
+        <div class="container">
+          <h2>構造を決める</h2>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== T06 ===================== -->
+    <section class="part t06" id="T06" data-part="T06">
+      <p class="part-id"><code>T06</code>2段逆方向のロゴ横流し</p>
+      <div class="container"><h2>一緒に建てた会社</h2></div>
+      <div class="t06__rails">
+        <div class="t06__rail">
+          <ul class="t06__set">
+            <li class="t06__logo"><svg data-brand-logo viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M6 22h24" stroke="currentColor" stroke-width="2.5"/></svg>汐見台精機</li>
+            <li class="t06__logo"><svg data-brand-logo viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><path d="M18 3 33 30H3Z" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="18" cy="21" r="4" fill="currentColor"/></svg>青葉ロボティクス</li>
+            <li class="t06__logo"><svg data-brand-logo viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><rect x="4" y="9" width="28" height="18" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M4 18h28M18 9v18" stroke="currentColor" stroke-width="2.5"/></svg>鳴海物流</li>
+            <li class="t06__logo"><svg data-brand-logo viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><path d="M18 4c8 6 12 12 12 18a12 12 0 0 1-24 0c0-6 4-12 12-18Z" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>白川工藝</li>
+            <li class="t06__logo"><svg data-brand-logo viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><path d="M4 28 14 12l6 9 4-6 8 13Z" fill="currentColor"/></svg>瑞穂リトリート</li>
+            <li class="t06__logo"><svg data-brand-logo viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><path d="M4 24c5-6 9-6 14 0s9 6 14 0M4 15c5-6 9-6 14 0s9 6 14 0" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>みなとシステムズ</li>
+          </ul>
+          <ul class="t06__set" aria-hidden="true">
+            <li class="t06__logo"><svg data-brand-logo viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M6 22h24" stroke="currentColor" stroke-width="2.5"/></svg>汐見台精機</li>
+            <li class="t06__logo"><svg data-brand-logo viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><path d="M18 3 33 30H3Z" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="18" cy="21" r="4" fill="currentColor"/></svg>青葉ロボティクス</li>
+            <li class="t06__logo"><svg data-brand-logo viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><rect x="4" y="9" width="28" height="18" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M4 18h28M18 9v18" stroke="currentColor" stroke-width="2.5"/></svg>鳴海物流</li>
+            <li class="t06__logo"><svg data-brand-logo viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><path d="M18 4c8 6 12 12 12 18a12 12 0 0 1-24 0c0-6 4-12 12-18Z" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>白川工藝</li>
+            <li class="t06__logo"><svg data-brand-logo viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><path d="M4 28 14 12l6 9 4-6 8 13Z" fill="currentColor"/></svg>瑞穂リトリート</li>
+            <li class="t06__logo"><svg data-brand-logo viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><path d="M4 24c5-6 9-6 14 0s9 6 14 0M4 15c5-6 9-6 14 0s9 6 14 0" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>みなとシステムズ</li>
+          </ul>
+        </div>
+        <div class="t06__rail t06__rail--reverse">
+          <ul class="t06__set">
+            <li class="t06__logo"><svg data-brand-logo viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><path d="M18 4v28M8 10l10 6 10-6M8 20l10 6 10-6" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>杉浦木材店</li>
+            <li class="t06__logo"><svg data-brand-logo viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><rect x="5" y="5" width="26" height="26" rx="13" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="12" y="12" width="12" height="12" fill="currentColor"/></svg>槙野設備工業</li>
+            <li class="t06__logo"><svg data-brand-logo viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><path d="M4 30V12l14-8 14 8v18" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M13 30V19h10v11" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>遠州プレカット</li>
+            <li class="t06__logo"><svg data-brand-logo viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><path d="M6 6h24v24H6zM6 18h24M18 6v24" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>光陽建具</li>
+            <li class="t06__logo"><svg data-brand-logo viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><path d="M4 26c6-12 22-12 28 0" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="18" cy="12" r="5" fill="currentColor"/></svg>久住左官</li>
+            <li class="t06__logo"><svg data-brand-logo viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><path d="M18 4 32 18 18 32 4 18Z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M11 18h14" stroke="currentColor" stroke-width="2.5"/></svg>東雲構造設計</li>
+          </ul>
+          <ul class="t06__set" aria-hidden="true">
+            <li class="t06__logo"><svg data-brand-logo viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><path d="M18 4v28M8 10l10 6 10-6M8 20l10 6 10-6" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>杉浦木材店</li>
+            <li class="t06__logo"><svg data-brand-logo viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><rect x="5" y="5" width="26" height="26" rx="13" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="12" y="12" width="12" height="12" fill="currentColor"/></svg>槙野設備工業</li>
+            <li class="t06__logo"><svg data-brand-logo viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><path d="M4 30V12l14-8 14 8v18" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M13 30V19h10v11" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>遠州プレカット</li>
+            <li class="t06__logo"><svg data-brand-logo viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><path d="M6 6h24v24H6zM6 18h24M18 6v24" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>光陽建具</li>
+            <li class="t06__logo"><svg data-brand-logo viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><path d="M4 26c6-12 22-12 28 0" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="18" cy="12" r="5" fill="currentColor"/></svg>久住左官</li>
+            <li class="t06__logo"><svg data-brand-logo viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><path d="M18 4 32 18 18 32 4 18Z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M11 18h14" stroke="currentColor" stroke-width="2.5"/></svg>東雲構造設計</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== T07 ===================== -->
+    <section class="part t07" id="T07" data-part="T07">
+      <p class="part-id"><code>T07</code>色座布団の抜き文字</p>
+      <div class="container">
+        <h2 class="t07__text"><span class="t07__plate">現場の写真</span>を図面に重ねて、<span class="t07__plate">その場で</span>直す</h2>
+      </div>
+    </section>
+
+    <!-- ===================== T08 ===================== -->
+    <section class="part t08" id="T08" data-part="T08">
+      <p class="part-id"><code>T08</code>余白に置く3つの数字</p>
+      <div class="container">
+        <h2>2026年の仕事</h2>
+        <ul class="t08__figs">
+          <li class="t08__fig"><span class="t08__label">竣工</span><b class="t08__num tnum">14</b><span class="t08__unit">件</span></li>
+          <li class="t08__fig"><span class="t08__label">木造の比率</span><b class="t08__num tnum">62</b><span class="t08__unit">%</span></li>
+          <li class="t08__fig"><span class="t08__label">平均工期</span><b class="t08__num tnum">7.5</b><span class="t08__unit">か月</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== T09 (Centered standalone English chapter heading: drop .t09__head at the top of any V/U/S chapter, never add a <p>) ===================== -->
+    <section class="part t09" id="T09" data-part="T09" aria-labelledby="t09-title">
+      <p class="part-id"><code>T09</code>中央1〜2語の英語単体・章見出し（説明文なし）</p>
+      <div class="container">
+        <div class="t09__head">
+          <h2 class="t09__title" id="t09-title" lang="en">Services</h2>
+        </div>
+        <div class="t09__plates">
+          <figure class="t09__plate">
+            <img src="../assets/titanium-hall.jpg" width="1248" height="832" alt="線状の光が走るチタンと黒石のロビー空間" loading="lazy" decoding="async" />
+            <figcaption class="t09__name">木造・混構造の基本設計</figcaption>
+          </figure>
+          <figure class="t09__plate">
+            <img src="../assets/prototype.jpg" width="1248" height="832" alt="アルミ光学部品と檜の構造模型を並べた試作台" loading="lazy" decoding="async" />
+            <figcaption class="t09__name">耐震改修と構造模型検証</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== T10 (Top-ruled split chapter heading: left large English h2 + right single link, zero <p>) ===================== -->
+    <section class="part t10" id="T10" data-part="T10" aria-labelledby="t10-title">
+      <p class="part-id"><code>T10</code>上細罫線＋左大判英語・右端リンクの章見出し（説明文なし）</p>
+      <div class="container">
+        <div class="t10__head">
+          <h2 class="t10__title" id="t10-title" lang="en">Selected Works</h2>
+          <a class="t10__link" href="#T10">竣工一覧を見る</a>
+        </div>
+        <ul class="t10__rows">
+          <li><span class="t10__item">松本・白樺材とRCの市立図書室</span><span class="t10__meta tnum">2026 / 延床 640㎡</span></li>
+          <li><span class="t10__item">軽井沢・既存山荘の断熱および耐震改修</span><span class="t10__meta tnum">2025 / 延床 285㎡</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== T11 (Short hairline + quiet noun chapter heading: understated opener, zero <p>) ===================== -->
+    <section class="part t11" id="T11" data-part="T11" aria-labelledby="t11-title">
+      <p class="part-id"><code>T11</code>短罫線＋静かな名詞ラベルの章見出し（説明文なし）</p>
+      <div class="container">
+        <div class="t11__head">
+          <h2 class="t11__title" id="t11-title">設計体制と拠点</h2>
+        </div>
+        <dl class="t11__ledger">
+          <div><dt>一級建築士</dt><dd class="tnum">4名（構造1名・意匠3名）</dd></div>
+          <div><dt>対応エリア</dt><dd>長野・山梨・東京・神奈川</dd></div>
+          <div><dt>構造実験室</dt><dd>松本市中央 試作棟併設</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>

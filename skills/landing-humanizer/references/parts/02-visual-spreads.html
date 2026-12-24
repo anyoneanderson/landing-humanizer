@@ -1,0 +1,1248 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>V01–V16 写真演出とインタラクション｜landing-humanizer parts</title>
+  <meta name="description" content="写真の置き方とスクロール演出の16型　段違い2枚組、幕開きマスク、固定見出しのクロスフェード、行ホバー索引、横スクロール、モザイク、円弧文字、全幅幕間、タブ切替、浅い視差、テープ留めの作業写真、全体と接写の切替、縦の英字背表紙と左右交互の断ち切り写真、説明帯を挟まない大判写真の積層、逆向きに流れる写真レール、外側に背表紙を置いた段違い2列の角丸カード" />
+  <meta name="lh-hashtags" content="#brand-site #photo-heavy #sizzle-mood #scroll-choreography #natural-warm" />
+  <!--
+    Parts catalog 02: visual spreads (V01-V15)
+    Fictional subject: MIZUHO CABIN, four sauna cabins in a Yatsugatake forest, with tableware from a riverside kiln.
+    V11 borrows the adopted robotics recruit showcase (one taped workbench photo per page); V12 shows the kiln tableware.
+    V13-V15 come from brand and studio sites: alternating vertical English spines with edge-bled photos that flow, on the same
+    ground, into a staggered pair of rounded cards with outside spines; a wordless frame stacked over a smoked-glass one; and two
+    photo rails drifting in opposite directions around a center line.
+    Each part is a self-contained section; class names are prefixed with the part id.
+    Motion: scroll-linked clip-path (V02), auto-advancing crossfade at normal height (V03), 200ms swap (V04), drag rail (V05),
+    slow ring rotation (V07), tab fade (V09), parallax of 22px or less (V10), opposite rail drift with a pause button (V15).
+    All of it stops under prefers-reduced-motion.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* TOKENS:BEGIN sanu-earth */
+    :root {
+      /* Typefaces */
+      --lp-font-display: "DM Sans", "Zen Kaku Gothic New", "Noto Sans JP", sans-serif;
+      --lp-font-sans: "DM Sans", "Zen Kaku Gothic New", "Noto Sans JP", sans-serif;
+      --lp-font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+      /* Type scale */
+      --lp-text-xs: 12px;
+      --lp-text-sm: 14px;
+      --lp-text-base: 16px;
+      --lp-text-lg: 18px;
+      --lp-text-xl: 22px;
+      --lp-text-2xl: clamp(24px, 2.6vw, 32px);
+      --lp-text-3xl: clamp(30px, 3.8vw, 44px);
+      --lp-text-hero: clamp(40px, 5.6vw, 68px);
+
+      /* Leading, tracking and display weight */
+      --lp-leading-display: 1.16;
+      --lp-leading-heading: 1.32;
+      --lp-leading-body: 1.92;
+      --lp-tracking-display: -0.025em;
+      --lp-tracking-body: 0.04em;
+      --lp-weight-display: 600;
+
+      /* Surfaces */
+      --lp-bg: #F2EEE4;
+      --lp-bg-alt: #E7E1D3;
+      --lp-surface: #FAF7F0;
+      --lp-surface-elevated: #FFFFFF;
+      --lp-hero-scrim: linear-gradient(90deg, rgb(31 28 20 / 0.82) 0%, rgb(31 28 20 / 0.42) 55%, rgb(31 28 20 / 0.12) 100%);
+      --lp-glass-bg: rgb(242 238 228 / 0.86);
+
+      /* Ink */
+      --lp-ink: #322E21;
+      --lp-ink-secondary: #57513E;
+      --lp-ink-muted: #7A735E;
+      --lp-ink-on-accent: #FFFFFF;
+      --lp-ink-on-media: #FAF7F0;
+
+      /* Lines */
+      --lp-border: #D8D0BE;
+      --lp-border-strong: #BFB59E;
+      --lp-hairline: rgb(50 46 33 / 0.08);
+
+      /* Brand knobs (override these first for a client brand) */
+      --brand-accent: #D9532F;
+      --brand-accent-hover: #B84121;
+      --brand-accent-subtle: #FAE9E4;
+      --brand-secondary: #2A362B;
+
+      /* States, badges and focus */
+      --lp-ok: #3F6B3A;
+      --lp-ok-subtle: #E3EDDC;
+      --lp-warn: #B45309;
+      --lp-warn-subtle: #FEF3C7;
+      --lp-badge-bg: #FAE9E4;
+      --lp-focus-ring: rgb(217 83 47 / 0.28);
+
+      /* Layout */
+      --lp-container: 1200px;
+      --lp-section-py: clamp(72px, 8vw, 112px);
+      --lp-grid-gap: clamp(20px, 2.4vw, 32px);
+
+      /* Corners */
+      --lp-radius-sm: 4px;
+      --lp-radius-md: 8px;
+      --lp-radius-lg: 14px;
+      --lp-radius-pill: 9999px;
+
+      /* Depth */
+      --lp-shadow-sm: 0 1px 3px rgb(50 46 33 / 0.06);
+      --lp-shadow-elevated: 0 16px 40px rgb(50 46 33 / 0.08);
+
+      /* Motion */
+      --lp-ease-ui: cubic-bezier(0.33, 1, 0.68, 1);
+      --lp-ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+      --lp-dur-ui: 200ms;
+      --lp-dur-reveal: 680ms;
+    }
+    /* TOKENS:END */
+
+    /* ---------- Base ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--lp-bg);
+      color: var(--lp-ink);
+      font-family: var(--lp-font-sans);
+      font-size: var(--lp-text-base);
+      line-height: var(--lp-leading-body);
+      letter-spacing: var(--lp-tracking-body);
+      font-feature-settings: "palt" 1;
+      line-break: strict;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    h2, h3 {
+      font-family: var(--lp-font-display);
+      font-weight: 500;
+      line-height: var(--lp-leading-heading);
+      word-break: auto-phrase;
+      text-wrap: balance;
+      margin: 0;
+    }
+    p { margin: 0; }
+    button { font: inherit; color: inherit; }
+    .ib { display: inline-block; }
+    .tnum { font-variant-numeric: tabular-nums; }
+    .container { width: min(100% - 32px, var(--lp-container)); margin-inline: auto; }
+    :focus-visible { outline: 3px solid var(--lp-focus-ring); outline-offset: 3px; }
+
+    /* Catalog chrome: not part of any composition */
+    .cat-head {
+      padding: 20px max(16px, calc((100% - var(--lp-container)) / 2));
+      border-bottom: 1px solid var(--lp-border);
+      font: 500 var(--lp-text-sm)/1.6 var(--lp-font-sans); letter-spacing: 0.08em; color: var(--lp-ink-secondary);
+    }
+    .cat-tag {
+      width: min(100% - 32px, var(--lp-container)); margin: 0 auto; padding-top: 40px;
+      font: 400 var(--lp-text-xs)/1.4 var(--lp-font-mono); letter-spacing: 0.06em; color: var(--lp-ink-muted);
+    }
+    /* Shared photo frame */
+    .ph { position: relative; overflow: hidden; border-radius: var(--lp-radius-sm); background: var(--lp-bg-alt); }
+    .ph img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ---------- V01 staggered two-photo spread (wide shot x close-up) ---------- */
+    .v01 { padding-block: clamp(96px, 11vw, 140px); }
+    .v01-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--lp-grid-gap); align-items: start; }
+    .v01-wide { grid-column: 1 / 8; aspect-ratio: 4 / 3; }
+    .v01-side { grid-column: 9 / 13; margin-top: clamp(96px, 12vw, 180px); }
+    .v01-side .ph { aspect-ratio: 4 / 5; }
+    .v01-side h2 { margin-top: clamp(28px, 3vw, 44px); font-size: var(--lp-text-xl); font-weight: 500; line-height: 1.9; letter-spacing: 0.06em; }
+    @media (width <= 760px) {
+      .v01-wide { grid-column: 1 / -1; }
+      .v01-side { grid-column: 5 / -1; margin-top: 40px; }
+    }
+
+    /* ---------- V02 scroll-linked curtain reveal ---------- */
+    .v02 { padding-block: var(--lp-section-py); }
+    .v02-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 32px; margin-bottom: clamp(32px, 4vw, 56px); }
+    .v02-head h2 { font-size: var(--lp-text-3xl); letter-spacing: 0.06em; }
+    .v02-fact { font-size: var(--lp-text-sm); letter-spacing: 0.06em; color: var(--lp-ink-secondary); }
+    .v02-frame {
+      --v02-q: 0; /* 1 = closed slit, 0 = fully open; JS drives it from scroll position */
+      aspect-ratio: 16 / 9; border-radius: var(--lp-radius-lg);
+      clip-path: inset(calc(var(--v02-q) * 7%) calc(var(--v02-q) * 46.5%) round var(--lp-radius-lg));
+      will-change: clip-path;
+    }
+    .v02-frame img { transform: scale(calc(1 + var(--v02-q) * 0.06)); transform-origin: 50% 50%; will-change: transform; }
+    @media (width <= 760px) {
+      .v02-frame { aspect-ratio: 4 / 5; }
+      .v02-frame img { object-position: 30% center; }
+    }
+
+    /* ---------- V03 chapter titles x crossfading photos (normal scroll height, auto-advance) ---------- */
+    .v03 { background: var(--lp-bg-alt); padding-block: clamp(72px, 9vw, 120px); }
+    .v03-stage { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: stretch; min-height: 540px; }
+    .v03-copy { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
+    .v03-copy h2 { font-size: var(--lp-text-sm); font-weight: 500; letter-spacing: 0.06em; color: var(--lp-ink-muted); }
+    .v03-list { list-style: none; margin: 0; padding: 0; display: grid; }
+    .v03-chap {
+      position: relative; display: flex; align-items: baseline; gap: 18px; width: 100%; padding: 20px 0 22px;
+      border: 0; border-top: 1px solid var(--lp-border-strong); background: none; cursor: pointer; text-align: left;
+      color: var(--lp-ink-muted); transition: color var(--lp-dur-ui) var(--lp-ease-ui);
+    }
+    .v03-no { font: 400 var(--lp-text-sm)/1 var(--lp-font-mono); letter-spacing: 0.04em; }
+    .v03-title { font: var(--lp-weight-display) var(--lp-text-3xl)/1.3 var(--lp-font-display); letter-spacing: 0.04em; }
+    .v03-chap[aria-current="true"] { color: var(--lp-ink); }
+    .v03-chap[aria-current="true"] .v03-no { color: var(--brand-accent); }
+    .v03-chap:hover { color: var(--lp-ink-secondary); }
+    .v03-bar { position: absolute; left: 0; right: 0; top: -1px; height: 2px; overflow: hidden; }
+    .v03-bar i { display: block; height: 100%; background: var(--brand-accent); transform: scaleX(0); transform-origin: left center; }
+    .v03-chap[aria-current="true"] .v03-bar i { transform: scaleX(1); }
+    .v03.is-auto .v03-chap[aria-current="true"] .v03-bar i { transform: scaleX(0); animation: v03-fill 5200ms linear forwards; }
+    @keyframes v03-fill { to { transform: scaleX(1); } }
+    .v03-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .v03-count { font: 400 var(--lp-text-sm)/1 var(--lp-font-mono); color: var(--lp-ink-muted); }
+    .v03-pause { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; border: 1px solid var(--lp-border-strong); background: var(--lp-surface); color: var(--lp-ink); }
+    .v03-pause svg { width: 14px; height: 14px; }
+    .v03-pause .i-play, .v03-pause[aria-pressed="true"] .i-pause { display: none; }
+    .v03-pause[aria-pressed="true"] .i-play { display: block; }
+    .v03-media { position: relative; min-height: 460px; border-radius: var(--lp-radius-lg); overflow: hidden; background: var(--lp-bg); }
+    .v03-media img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      opacity: 0; transform: scale(1.04); transition: opacity 900ms var(--lp-ease-reveal), transform 1400ms var(--lp-ease-reveal);
+    }
+    .v03-media img.is-active { opacity: 1; transform: none; }
+    @media (width <= 760px) {
+      .v03-stage { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 24px; }
+      .v03-media { order: -1; min-height: 0; aspect-ratio: 4 / 3; }
+      .v03-title { font-size: var(--lp-text-xl); }
+    }
+    @media (prefers-reduced-motion: reduce) { .v03-media img { transform: none; } }
+
+    /* ---------- V04 row index swapping a large photo ---------- */
+    .v04 { padding-block: var(--lp-section-py); }
+    .v04-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(40px, 7vw, 112px); align-items: center; }
+    .v04-grid h2 { font-size: var(--lp-text-2xl); letter-spacing: 0.08em; margin-bottom: clamp(28px, 4vw, 48px); }
+    .v04-rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--lp-border-strong); }
+    .v04-rows li { border-bottom: 1px solid var(--lp-border); }
+    .v04-row {
+      display: grid; grid-template-columns: 3.2em minmax(0, 1fr) auto; align-items: baseline; gap: 12px; width: 100%;
+      padding: clamp(16px, 2vw, 22px) 0; border: 0; background: none; cursor: pointer; text-align: left;
+      color: var(--lp-ink-muted); transition: color var(--lp-dur-ui) var(--lp-ease-ui);
+    }
+    .v04-no { font: 400 var(--lp-text-xs)/1 var(--lp-font-mono); letter-spacing: 0.06em; }
+    .v04-name { font: 500 var(--lp-text-xl)/1.4 var(--lp-font-display); letter-spacing: 0.08em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .v04-meta { font-size: var(--lp-text-sm); letter-spacing: 0.08em; white-space: nowrap; }
+    .v04-row[aria-pressed="true"] { color: var(--lp-ink); }
+    .v04-row[aria-pressed="true"] .v04-no { color: var(--brand-accent); }
+    .v04-row:hover { color: var(--lp-ink); }
+    .v04-media { aspect-ratio: 4 / 5; border-radius: var(--lp-radius-md); }
+    .v04-media img { position: absolute; inset: 0; opacity: 0; transition: opacity 200ms var(--lp-ease-ui); }
+    .v04-media img.is-active { opacity: 1; }
+    @media (width <= 760px) {
+      .v04-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+      .v04-media { order: -1; aspect-ratio: 4 / 3; }
+      .v04-name { font-size: var(--lp-text-lg); }
+    }
+
+    /* ---------- V05 horizontal gallery rail ---------- */
+    .v05 { padding-block: var(--lp-section-py); background: var(--lp-bg-alt); }
+    .v05-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: clamp(28px, 4vw, 48px); }
+    .v05-head h2 { font-size: var(--lp-text-2xl); letter-spacing: 0.08em; }
+    .v05-ctrl { display: flex; gap: 10px; flex: none; }
+    .v05-nav {
+      width: 48px; height: 48px; display: grid; place-items: center; padding: 0; cursor: pointer;
+      border-radius: 50%; border: 1px solid var(--lp-border-strong); background: transparent; color: var(--lp-ink);
+      transition: background-color var(--lp-dur-ui) var(--lp-ease-ui), color var(--lp-dur-ui) var(--lp-ease-ui), opacity var(--lp-dur-ui) var(--lp-ease-ui);
+    }
+    .v05-nav:hover:not(:disabled) { background: var(--lp-ink); color: var(--lp-bg); }
+    .v05-nav:disabled { opacity: 0.32; cursor: default; }
+    .v05-nav svg { width: 18px; height: 18px; }
+    .v05-rail {
+      --v05-pad: max(16px, calc((100% - var(--lp-container)) / 2));
+      display: flex; align-items: flex-end; gap: clamp(14px, 1.8vw, 28px);
+      margin: 0; padding: 0 var(--v05-pad) 8px; list-style: none;
+      overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--v05-pad);
+      scrollbar-width: none; cursor: grab; -webkit-user-select: none; user-select: none;
+    }
+    .v05-rail::-webkit-scrollbar { display: none; }
+    .v05-rail.is-dragging { cursor: grabbing; scroll-snap-type: none; }
+    .v05-rail::after { content: ""; flex: 0 0 1px; }
+    .v05-item { flex: 0 0 auto; scroll-snap-align: start; width: clamp(300px, 44vw, 640px); }
+    .v05-item--port { width: clamp(220px, 26vw, 380px); }
+    .v05-item .ph { aspect-ratio: 4 / 3; border-radius: var(--lp-radius-md); }
+    .v05-item--port .ph { aspect-ratio: 3 / 4; }
+    .v05-item img { -webkit-user-drag: none; pointer-events: none; }
+    .v05-label { display: flex; gap: 14px; align-items: baseline; margin-top: 14px; font-size: var(--lp-text-sm); letter-spacing: 0.06em; white-space: nowrap; }
+    .v05-label .v05-no { font: 400 var(--lp-text-xs)/1 var(--lp-font-mono); color: var(--lp-ink-muted); }
+    @media (width <= 760px) {
+      .v05-head h2 { font-size: var(--lp-text-xl); }
+      .v05-nav { width: 44px; height: 44px; }
+      .v05-item { width: 78vw; }
+      .v05-item--port { width: 56vw; }
+    }
+
+    /* ---------- V06 asymmetric magazine mosaic ---------- */
+    .v06 { padding-block: var(--lp-section-py); }
+    .v06-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 40px; margin-bottom: clamp(32px, 4vw, 56px); }
+    .v06-head h2 { font-size: var(--lp-text-2xl); letter-spacing: 0.08em; }
+    .v06-fact { font-size: var(--lp-text-sm); letter-spacing: 0.06em; color: var(--lp-ink-secondary); }
+    .v06-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--lp-grid-gap); }
+    .v06-lead { grid-column: 1 / 8; grid-row: 1 / 3; min-height: 100%; border-radius: var(--lp-radius-md); }
+    .v06-lead img { position: absolute; inset: 0; object-position: 64% center; }
+    .v06-a { grid-column: 8 / 13; grid-row: 1; aspect-ratio: 4 / 3; border-radius: var(--lp-radius-md); }
+    .v06-b { grid-column: 8 / 11; grid-row: 2; aspect-ratio: 1; border-radius: 50% 50% var(--lp-radius-md) var(--lp-radius-md); }
+    .v06-note {
+      grid-column: 11 / 13; grid-row: 2; align-self: end; justify-self: center;
+      writing-mode: vertical-rl; font-size: var(--lp-text-sm); letter-spacing: 0.32em; line-height: 2; color: var(--lp-ink-secondary);
+    }
+    @media (width <= 760px) {
+      .v06-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+      .v06-lead { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 4 / 3; }
+      .v06-a { grid-column: 1 / 4; grid-row: auto; aspect-ratio: 3 / 4; }
+      .v06-b { grid-column: 4 / 6; grid-row: auto; align-self: end; }
+      .v06-note { grid-column: 6 / 7; grid-row: auto; }
+    }
+
+    /* ---------- V07 circular photo + SVG textPath ring ---------- */
+    .v07 { padding-block: var(--lp-section-py); background: var(--lp-bg-alt); overflow: hidden; }
+    .v07-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+    .v07-seal { position: relative; width: min(100%, 540px); aspect-ratio: 1; margin-inline: auto; color: var(--lp-ink-secondary); }
+    .v07-photo { position: absolute; inset: 12.5%; border-radius: 50%; }
+    .v07-photo img { object-position: 46% 62%; }
+    .v07-ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: v07-spin 90s linear infinite; }
+    .v07-ring text { font: 500 13.5px var(--lp-font-mono); letter-spacing: 0.1em; fill: currentColor; }
+    .v07-stamp {
+      position: absolute; right: 9%; bottom: 9%; width: clamp(52px, 6vw, 72px); aspect-ratio: 1; display: grid; place-items: center;
+      border-radius: var(--lp-radius-sm); background: var(--brand-accent); color: var(--lp-ink-on-accent);
+      font: 600 clamp(20px, 2.2vw, 28px)/1 var(--lp-font-display); transform: rotate(-6deg);
+    }
+    @keyframes v07-spin { to { transform: rotate(360deg); } }
+    .v07-copy { display: flex; flex-direction: row-reverse; align-items: flex-start; gap: clamp(24px, 3vw, 40px); justify-content: center; }
+    .v07-copy h2 { writing-mode: vertical-rl; font-size: clamp(26px, 3vw, 40px); letter-spacing: 0.24em; line-height: 1.8; }
+    .v07-copy p { writing-mode: vertical-rl; margin-top: 4.5em; font-size: var(--lp-text-sm); letter-spacing: 0.28em; line-height: 2.2; color: var(--lp-ink-secondary); }
+    @media (width <= 760px) {
+      .v07-grid { grid-template-columns: minmax(0, 1fr); }
+      .v07-seal { width: min(100%, 360px); }
+    }
+
+    /* ---------- V08 full-bleed cinematic interlude ---------- */
+    .v08 { padding-block: clamp(48px, 6vw, 88px); }
+    .v08-band { position: relative; width: 100%; height: clamp(380px, 64vh, 720px); overflow: hidden; background: var(--brand-secondary); }
+    .v08-band img { width: 100%; height: 100%; object-fit: cover; object-position: center 58%; }
+    .v08-scrim {
+      position: absolute; inset: 0; pointer-events: none; opacity: 0.78;
+      background: var(--lp-hero-scrim); background-size: 1000% 100%;
+      -webkit-mask-image: linear-gradient(to top, black 0%, rgb(0 0 0 / 0.4) 30%, transparent 58%);
+      mask-image: linear-gradient(to top, black 0%, rgb(0 0 0 / 0.4) 30%, transparent 58%);
+    }
+    .v08-line {
+      position: absolute; left: 0; right: 0; bottom: clamp(36px, 7vh, 72px); padding-inline: 16px; text-align: center;
+      color: var(--lp-ink-on-media); font-size: clamp(20px, 2.4vw, 32px); font-weight: 500; letter-spacing: 0.06em; line-height: 1.7;
+    }
+
+    /* ---------- V09 pill tabs switching a 16:9 photo + one spec line ---------- */
+    .v09 { padding-block: var(--lp-section-py); }
+    .v09-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; margin-bottom: clamp(24px, 3vw, 40px); }
+    .v09-head h2 { font-size: var(--lp-text-2xl); letter-spacing: 0.08em; }
+    .v09-tabs { display: flex; gap: 8px; }
+    .v09-tab {
+      min-height: 44px; padding: 0 22px; border-radius: var(--lp-radius-pill); cursor: pointer;
+      border: 1px solid var(--lp-border-strong); background: transparent; color: var(--lp-ink-secondary);
+      font-size: var(--lp-text-sm); letter-spacing: 0.06em; white-space: nowrap;
+      transition: background-color var(--lp-dur-ui) var(--lp-ease-ui), color var(--lp-dur-ui) var(--lp-ease-ui), border-color var(--lp-dur-ui) var(--lp-ease-ui);
+    }
+    .v09-tab:hover { color: var(--lp-ink); border-color: var(--lp-ink); }
+    .v09-tab[aria-selected="true"] { background: var(--lp-ink); border-color: var(--lp-ink); color: var(--lp-bg); }
+    .v09-panel { animation: v09-in 360ms var(--lp-ease-reveal); }
+    .v09-panel[hidden] { display: none; }
+    .v09-panel .ph { aspect-ratio: 16 / 9; border-radius: var(--lp-radius-lg); }
+    @keyframes v09-in { from { opacity: 0; } to { opacity: 1; } }
+    .v09-spec { display: flex; flex-wrap: wrap; gap: 4px 0; margin: 20px 0 0; padding: 0; list-style: none; font-size: var(--lp-text-base); letter-spacing: 0.08em; }
+    .v09-spec li { white-space: nowrap; }
+    .v09-spec li + li::before { content: ""; display: inline-block; width: 1px; height: 0.9em; margin-inline: clamp(14px, 2.4vw, 28px); background: var(--lp-border-strong); vertical-align: -0.1em; }
+    .v09-k { margin-right: 0.6em; font-size: var(--lp-text-sm); color: var(--lp-ink-muted); }
+    @media (width <= 760px) {
+      .v09-tab { padding: 0 16px; }
+      .v09-spec { font-size: var(--lp-text-sm); }
+      .v09-k { font-size: var(--lp-text-xs); }
+    }
+
+    /* ---------- V10 large + small overlap with shallow parallax ---------- */
+    .v10 { padding-block: var(--lp-section-py) calc(var(--lp-section-py) + 24px); }
+    .v10-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--lp-grid-gap); }
+    .v10-base { grid-column: 1 / 9; grid-row: 1; aspect-ratio: 4 / 3; border-radius: var(--lp-radius-md); }
+    .v10-detail {
+      grid-column: 8 / 12; grid-row: 1; align-self: end; margin-bottom: -14%; z-index: 1;
+      aspect-ratio: 3 / 4; border-radius: var(--lp-radius-md);
+      outline: clamp(6px, 0.8vw, 10px) solid var(--lp-bg); box-shadow: var(--lp-shadow-elevated);
+      transform: translate3d(0, var(--v10-y, 0px), 0);
+      transition: opacity var(--lp-dur-reveal) var(--lp-ease-reveal);
+    }
+    .v10-detail.is-pending { opacity: 0; }
+    .v10-text { grid-column: 1 / 7; grid-row: 2; margin-top: clamp(40px, 5vw, 72px); }
+    .v10-text h2 { font-size: var(--lp-text-2xl); letter-spacing: 0.08em; line-height: 1.6; }
+    .v10-text p { margin-top: 14px; font-size: var(--lp-text-sm); letter-spacing: 0.06em; color: var(--lp-ink-secondary); }
+    @media (width <= 760px) {
+      .v10-base { grid-column: 1 / 12; }
+      .v10-detail { grid-column: 6 / 13; grid-row: 2; margin: -30% 0 0; }
+      .v10-text { grid-column: 1 / -1; grid-row: 3; }
+    }
+
+    /* ---------- V11 one tilted workbench photo held by a single strip of tape (one per page) ---------- */
+    .v11 { padding-block: var(--lp-section-py); }
+    .v11-grid { display: grid; grid-template-columns: 48% 44%; justify-content: space-between; align-items: center; }
+    .v11-photo { position: relative; margin: 0; transform: rotate(-3deg); }
+    .v11-photo img { width: 100%; aspect-ratio: 0.93; object-fit: cover; }
+    .v11-photo::before {
+      content: ""; position: absolute; z-index: 1; top: -16px; left: 35%;
+      width: 30%; height: 36px; transform: rotate(8deg);
+      background: color-mix(in srgb, var(--brand-accent) 55%, var(--lp-ink-on-media)); opacity: 0.85;
+    }
+    .v11-photo figcaption { margin-top: 9px; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; }
+    .v11-copy h2 { font-size: clamp(30px, 3.4vw, 56px); font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; }
+    .v11-copy p { margin-top: 24px; font-weight: 500; }
+    @media (width <= 760px) {
+      .v11-grid { display: flex; flex-direction: column; gap: 32px; }
+      .v11-photo { order: 2; margin: 14px 4% 0; }
+      .v11-photo img { aspect-ratio: 1.14; }
+      .v11-copy p { font-size: 15px; }
+    }
+
+    /* ---------- V12 whole view and macro close-up behind one loupe switch ---------- */
+    .v12 { padding-block: var(--lp-section-py); }
+    .v12-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--lp-grid-gap); align-items: end; }
+    .v12-copy h2 { font-size: var(--lp-text-2xl); letter-spacing: 0.08em; line-height: 1.6; }
+    .v12-loupe { position: relative; margin: 0; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--lp-radius-md); background: var(--lp-bg-alt); }
+    .v12-loupe img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.45s var(--lp-ease-reveal), transform 0.6s var(--lp-ease-reveal); }
+    .v12-whole { object-position: 72% 60%; }
+    .v12-macro { opacity: 0; transform: scale(1.08); object-position: 50% 30%; }
+    .v12-loupe.is-macro .v12-macro { opacity: 1; transform: scale(1); }
+    .v12-loupe.is-macro .v12-whole { opacity: 0; }
+    .v12-state {
+      position: absolute; top: 16px; left: 16px; padding: 4px 10px; border-radius: var(--lp-radius-pill);
+      background: color-mix(in srgb, var(--lp-bg) 88%, transparent); color: var(--lp-ink);
+      font: 500 var(--lp-text-xs)/1.5 var(--lp-font-mono); letter-spacing: 0.08em;
+    }
+    .v12-toggle {
+      position: absolute; right: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 10px;
+      min-height: 44px; padding: 0 20px 0 8px; border: 1px solid var(--lp-border); border-radius: var(--lp-radius-pill);
+      background: var(--lp-surface); color: var(--lp-ink); cursor: pointer;
+      font-size: var(--lp-text-sm); font-weight: 500; letter-spacing: 0.06em;
+      transition: background var(--lp-dur-ui) var(--lp-ease-ui);
+    }
+    .v12-toggle:hover { background: var(--lp-bg-alt); }
+    .v12-toggle i {
+      display: grid; place-items: center; width: 30px; height: 30px; border-radius: var(--lp-radius-pill);
+      border: 1.5px solid currentColor; box-shadow: 0 0 0 3px var(--lp-surface), 0 0 0 4px var(--lp-border);
+    }
+    .v12-toggle svg { width: 16px; }
+    @media (width <= 760px) {
+      .v12-grid { grid-template-columns: minmax(0, 1fr); }
+      .v12-loupe { aspect-ratio: 4 / 5; }
+    }
+
+    /* ---------- V13 alternating spine-bleed showcase: vertical English spines beside opposite-edge bled photos and 1+3+link fact strips ---------- */
+    .v13 {
+      --v13-edge: max(16px, calc((100% - var(--lp-container)) / 2));
+      position: relative; display: grid; gap: clamp(72px, 9vw, 128px);
+      padding-block: var(--lp-section-py); background: var(--lp-bg); overflow-x: clip;
+    }
+    .v13-spine {
+      writing-mode: vertical-rl; white-space: nowrap;
+      font-family: var(--lp-font-display); font-size: clamp(28px, 2.8vw, 40px); font-weight: 700; line-height: 1;
+      letter-spacing: 0.16em; color: var(--lp-ink);
+    }
+    .v13-block { display: grid; grid-template-columns: var(--v13-edge) 72px minmax(0, 1fr); row-gap: clamp(32px, 3.6vw, 52px); }
+    .v13-block--flip { grid-template-columns: minmax(0, 1fr) 72px var(--v13-edge); }
+    .v13-spine { grid-column: 2; grid-row: 1; justify-self: start; align-self: start; }
+    .v13-block--flip .v13-spine { justify-self: end; }
+    .v13-media { grid-column: 3; grid-row: 1; aspect-ratio: 16 / 9; border-radius: 0; }
+    .v13-block--flip .v13-media { grid-column: 1; }
+    .v13-strip {
+      grid-column: 1 / -1; grid-row: 2;
+      width: min(100% - 48px, 1080px); margin-inline: auto;
+      display: grid; grid-template-columns: minmax(168px, 1fr) minmax(0, 3.25fr) auto;
+      column-gap: clamp(20px, 2.6vw, 36px); align-items: end;
+    }
+    .v13-lead {
+      align-self: start;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 16px;
+      padding-right: clamp(8px, 1.4vw, 18px);
+    }
+    .v13-icon { width: 46px; height: 46px; fill: none; stroke: var(--lp-ink); stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; }
+    .v13-h2 { font-size: var(--lp-text-2xl); letter-spacing: 0.08em; line-height: 1.35; }
+    .v13-facts {
+      margin: clamp(34px, 3.4vw, 46px) 0 0; padding: 0; list-style: none;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch;
+    }
+    .v13-facts li {
+      display: grid; align-content: start; gap: 14px;
+      padding: 4px clamp(16px, 1.9vw, 24px) 6px;
+      border-left: 1px solid var(--lp-border);
+      font-size: var(--lp-text-sm); line-height: 1.78; color: var(--lp-ink-secondary); white-space: normal;
+    }
+    .v13-facts li:last-child { border-right: 1px solid var(--lp-border); }
+    .v13-fact-ttl { font-size: var(--lp-text-xs); font-weight: 700; letter-spacing: 0.06em; color: var(--lp-ink-muted); line-height: 1.45; }
+    .v13-more {
+      align-self: end; padding: 4px 0 6px;
+      color: var(--brand-accent); font-size: var(--lp-text-sm); font-weight: 600;
+      letter-spacing: 0.02em; text-decoration: none; white-space: nowrap;
+      transition: opacity var(--lp-dur-ui) var(--lp-ease-ui);
+    }
+    .v13-more:hover { text-decoration: underline; text-underline-offset: 5px; opacity: 0.82; }
+    @media (width <= 860px) {
+      .v13-block, .v13-block--flip { grid-template-columns: minmax(0, 1fr); row-gap: 20px; }
+      .v13-spine, .v13-block--flip .v13-spine { grid-column: 1; grid-row: 1; justify-self: start; margin-left: 16px; writing-mode: horizontal-tb; font-size: 8vw; }
+      .v13-block--flip .v13-spine { justify-self: end; margin: 0 16px 0 0; }
+      .v13-media, .v13-block--flip .v13-media { grid-column: 1; grid-row: 2; aspect-ratio: 4 / 3; }
+      .v13-strip, .v13-facts { grid-template-columns: minmax(0, 1fr); }
+      .v13-strip { grid-column: 1; grid-row: 3; width: min(100% - 32px, 1080px); gap: 12px; }
+      .v13-lead { padding: 0 0 8px; }
+      .v13-facts { margin-top: 0; }
+      .v13-facts li { padding: 14px 0; border-left: 0; border-top: 1px solid var(--lp-border); }
+      .v13-facts li:last-child { border-right: 0; border-bottom: 1px solid var(--lp-border); }
+      .v13-more { justify-self: end; padding-top: 8px; }
+    }
+
+    /* ---------- V16 staggered outer-spine two-card pair (standalone, or seamless vertical contrast after V13) ---------- */
+    .v16 {
+      --v16-pad: clamp(24px, 3vw, 40px);
+      position: relative; padding-block: var(--lp-section-py); background: var(--lp-bg);
+    }
+    .v13 + .v16 { padding-top: clamp(24px, 3vw, 48px); }
+    .v16-spine {
+      writing-mode: vertical-rl; white-space: nowrap;
+      font-family: var(--lp-font-display); font-size: clamp(28px, 2.8vw, 40px); font-weight: 700; line-height: 1;
+      letter-spacing: 0.16em; color: var(--lp-ink);
+    }
+    .v16-bridge-clip {
+      position: absolute; right: 0; top: clamp(-120px, -7vw, -56px); width: clamp(240px, 24vw, 360px); height: clamp(260px, 26vw, 380px);
+      overflow: hidden; pointer-events: none;
+    }
+    .v16-bridge {
+      position: absolute; right: -72px; top: 50%; width: clamp(230px, 22vw, 320px); aspect-ratio: 1.586 / 1;
+      border-radius: 16px; border: 1px solid color-mix(in srgb, var(--lp-bg) 24%, var(--lp-border));
+      background: linear-gradient(135deg, color-mix(in srgb, var(--lp-ink) 86%, var(--lp-surface)) 0%, color-mix(in srgb, var(--lp-ink) 68%, var(--brand-secondary)) 54%, color-mix(in srgb, var(--lp-ink) 92%, var(--lp-surface)) 100%);
+      box-shadow: 0 24px 48px color-mix(in srgb, var(--lp-ink) 20%, transparent), inset 0 1px 0 color-mix(in srgb, var(--lp-bg) 28%, transparent);
+      transform: translateY(-50%) rotate(-22deg); transform-origin: center;
+      display: flex; align-items: flex-end; justify-content: space-between; padding: 22px 26px;
+      color: color-mix(in srgb, var(--lp-bg) 68%, var(--lp-ink-muted));
+      font: 600 var(--lp-text-xs)/1 var(--lp-font-mono); letter-spacing: 0.24em;
+    }
+    .v16-bridge::before {
+      content: ""; width: 34px; height: 26px; border-radius: 5px;
+      border: 1px solid color-mix(in srgb, var(--lp-bg) 32%, transparent);
+      background: linear-gradient(135deg, color-mix(in srgb, var(--lp-bg) 22%, transparent), color-mix(in srgb, var(--lp-bg) 6%, transparent));
+    }
+    .v16-pair {
+      position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(28px, 4.5vw, 64px); align-items: start;
+    }
+    .v16-item { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: start; }
+    .v16-item--b { grid-template-columns: minmax(0, 1fr) auto; margin-top: clamp(140px, 15vw, 220px); }
+    .v16-card {
+      display: grid; justify-items: center; text-align: center; gap: 20px; min-width: 0;
+      padding: clamp(36px, 4vw, 56px) var(--v16-pad) clamp(32px, 3.5vw, 44px);
+      border-radius: var(--lp-radius-lg); background: var(--lp-bg-alt);
+    }
+    .v16-item--b .v16-card { padding-bottom: 0; overflow: hidden; }
+    .v16-icon { width: 52px; height: 52px; fill: none; stroke: var(--lp-ink); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .v16-card h2 { font-size: clamp(22px, 2.2vw, 30px); line-height: 1.38; letter-spacing: 0.04em; }
+    .v16-pill {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 28px;
+      border-radius: var(--lp-radius-pill); background: var(--brand-accent); color: var(--lp-ink-on-accent);
+      font-size: var(--lp-text-sm); font-weight: 600; text-decoration: none;
+      transition: background-color var(--lp-dur-ui) var(--lp-ease-ui);
+    }
+    .v16-pill:hover { background: var(--brand-accent-hover); }
+    .v16-bubbles { display: grid; gap: 14px; width: 100%; margin-top: 12px; text-align: left; }
+    .v16-bubble {
+      justify-self: start; max-width: 82%; padding: 12px 18px;
+      border: 1px solid var(--lp-border); border-radius: 18px 18px 18px 4px;
+      background: var(--brand-accent-subtle); color: var(--lp-ink); font-size: var(--lp-text-sm); line-height: 1.55;
+    }
+    .v16-bubble--reply { justify-self: end; border-radius: 18px 18px 4px 18px; }
+    .v16-shot {
+      display: block; width: calc(100% + 2 * var(--v16-pad)); max-width: none; height: auto; aspect-ratio: 16 / 10; object-fit: cover;
+      margin: 16px calc(-1 * var(--v16-pad)) 0;
+    }
+    @media (width <= 900px) {
+      .v16-pair { grid-template-columns: minmax(0, 1fr); }
+      .v16-item--b { margin-top: 0; }
+      .v16-bridge-clip { display: none; }
+    }
+    @media (width <= 768px) {
+      .v16-item, .v16-item--b { gap: 10px; }
+    }
+    @media (max-width: 640px) {
+      .v13-more {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 100%; min-height: 48px; margin-top: 6px; padding: 0 20px;
+        border: 1px solid var(--lp-border-strong); border-radius: var(--lp-radius-pill);
+      }
+      .v16 { --v16-pad: 20px; }
+      .v16-card { padding: 28px var(--v16-pad) 28px; }
+      .v16-item--b .v16-card { padding-bottom: 28px; }
+      .v16-shot, .v16-card > img, .v16-card > picture, .v16-card > video {
+        order: -1; margin: -28px calc(-1 * var(--v16-pad)) 4px;
+      }
+      .v16-card .v16-pill, .v16-pill {
+        order: 2; width: 100%; min-height: 48px; justify-content: center;
+      }
+      .v15-center { width: 100%; }
+      .v15-cta { width: 100%; min-height: 48px; justify-content: center; }
+    }
+
+    /* ---------- V14 stacked frameless lookbook: a wordless wide frame over a frame with one smoked-glass band ---------- */
+    .v14 { display: grid; gap: 16px; padding: 16px; }
+    .v14-frame { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border-radius: var(--lp-radius-sm); background: var(--lp-bg-alt); }
+    .v14-frame--wide { aspect-ratio: 21 / 9; }
+    .v14-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .v14-band {
+      position: absolute; left: clamp(16px, 3vw, 40px); bottom: clamp(16px, 3vw, 40px);
+      display: grid; justify-items: start; gap: 10px; max-width: min(460px, calc(100% - 32px));
+      padding: clamp(18px, 2.4vw, 28px); border-radius: var(--lp-radius-sm);
+      background: var(--lp-glass-bg); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--lp-ink);
+    }
+    .v14-band h2 { font-size: var(--lp-text-2xl); letter-spacing: 0.04em; }
+    .v14-link { font-size: var(--lp-text-sm); font-weight: 600; color: var(--lp-ink); text-underline-offset: 5px; }
+    @media (width <= 760px) {
+      .v14-frame--wide { aspect-ratio: 4 / 3; }
+      .v14-frame { aspect-ratio: 3 / 4; }
+      .v14-band { left: 12px; right: 12px; bottom: 12px; max-width: none; }
+    }
+
+    /* ---------- V15 opposite-drifting uneven photo rails around a center line ---------- */
+    .v15 { padding-block: var(--lp-section-py); }
+    .v15-stage {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 440px) minmax(0, 1fr); align-items: center;
+      gap: clamp(20px, 3vw, 48px); width: min(100% - 32px, 1360px); margin-inline: auto;
+    }
+    .v15-rail { height: 540px; overflow: hidden; border-radius: var(--lp-radius-sm); }
+    .v15-track { display: grid; animation: v15-up 26s linear infinite; }
+    .v15-rail--down .v15-track { animation-name: v15-down; }
+    .v15-stage.is-paused .v15-track { animation-play-state: paused; }
+    @keyframes v15-up { 0% { transform: translateY(0); } 50% { transform: translateY(-25%); } 100% { transform: translateY(-50%); } }
+    @keyframes v15-down { 0% { transform: translateY(-50%); } 50% { transform: translateY(-25%); } 100% { transform: translateY(0); } }
+    .v15-set { display: grid; gap: 16px; padding-bottom: 16px; }
+    .v15-ph { border-radius: var(--lp-radius-sm); background: var(--lp-bg-alt); }
+    .v15-ph--full { width: 100%; }
+    .v15-ph--right { width: 74%; justify-self: end; }
+    .v15-ph--left { width: 86%; justify-self: start; }
+    .v15-center { display: grid; justify-items: center; gap: 20px; text-align: center; }
+    .v15-center h2 { font-size: var(--lp-text-3xl); line-height: 1.4; letter-spacing: 0.02em; }
+    .v15-cta {
+      display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; border-radius: var(--lp-radius-pill);
+      background: var(--brand-accent); color: var(--lp-ink-on-accent); font-size: var(--lp-text-sm); font-weight: 600; text-decoration: none;
+      transition: background-color var(--lp-dur-ui) var(--lp-ease-ui);
+    }
+    .v15-cta:hover { background: var(--brand-accent-hover); }
+    .v15-toggle {
+      display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+      border: 1px solid var(--lp-border-strong); border-radius: 50%; background: transparent; color: var(--lp-ink); cursor: pointer;
+    }
+    .v15-toggle svg { width: 14px; height: 14px; fill: currentColor; }
+    .v15-toggle .is-play { display: none; }
+    .v15-stage.is-paused .v15-toggle .is-play { display: block; }
+    .v15-stage.is-paused .v15-toggle .is-pause { display: none; }
+    @media (width <= 768px) {
+      .v15-stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 12px; }
+      .v15-center { grid-column: 1 / -1; grid-row: 1; margin-bottom: 20px; }
+      .v15-rail { height: auto; }
+      .v15-rail--down { margin-top: 40px; }
+      .v15-track { animation: none; }
+      .v15-set { gap: 12px; padding-bottom: 0; }
+      .v15-set + .v15-set, .v15-toggle { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
+      .v15-toggle { display: none; }
+      .v02-frame { --v02-q: 0 !important; }
+      .v10-detail { --v10-y: 0px !important; }
+      .v10-detail.is-pending { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header class="cat-head">V01–V16 写真演出とインタラクション 16型</header>
+
+  <main>
+    <p class="cat-tag" aria-hidden="true">V01 staggered-two-photo-spread</p>
+    <section class="v01" data-part="V01" id="V01" aria-labelledby="v01-title">
+      <div class="container v01-grid">
+        <div class="ph v01-wide">
+          <img src="../assets/cabin-hearth-dining.png" width="1200" height="900" alt="炉の火を囲む夜の食卓と鉄鍋" loading="lazy" decoding="async" />
+        </div>
+        <div class="v01-side">
+          <div class="ph">
+            <img src="../assets/d2c-scene-morning.png" width="1200" height="900" alt="朝の光が差す木の卓に置いた黒い器のコーヒー" loading="lazy" decoding="async" />
+          </div>
+          <h2 id="v01-title"><span class="ib">炉端の夜と、</span><span class="ib">窯の器の朝</span></h2>
+        </div>
+      </div>
+    </section>
+
+    <p class="cat-tag" aria-hidden="true">V02 scroll-curtain-reveal</p>
+    <section class="v02" data-part="V02" id="V02" aria-labelledby="v02-title">
+      <div class="container">
+        <div class="v02-head">
+          <h2 id="v02-title"><span class="ib">朝七時、</span><span class="ib">窓いっぱいの森</span></h2>
+          <p class="v02-fact">寝室棟　東向きの窓　幅3.6m</p>
+        </div>
+        <div class="ph v02-frame" data-v02-curtain>
+          <img src="../assets/cabin-bedroom-morning.png" width="1280" height="720" alt="針葉樹の森に面した大きな窓とリネンのベッド" loading="lazy" decoding="async" />
+        </div>
+      </div>
+    </section>
+
+    <p class="cat-tag" aria-hidden="true">V03 sticky-photo-crossfade</p>
+    <section class="v03" data-part="V03" id="V03" aria-labelledby="v03-title">
+      <div data-v03-track>
+        <div class="container v03-stage">
+          <div class="v03-copy">
+            <h2 id="v03-title">滞在の三章</h2>
+            <ol class="v03-list">
+              <li><button type="button" class="v03-chap" data-v03-chap="0" aria-current="true" aria-controls="v03-media"><span class="v03-bar" aria-hidden="true"><i></i></span><span class="v03-no">01</span><span class="v03-title">森に建つ一棟</span></button></li>
+              <li><button type="button" class="v03-chap" data-v03-chap="1" aria-current="false" aria-controls="v03-media"><span class="v03-bar" aria-hidden="true"><i></i></span><span class="v03-no">02</span><span class="v03-title">ヒノキの蒸気</span></button></li>
+              <li><button type="button" class="v03-chap" data-v03-chap="2" aria-current="false" aria-controls="v03-media"><span class="v03-bar" aria-hidden="true"><i></i></span><span class="v03-no">03</span><span class="v03-title">渓流で冷ます</span></button></li>
+            </ol>
+            <div class="v03-foot">
+              <p class="v03-count" data-v03-count>01 / 03</p>
+              <button type="button" class="v03-pause" data-v03-pause aria-pressed="false" aria-label="自動の切り替えを止める">
+                <svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1" fill="currentColor" /><rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="currentColor" /></svg>
+                <svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor" /></svg>
+              </button>
+            </div>
+          </div>
+          <div class="v03-media" id="v03-media" aria-live="polite">
+            <img class="is-active" data-v03-photo src="../assets/cabin-terrace-dusk.png" width="900" height="1200" alt="夕暮れの森を見下ろすウッドデッキと椅子" loading="lazy" decoding="async" />
+            <img data-v03-photo src="../assets/cabin-sauna-interior.png" width="1200" height="900" alt="渓流を望む窓があるヒノキの個室サウナ" loading="lazy" decoding="async" />
+            <img data-v03-photo src="../assets/cabin-stream-plunge.png" width="900" height="1200" alt="サウナの石段から続く澄んだ渓流" loading="lazy" decoding="async" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="cat-tag" aria-hidden="true">V04 hover-row-photo-swap</p>
+    <section class="v04" data-part="V04" id="V04" aria-labelledby="v04-title">
+      <div class="container v04-grid">
+        <div>
+          <h2 id="v04-title">共用棟の四つの部屋</h2>
+          <ul class="v04-rows">
+            <li><button type="button" class="v04-row" data-v04-row="0" aria-pressed="true" aria-controls="v04-media"><span class="v04-no">01</span><span class="v04-name">長卓の食堂</span><span class="v04-meta">12席</span></button></li>
+            <li><button type="button" class="v04-row" data-v04-row="1" aria-pressed="false" aria-controls="v04-media"><span class="v04-no">02</span><span class="v04-name">窓辺の書斎</span><span class="v04-meta">2席</span></button></li>
+            <li><button type="button" class="v04-row" data-v04-row="2" aria-pressed="false" aria-controls="v04-media"><span class="v04-no">03</span><span class="v04-name">ラウンジ</span><span class="v04-meta">終日</span></button></li>
+            <li><button type="button" class="v04-row" data-v04-row="3" aria-pressed="false" aria-controls="v04-media"><span class="v04-no">04</span><span class="v04-name">喫茶カウンター</span><span class="v04-meta tnum">7:00〜</span></button></li>
+          </ul>
+        </div>
+        <div class="ph v04-media" id="v04-media">
+          <img class="is-active" data-v04-photo src="../assets/corp-boardroom-minimal.png" width="1280" height="720" alt="薄いカーテン越しの光が入る長い木の食卓" loading="lazy" decoding="async" />
+          <img data-v04-photo src="../assets/clinic-consultation-room.png" width="1200" height="900" alt="障子窓の脇に置いた白木の机と椅子" loading="lazy" decoding="async" />
+          <img data-v04-photo src="../assets/clinic-sunlit-waiting.png" width="1280" height="720" alt="窓沿いに長椅子が続く明るいラウンジ" loading="lazy" decoding="async" />
+          <img data-v04-photo src="../assets/d2c-hero-pour.png" width="1280" height="720" alt="黒い陶器のドリッパーに湯を注ぐ手元" loading="lazy" decoding="async" />
+        </div>
+      </div>
+    </section>
+
+    <p class="cat-tag" aria-hidden="true">V05 horizontal-gallery-rail</p>
+    <section class="v05" data-part="V05" id="V05" aria-labelledby="v05-title">
+      <div class="container v05-head">
+        <h2 id="v05-title">敷地の五つの場所</h2>
+        <div class="v05-ctrl">
+          <button type="button" class="v05-nav" data-v05-prev aria-controls="v05-rail" aria-label="前の写真">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+          </button>
+          <button type="button" class="v05-nav" data-v05-next aria-controls="v05-rail" aria-label="次の写真">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+          </button>
+        </div>
+      </div>
+      <ul class="v05-rail" id="v05-rail" tabindex="0" aria-label="敷地の写真　横にスクロール">
+        <li class="v05-item v05-item--port">
+          <div class="ph"><img src="../assets/corp-timber-architecture.png" width="900" height="1200" alt="打ち放しの壁に組んだ杉の格子" loading="lazy" decoding="async" draggable="false" /></div>
+          <p class="v05-label"><span class="v05-no">01</span>受付棟の杉格子</p>
+        </li>
+        <li class="v05-item">
+          <div class="ph"><img src="../assets/cabin-hero-poster.png" width="1280" height="720" alt="朝霧の針葉樹林に建つ焼杉のキャビン" loading="lazy" decoding="async" draggable="false" /></div>
+          <p class="v05-label"><span class="v05-no">02</span>霧の朝の一棟</p>
+        </li>
+        <li class="v05-item v05-item--port">
+          <div class="ph"><img src="../assets/cabin-stream-plunge.png" width="900" height="1200" alt="苔むした岩の間を流れる渓流と木の階段" loading="lazy" decoding="async" draggable="false" /></div>
+          <p class="v05-label"><span class="v05-no">03</span>川俣川の水風呂</p>
+        </li>
+        <li class="v05-item">
+          <div class="ph"><img src="../assets/cabin-sauna-interior.png" width="1200" height="900" alt="ヒノキの段とサウナストーブ" loading="lazy" decoding="async" draggable="false" /></div>
+          <p class="v05-label"><span class="v05-no">04</span>ヒノキのサウナ</p>
+        </li>
+        <li class="v05-item v05-item--port">
+          <div class="ph"><img src="../assets/cabin-terrace-dusk.png" width="900" height="1200" alt="ランタンが灯る夕暮れのデッキ" loading="lazy" decoding="async" draggable="false" /></div>
+          <p class="v05-label"><span class="v05-no">05</span>夕暮れのデッキ</p>
+        </li>
+      </ul>
+    </section>
+
+    <p class="cat-tag" aria-hidden="true">V06 asymmetric-magazine-mosaic</p>
+    <section class="v06" data-part="V06" id="V06" aria-labelledby="v06-title">
+      <div class="container">
+        <div class="v06-head">
+          <h2 id="v06-title"><span class="ib">宿の器は、</span><span class="ib">川沿いの窯から</span></h2>
+          <p class="v06-fact">川俣窯　灰釉と焼締め</p>
+        </div>
+        <div class="v06-grid">
+          <div class="ph v06-lead">
+            <img src="../assets/d2c-hero-pour.png" width="1280" height="720" alt="陶器のドリッパーに細く湯を注ぐ" loading="lazy" decoding="async" />
+          </div>
+          <div class="ph v06-a">
+            <img src="../assets/d2c-scene-morning.png" width="1200" height="900" alt="リネンと豆を添えた朝のコーヒー" loading="lazy" decoding="async" />
+          </div>
+          <div class="ph v06-b">
+            <img src="../assets/d2c-detail-ceramic.png" width="800" height="800" alt="鉄釉の筋が残る器の縁の接写" loading="lazy" decoding="async" />
+          </div>
+          <p class="v06-note">灰釉の湯呑み</p>
+        </div>
+      </div>
+    </section>
+
+    <p class="cat-tag" aria-hidden="true">V07 curved-textpath-seal</p>
+    <section class="v07" data-part="V07" id="V07" aria-labelledby="v07-title">
+      <div class="container v07-grid">
+        <div class="v07-seal">
+          <div class="ph v07-photo">
+            <img src="../assets/cabin-hearth-dining.png" width="1200" height="900" alt="炉の火にかけた鉄鍋と高原野菜" loading="lazy" decoding="async" />
+          </div>
+          <svg class="v07-ring" viewBox="0 0 400 400" aria-hidden="true">
+            <defs><path id="v07-arc" d="M200,200 m-186,0 a186,186 0 1,1 372,0 a186,186 0 1,1 -372,0" /></defs>
+            <text><textPath href="#v07-arc" textLength="1160" lengthAdjust="spacing">MIZUHO CABIN · HEARTH DINNER · YATSUGATAKE 1,050M · OAK AND SAWTOOTH OAK · </textPath></text>
+          </svg>
+          <span class="v07-stamp" aria-hidden="true">炉</span>
+        </div>
+        <div class="v07-copy">
+          <h2 id="v07-title"><span class="ib">炉の火を、</span><span class="ib">四人で囲む</span></h2>
+          <p>薪はナラとクヌギ</p>
+        </div>
+      </div>
+    </section>
+
+    <p class="cat-tag" aria-hidden="true">V08 fullbleed-cinematic-interlude</p>
+    <section class="v08" data-part="V08" id="V08" aria-labelledby="v08-title">
+      <div class="v08-band">
+        <img src="../assets/cabin-hero-poster.png" width="1280" height="720" alt="朝霧の森に灯りのともるキャビン" loading="lazy" decoding="async" />
+        <div class="v08-scrim" aria-hidden="true"></div>
+        <h2 class="v08-line" id="v08-title"><span class="ib">沢の音だけが、</span><span class="ib">朝まで続く</span></h2>
+      </div>
+    </section>
+
+    <p class="cat-tag" aria-hidden="true">V09 tabbed-large-gallery</p>
+    <section class="v09" data-part="V09" id="V09" aria-labelledby="v09-title">
+      <div class="container">
+        <div class="v09-head">
+          <h2 id="v09-title">三つの棟</h2>
+          <div class="v09-tabs" role="tablist" aria-label="棟を選ぶ">
+            <button type="button" class="v09-tab" role="tab" id="v09-tab-forest" aria-selected="true" aria-controls="v09-panel-forest" tabindex="0">森の棟</button>
+            <button type="button" class="v09-tab" role="tab" id="v09-tab-stream" aria-selected="false" aria-controls="v09-panel-stream" tabindex="-1">沢の棟</button>
+            <button type="button" class="v09-tab" role="tab" id="v09-tab-hill" aria-selected="false" aria-controls="v09-panel-hill" tabindex="-1">丘の棟</button>
+          </div>
+        </div>
+        <div class="v09-panel" role="tabpanel" id="v09-panel-forest" aria-labelledby="v09-tab-forest" tabindex="0">
+          <div class="ph"><img src="../assets/cabin-bedroom-morning.png" width="1280" height="720" alt="森の棟の寝室　床から天井までの窓" loading="lazy" decoding="async" /></div>
+          <ul class="v09-spec"><li><span class="v09-k">専有</span>68㎡</li><li><span class="v09-k">定員</span>4名</li><li><span class="v09-k">1泊</span><span class="tnum">¥48,000〜</span></li></ul>
+        </div>
+        <div class="v09-panel" role="tabpanel" id="v09-panel-stream" aria-labelledby="v09-tab-stream" tabindex="0" hidden>
+          <div class="ph"><img src="../assets/cabin-sauna-interior.png" width="1200" height="900" alt="沢の棟のサウナ　窓の外に渓流" loading="lazy" decoding="async" /></div>
+          <ul class="v09-spec"><li><span class="v09-k">専有</span>74㎡</li><li><span class="v09-k">定員</span>4名</li><li><span class="v09-k">1泊</span><span class="tnum">¥56,000〜</span></li></ul>
+        </div>
+        <div class="v09-panel" role="tabpanel" id="v09-panel-hill" aria-labelledby="v09-tab-hill" tabindex="0" hidden>
+          <div class="ph"><img src="../assets/cabin-terrace-dusk.png" width="900" height="1200" alt="丘の棟のデッキから見る夕暮れの尾根" loading="lazy" decoding="async" style="object-position: center 62%" /></div>
+          <ul class="v09-spec"><li><span class="v09-k">専有</span>52㎡</li><li><span class="v09-k">定員</span>2名</li><li><span class="v09-k">1泊</span><span class="tnum">¥42,000〜</span></li></ul>
+        </div>
+      </div>
+    </section>
+
+    <p class="cat-tag" aria-hidden="true">V10 parallax-overlap-collage</p>
+    <section class="v10" data-part="V10" id="V10" aria-labelledby="v10-title">
+      <div class="container v10-grid">
+        <div class="ph v10-base">
+          <img src="../assets/cabin-sauna-interior.png" width="1200" height="900" alt="大きな窓から森の光が入るヒノキのサウナ室" loading="lazy" decoding="async" />
+        </div>
+        <div class="ph v10-detail" data-v10-detail>
+          <img src="../assets/cabin-stream-plunge.png" width="900" height="1200" alt="サウナデッキの階段の先にある渓流の淵" loading="lazy" decoding="async" />
+        </div>
+        <div class="v10-text">
+          <h2 id="v10-title"><span class="ib">蒸気のあとは、</span><span class="ib">渓流の水風呂</span></h2>
+          <p>水温 11℃前後　サウナから石段12段</p>
+        </div>
+      </div>
+    </section>
+    <p class="cat-tag" aria-hidden="true">V11 masking-tape-work-photo</p>
+    <section class="v11" data-part="V11" id="V11" aria-labelledby="v11-title">
+      <div class="container v11-grid">
+        <figure class="v11-photo">
+          <img src="../assets/hardware.jpg" width="1122" height="1402" alt="ロボットの車輪の脇にあるねじを調整する手元" loading="lazy" decoding="async" />
+          <figcaption>厚木ラボ、車輪まわりの調整中。</figcaption>
+        </figure>
+        <div class="v11-copy">
+          <h2 id="v11-title">コードも、<br />ねじ一本も、<br />同じチームで。</h2>
+          <p>曲がり角で、いつも同じ一台が止まる。ログで分からなければ倉庫へ行き、床の段差やねじの緩みまで確かめます。</p>
+        </div>
+      </div>
+    </section>
+
+    <p class="cat-tag" aria-hidden="true">V12 macro-glaze-loupe</p>
+    <section class="v12" data-part="V12" id="V12" aria-labelledby="v12-title">
+      <div class="container v12-grid">
+        <div class="v12-copy">
+          <h2 id="v12-title"><span class="ib">縁の厚みまで、</span><span class="ib">寄って選ぶ</span></h2>
+        </div>
+        <figure class="v12-loupe" data-v12>
+          <img class="v12-whole" src="../assets/tea.jpg" width="1536" height="1024" alt="海を望む座敷の卓に置いた焼き締めの茶碗" loading="lazy" decoding="async" />
+          <img class="v12-macro" src="../assets/clay.jpg" width="1122" height="1402" alt="重ねた皿の縁と、釉に浮く鉄粉の粒" loading="lazy" decoding="async" aria-hidden="true" />
+          <span class="v12-state" aria-live="polite">全体</span>
+          <button class="v12-toggle" type="button" aria-pressed="false"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" /><path d="m15 15 5 5M10.5 8v5M8 10.5h5" /></svg></i><span>縁に寄る</span></button>
+        </figure>
+      </div>
+    </section>
+
+    <p class="cat-tag" aria-hidden="true">V13 alternating-spine-bleed-showcase</p>
+    <!-- V13: two mirrored blocks on the page ground, each a 40px vertical English spine outside a wide photo bled to the
+         opposite edge, followed by a 1 + 3 strip (line icon, wide-tracked heading, accent pill; three facts split by 1px rules).
+         Works standalone, or flows seamlessly into V16 (.v13 + .v16) for a horizontal-to-vertical rhythm contrast. -->
+    <section class="v13" data-part="V13" id="V13" aria-labelledby="v13-title">
+      <div class="v13-block">
+        <span class="v13-spine" lang="en" aria-hidden="true">ARCHITECTURE</span>
+        <div class="ph v13-media">
+          <img src="../assets/titanium-hall.jpg" width="1248" height="832" alt="チタンの面材と黒いトラバーチンで組んだ、線状の光が走るロビー" loading="lazy" decoding="async" />
+        </div>
+        <div class="v13-strip">
+          <div class="v13-lead">
+            <svg class="v13-icon" viewBox="0 0 52 52" aria-hidden="true"><rect x="8" y="8" width="36" height="36" rx="2" /><path d="M8 26h36M26 8v36M17 17h0M35 35h0" /></svg>
+            <h2 class="v13-h2" id="v13-title">空間の設計</h2>
+          </div>
+          <ul class="v13-facts">
+            <li><strong class="v13-fact-ttl">基本設計</strong><span>地上1階ロビーから執務4階までの平面・断面計画と、自然光を導く共用部動線の設計</span></li>
+            <li><strong class="v13-fact-ttl">制御盤と配線</strong><span>調光・空調・入退室を1系統に束ねる制御盤の配置と、保守動線を兼ねた壁内配管</span></li>
+            <li><strong class="v13-fact-ttl">竣工後調整</strong><span>四季を通じた1年間の照度・温湿度ログをもとにした運転曲線の現地チューニング</span></li>
+          </ul>
+          <a class="v13-more" href="#V13">設計の実績を見る</a>
+        </div>
+      </div>
+      <div class="v13-block v13-block--flip">
+        <span class="v13-spine" lang="en" aria-hidden="true">OPERATIONS</span>
+        <div class="ph v13-media">
+          <img src="../assets/observatory.jpg" width="1344" height="756" alt="夕暮れの水盤に映る、玄武岩とガラスの研究棟" loading="lazy" decoding="async" />
+        </div>
+        <div class="v13-strip">
+          <div class="v13-lead">
+            <svg class="v13-icon" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="17" /><path d="M26 15v11l7 5M9 26h3M40 26h3" /></svg>
+            <h2 class="v13-h2" id="v13-title-2">施設の運用</h2>
+          </div>
+          <ul class="v13-facts">
+            <li><strong class="v13-fact-ttl">常時監視</strong><span>研究棟・書庫・水盤ポンプの稼働状態と電力を24時間遠隔で記録し異常兆候を検知</span></li>
+            <li><strong class="v13-fact-ttl">夜間遠隔点検</strong><span>利用者のいない深夜帯に月2回の自動切り替え試験とバックアップ電源の負荷確認</span></li>
+            <li><strong class="v13-fact-ttl">年次保全記録</strong><span>部品交換の履歴と翌年の改修優先度を1冊の保全レポートにまとめて理事会へ提出</span></li>
+          </ul>
+          <a class="v13-more" href="#V13">運用の実績を見る</a>
+        </div>
+      </div>
+    </section>
+
+    <p class="cat-tag" aria-hidden="true">V14 stacked-frameless-lookbook</p>
+    <!-- V14: two large frames stacked 16px apart, with no prose band between them. The first frame carries no words;
+         the second holds one smoked-glass band in its lower left: a heading and one link, nothing else. -->
+    <section class="v14" data-part="V14" id="V14" aria-labelledby="v14-title">
+      <div class="v14-frame v14-frame--wide">
+        <img src="../assets/titanium-hall.jpg" width="1248" height="832" alt="チタンの面材と黒いトラバーチンで組んだ、線状の光が走るロビー" loading="lazy" decoding="async" />
+      </div>
+      <div class="v14-frame">
+        <img src="../assets/prototype.jpg" width="1248" height="832" alt="削り出したアルミの光学部品と、檜で組んだ構造模型" loading="lazy" decoding="async" />
+        <div class="v14-band">
+          <h2 id="v14-title">館内の光学・木組み試作室</h2>
+          <a class="v14-link" href="#V14">試作室を見る</a>
+        </div>
+      </div>
+    </section>
+
+    <p class="cat-tag" aria-hidden="true">V15 opposite-drift-uneven-rails</p>
+    <!-- V15: a center heading, a call to action and a pause button flanked by two photo rails that drift in opposite directions. Inside each rail the widths, aspect
+         ratios and side offsets differ on purpose. One button pauses both rails; reduced motion keeps them still.
+         At 768px and below the rails stop and become a static 2 x 2 uneven mosaic under the text. -->
+    <section class="v15" data-part="V15" id="V15" aria-labelledby="v15-title">
+      <div class="v15-stage" data-v15>
+        <div class="v15-rail v15-rail--up">
+          <div class="v15-track">
+            <div class="v15-set">
+              <img class="v15-ph v15-ph--full" src="../assets/observatory.jpg" width="1344" height="756" alt="夕暮れの水盤に映る、玄武岩とガラスの研究棟" loading="lazy" decoding="async" />
+              <img class="v15-ph v15-ph--right" src="../assets/principal.jpg" width="864" height="1152" alt="日の差すコンクリートの窓辺に立つ設計者のモノクロの肖像" loading="lazy" decoding="async" />
+            </div>
+            <div class="v15-set" aria-hidden="true">
+              <img class="v15-ph v15-ph--full" src="../assets/observatory.jpg" width="1344" height="756" alt="" loading="lazy" decoding="async" />
+              <img class="v15-ph v15-ph--right" src="../assets/principal.jpg" width="864" height="1152" alt="" loading="lazy" decoding="async" />
+            </div>
+          </div>
+        </div>
+        <div class="v15-center">
+          <h2 id="v15-title"><span class="ib">図面を描いた人が、</span><span class="ib">現場に立つ</span></h2>
+          <a class="v15-cta" href="#V15">募集職種を見る</a>
+          <button class="v15-toggle" type="button" aria-pressed="false" aria-label="写真の流れを一時停止" data-rail-toggle>
+            <svg class="is-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.4" height="12" rx="1" /><rect x="9.6" y="2" width="3.4" height="12" rx="1" /></svg>
+            <svg class="is-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.4v11.2L13.4 8z" /></svg>
+          </button>
+        </div>
+        <div class="v15-rail v15-rail--down">
+          <div class="v15-track">
+            <div class="v15-set">
+              <img class="v15-ph v15-ph--left" src="../assets/hardware.jpg" width="1122" height="1402" alt="ロボットの車輪の脇にあるねじを調整する手元" loading="lazy" decoding="async" />
+              <img class="v15-ph v15-ph--full" src="../assets/floor.jpg" width="1672" height="941" alt="倉庫の床で、自律走行ロボットの脇にしゃがむ2人のエンジニア" loading="lazy" decoding="async" />
+            </div>
+            <div class="v15-set" aria-hidden="true">
+              <img class="v15-ph v15-ph--left" src="../assets/hardware.jpg" width="1122" height="1402" alt="" loading="lazy" decoding="async" />
+              <img class="v15-ph v15-ph--full" src="../assets/floor.jpg" width="1672" height="941" alt="" loading="lazy" decoding="async" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="cat-tag" aria-hidden="true">V16 staggered-outer-spine-pair</p>
+    <!-- V16: a staggered pair of soft rounded cards with 40px vertical English spines placed outside each card.
+         Left card holds centered line icon, two-line heading, pill and three request bubbles; right card sits ~180px lower
+         and bleeds its photo to the bottom edge. Standalone, or place right after V13 (.v13 + .v16) for horizontal-to-vertical contrast. -->
+    <section class="v16" data-part="V16" id="V16" aria-labelledby="v16-title">
+      <div class="v16-bridge-clip" aria-hidden="true"><div class="v16-bridge"><span>MEMBER</span></div></div>
+      <div class="container v16-pair">
+        <div class="v16-item">
+          <span class="v16-spine" lang="en" aria-hidden="true">CONCIERGE</span>
+          <div class="v16-card">
+            <svg class="v16-icon" viewBox="0 0 52 52" aria-hidden="true"><path d="M10 36h32M14 36a12 12 0 0 1 24 0M26 20v-4M22 16h8M8 41h36" /></svg>
+            <h2 id="v16-title"><span class="ib">気軽に話せる</span><br /><span class="ib">専任コンシェルジュ</span></h2>
+            <a class="v16-pill" href="#V16">相談の窓口を見る</a>
+            <div class="v16-bubbles" data-ui-preview>
+              <div class="v16-bubble"><strong>来週の視察</strong>に合わせて会議室を2時間押さえたい</div>
+              <div class="v16-bubble v16-bubble--reply"><strong>14時から</strong>の枠を仮で確保しました</div>
+              <div class="v16-bubble"><strong>照明の設定</strong>を当日の朝に見直してほしい</div>
+            </div>
+          </div>
+        </div>
+        <div class="v16-item v16-item--b">
+          <div class="v16-card">
+            <svg class="v16-icon" viewBox="0 0 52 52" aria-hidden="true"><path d="M26 7l15 6v11c0 10-6.5 17-15 21-8.5-4-15-11-15-21V13z" /><path d="M19 26l5 5 9-10" /></svg>
+            <h2 id="v16-title-2"><span class="ib">記録を残さず</span><br /><span class="ib">静かに守ります</span></h2>
+            <a class="v16-pill" href="#V16">警備の仕組みを見る</a>
+            <img class="v16-shot" src="../assets/prototype.jpg" width="1248" height="832" alt="削り出したアルミの光学部品と、檜で組んだ構造模型" loading="lazy" decoding="async" />
+          </div>
+          <span class="v16-spine" lang="en" aria-hidden="true">SECURITY</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (() => {
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+      const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+      const vh = () => window.innerHeight || document.documentElement.clientHeight;
+
+      // V02: the curtain opens from a narrow slit to the full frame while the frame rises through the viewport
+      const curtain = document.querySelector('[data-v02-curtain]');
+      const updateCurtain = () => {
+        if (!curtain) return;
+        if (reduce.matches) { curtain.style.setProperty('--v02-q', '0'); return; }
+        const r = curtain.getBoundingClientRect();
+        const p = clamp((vh() - r.top) / (vh() * 0.8), 0, 1);
+        const eased = p * p * (3 - 2 * p);
+        curtain.style.setProperty('--v02-q', (1 - eased).toFixed(4));
+      };
+
+      // V03: three chapters at normal height; auto-advance every 5.2s while in view, click to jump, pause to stop
+      const v03 = document.querySelector('.v03');
+      const chaps = [...document.querySelectorAll('[data-v03-chap]')];
+      const shots = [...document.querySelectorAll('[data-v03-photo]')];
+      const v03Count = document.querySelector('[data-v03-count]');
+      const v03Pause = document.querySelector('[data-v03-pause]');
+      let chapter = 0, v03Timer = 0, v03InView = false, v03Stopped = reduce.matches;
+      const setChapter = (i) => {
+        chapter = (i + shots.length) % shots.length;
+        shots.forEach((s, k) => s.classList.toggle('is-active', k === chapter));
+        chaps.forEach((c, k) => c.setAttribute('aria-current', String(k === chapter)));
+        if (v03Count) v03Count.textContent = '0' + (chapter + 1) + ' / 0' + shots.length;
+      };
+      const runV03 = () => {
+        clearTimeout(v03Timer);
+        const auto = v03InView && !v03Stopped;
+        if (v03) { v03.classList.remove('is-auto'); if (auto) { void v03.offsetWidth; v03.classList.add('is-auto'); } }
+        if (auto) v03Timer = setTimeout(() => { setChapter(chapter + 1); runV03(); }, 5200);
+      };
+      chaps.forEach((c) => c.addEventListener('click', () => { setChapter(Number(c.dataset.v03Chap) || 0); runV03(); }));
+      if (v03Pause) {
+        if (v03Stopped) v03Pause.setAttribute('aria-pressed', 'true');
+        v03Pause.addEventListener('click', () => {
+          v03Stopped = !v03Stopped;
+          v03Pause.setAttribute('aria-pressed', String(v03Stopped));
+          v03Pause.setAttribute('aria-label', v03Stopped ? '自動の切り替えを再開する' : '自動の切り替えを止める');
+          runV03();
+        });
+      }
+      if (v03 && 'IntersectionObserver' in window) new IntersectionObserver((es) => { v03InView = es[0].isIntersecting; runV03(); }, { threshold: 0.35 }).observe(v03);
+      const updateChapter = () => {};
+
+      // V10: the detail photo drifts at most 22px against the base while the section crosses the viewport
+      const detail = document.querySelector('[data-v10-detail]');
+      const updateParallax = () => {
+        if (!detail) return;
+        if (reduce.matches) { detail.style.setProperty('--v10-y', '0px'); return; }
+        const r = detail.getBoundingClientRect();
+        const p = clamp((vh() - r.top) / (vh() + r.height), 0, 1);
+        detail.style.setProperty('--v10-y', ((0.5 - p) * 44).toFixed(1) + 'px');
+      };
+      if (detail && !reduce.matches && 'IntersectionObserver' in window) {
+        detail.classList.add('is-pending');
+        const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+          if (e.isIntersecting) { detail.classList.remove('is-pending'); io.disconnect(); }
+        }), { rootMargin: '0px 0px -12% 0px' });
+        io.observe(detail);
+      }
+
+      let ticking = false;
+      const onScroll = () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => { ticking = false; updateCurtain(); updateChapter(); updateParallax(); });
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      reduce.addEventListener?.('change', onScroll);
+      updateCurtain(); updateChapter(); updateParallax();
+
+      // V04: hover, focus or tap on a row swaps the large photo (200ms crossfade in CSS)
+      const rows = [...document.querySelectorAll('[data-v04-row]')];
+      const rowPhotos = [...document.querySelectorAll('[data-v04-photo]')];
+      const pickRow = (i) => {
+        rows.forEach((r, k) => r.setAttribute('aria-pressed', String(k === i)));
+        rowPhotos.forEach((p, k) => p.classList.toggle('is-active', k === i));
+      };
+      rows.forEach((r, i) => {
+        r.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') pickRow(i); });
+        r.addEventListener('focus', () => pickRow(i));
+        r.addEventListener('click', () => pickRow(i));
+      });
+
+      // V05: snap rail with mouse drag and previous / next buttons
+      const rail = document.getElementById('v05-rail');
+      const prev = document.querySelector('[data-v05-prev]');
+      const next = document.querySelector('[data-v05-next]');
+      if (rail) {
+        const items = () => [...rail.querySelectorAll('.v05-item')];
+        const syncNav = () => {
+          const max = rail.scrollWidth - rail.clientWidth - 2;
+          if (prev) prev.disabled = rail.scrollLeft <= 2;
+          if (next) next.disabled = rail.scrollLeft >= max;
+        };
+        const step = (dir) => {
+          const pad = parseFloat(getComputedStyle(rail).paddingLeft) || 0;
+          const left = rail.getBoundingClientRect().left + pad;
+          const list = items();
+          const target = dir > 0
+            ? list.find((it) => it.getBoundingClientRect().left > left + 4)
+            : [...list].reverse().find((it) => it.getBoundingClientRect().left < left - 4);
+          const delta = target ? target.getBoundingClientRect().left - left : dir * rail.clientWidth * 0.8;
+          rail.scrollBy({ left: delta, behavior: reduce.matches ? 'auto' : 'smooth' });
+        };
+        if (prev) prev.addEventListener('click', () => step(-1));
+        if (next) next.addEventListener('click', () => step(1));
+        rail.addEventListener('scroll', syncNav, { passive: true });
+        window.addEventListener('resize', syncNav);
+        syncNav();
+
+        let drag = null;
+        rail.addEventListener('pointerdown', (e) => {
+          if (e.pointerType !== 'mouse' || e.button !== 0) return;
+          drag = { x: e.clientX, left: rail.scrollLeft, moved: false, id: e.pointerId };
+        });
+        rail.addEventListener('pointermove', (e) => {
+          if (!drag) return;
+          const dx = e.clientX - drag.x;
+          if (!drag.moved && Math.abs(dx) > 4) {
+            drag.moved = true;
+            rail.classList.add('is-dragging');
+            try { rail.setPointerCapture(drag.id); } catch (err) { /* pointer already released */ }
+          }
+          if (drag.moved) rail.scrollLeft = drag.left - dx;
+        });
+        const endDrag = () => {
+          if (!drag) return;
+          const moved = drag.moved;
+          drag = null;
+          if (!moved) return;
+          // Settle on the nearest item, then hand control back to scroll snapping
+          const pad = parseFloat(getComputedStyle(rail).paddingLeft) || 0;
+          const left = rail.getBoundingClientRect().left + pad;
+          const nearest = items().reduce((best, it) => {
+            const d = it.getBoundingClientRect().left - left;
+            return Math.abs(d) < Math.abs(best) ? d : best;
+          }, Infinity);
+          if (Number.isFinite(nearest)) rail.scrollTo({ left: rail.scrollLeft + nearest, behavior: reduce.matches ? 'auto' : 'smooth' });
+          setTimeout(() => rail.classList.remove('is-dragging'), reduce.matches ? 0 : 480);
+        };
+        rail.addEventListener('pointerup', endDrag);
+        rail.addEventListener('pointercancel', endDrag);
+        rail.addEventListener('lostpointercapture', endDrag);
+      }
+
+      // V09: tabs with roving tabindex; arrow keys, Home and End move between them
+      const tabs = [...document.querySelectorAll('.v09-tab[role="tab"]')];
+      const selectTab = (tab, focus) => {
+        tabs.forEach((t) => {
+          const on = t === tab;
+          t.setAttribute('aria-selected', String(on));
+          t.tabIndex = on ? 0 : -1;
+          const panel = document.getElementById(t.getAttribute('aria-controls'));
+          if (panel) panel.hidden = !on;
+        });
+        if (focus) tab.focus();
+      };
+      tabs.forEach((t, i) => {
+        t.addEventListener('click', () => selectTab(t, false));
+        t.addEventListener('keydown', (e) => {
+          const map = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 };
+          if (!(e.key in map)) return;
+          e.preventDefault();
+          selectTab(tabs[(map[e.key] + tabs.length) % tabs.length], true);
+        });
+      });
+    })();
+  </script>
+  <script>
+    // V12: one button swaps the whole view and the macro close-up; state text follows for screen readers
+    (function () {
+      var fig = document.querySelector('[data-v12]');
+      if (!fig) return;
+      var btn = fig.querySelector('button'), whole = fig.querySelector('.v12-whole'), macro = fig.querySelector('.v12-macro');
+      var state = fig.querySelector('.v12-state'), label = btn.querySelector('span'), path = btn.querySelector('path');
+      btn.addEventListener('click', function () {
+        var zoom = btn.getAttribute('aria-pressed') !== 'true';
+        btn.setAttribute('aria-pressed', String(zoom));
+        fig.classList.toggle('is-macro', zoom);
+        whole.setAttribute('aria-hidden', String(zoom));
+        macro.setAttribute('aria-hidden', String(!zoom));
+        state.textContent = zoom ? '縁の接写' : '全体';
+        label.textContent = zoom ? '全体を見る' : '縁に寄る';
+        path.setAttribute('d', zoom ? 'm15 15 5 5M8 10.5h5' : 'm15 15 5 5M10.5 8v5M8 10.5h5');
+      });
+    })();
+  </script>
+  <script>
+    // V15: one button pauses and resumes both rails; the reduced-motion rule already stops them
+    (function () {
+      var stage = document.querySelector('[data-v15]');
+      var toggle = stage ? stage.querySelector('[data-rail-toggle]') : null;
+      if (!stage || !toggle) return;
+      toggle.addEventListener('click', function () {
+        var paused = stage.classList.toggle('is-paused');
+        toggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
+        toggle.setAttribute('aria-label', paused ? '写真の流れを再生' : '写真の流れを一時停止');
+      });
+    })();
+  </script>
+</body>
+</html>

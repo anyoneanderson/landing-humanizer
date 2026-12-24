@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TSUCHI &amp; STEAM｜美濃焼のスチームドリッパー | 株式会社白川工藝</title>
+  <meta name="description" content="岐阜県土岐市の窯で一つずつ轆轤で挽く、厚さ6mmの美濃焼ドリッパー　1杯用と2〜4杯用、黒釉と灰釉" />
+  <meta name="lh-hashtags" content="#brand-site #ec-d2c #btoc #physical-product #sizzle-mood #scroll-choreography #editorial-mincho" />
+  <!--
+    Showcase 04: craft vertical editorial
+    Silhouette: full-bleed pour photograph with a vertical Mincho title, an origin mark and a small seal (H11, no button)
+    -> a pinned stage where a narrow slit opens into the ceramic close-up as you scroll (V02)
+    -> a left-bleeding wide photo with a tall crop dropped low on the right (V01)
+    -> a circular macro crop inside a turning textPath ring, beside a vertical heading (V07)
+    -> a tall product crop and a size / glaze selector with a live price (C02) -> three-column footer (C06).
+    Composition notes: in the manner of Japanese craft-brand sites (vertical Mincho over sizzle photography);
+    copy is a few short lines, no 「。」 in the body, the photographs carry the page.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* TOKENS:BEGIN editorial-mincho */
+    :root {
+      /* Typefaces */
+      --lp-font-display: "Cormorant Garamond", "Shippori Mincho", "Noto Serif JP", "Hiragino Mincho ProN", serif;
+      --lp-font-sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+      --lp-font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+      /* Type scale */
+      --lp-text-xs: 12px;
+      --lp-text-sm: 14px;
+      --lp-text-base: 16px;
+      --lp-text-lg: 18px;
+      --lp-text-xl: 22px;
+      --lp-text-2xl: clamp(24px, 2.6vw, 32px);
+      --lp-text-3xl: clamp(30px, 3.8vw, 44px);
+      --lp-text-hero: clamp(36px, 4.8vw, 60px);
+
+      /* Leading, tracking and display weight */
+      --lp-leading-display: 1.36;
+      --lp-leading-heading: 1.42;
+      --lp-leading-body: 1.92;
+      --lp-tracking-display: 0.03em;
+      --lp-tracking-body: 0.04em;
+      --lp-weight-display: 600;
+
+      /* Surfaces */
+      --lp-bg: #FAF8F5;
+      --lp-bg-alt: #F1EDE6;
+      --lp-surface: #FFFFFF;
+      --lp-surface-elevated: #F6F3ED;
+      --lp-hero-scrim: linear-gradient(90deg, rgb(28 26 23 / 0.82) 0%, rgb(28 26 23 / 0.42) 55%, rgb(28 26 23 / 0.12) 100%);
+      --lp-glass-bg: rgb(250 248 245 / 0.86);
+
+      /* Ink */
+      --lp-ink: #1C1A17;
+      --lp-ink-secondary: #4E4942;
+      --lp-ink-muted: #787167;
+      --lp-ink-on-accent: #FFFFFF;
+      --lp-ink-on-media: #FAF8F5;
+
+      /* Lines */
+      --lp-border: #E2DDD4;
+      --lp-border-strong: #C9C2B6;
+      --lp-hairline: rgb(28 26 23 / 0.08);
+
+      /* Brand knobs (override these first for a client brand) */
+      --brand-accent: #8C3B2B;
+      --brand-accent-hover: #702D20;
+      --brand-accent-subtle: #F7ECE9;
+      --brand-secondary: #2B2823;
+
+      /* States, badges and focus */
+      --lp-ok: #15803D;
+      --lp-ok-subtle: #DCFCE7;
+      --lp-warn: #B45309;
+      --lp-warn-subtle: #FEF3C7;
+      --lp-badge-bg: #F7ECE9;
+      --lp-focus-ring: rgb(140 59 43 / 0.28);
+
+      /* Layout */
+      --lp-container: 1120px;
+      --lp-section-py: clamp(72px, 8vw, 112px);
+      --lp-grid-gap: clamp(20px, 2.4vw, 32px);
+
+      /* Corners */
+      --lp-radius-sm: 2px;
+      --lp-radius-md: 3px;
+      --lp-radius-lg: 6px;
+      --lp-radius-pill: 9999px;
+
+      /* Depth */
+      --lp-shadow-sm: 0 1px 3px rgb(28 26 23 / 0.06);
+      --lp-shadow-elevated: 0 16px 40px rgb(28 26 23 / 0.08);
+
+      /* Motion */
+      --lp-ease-ui: cubic-bezier(0.33, 1, 0.68, 1);
+      --lp-ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+      --lp-dur-ui: 200ms;
+      --lp-dur-reveal: 700ms;
+    }
+    /* TOKENS:END */
+
+    /* ---------- Base ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 72px; }
+    body {
+      margin: 0;
+      background: var(--lp-bg);
+      color: var(--lp-ink);
+      font-family: var(--lp-font-sans);
+      font-size: var(--lp-text-base);
+      line-height: var(--lp-leading-body);
+      letter-spacing: var(--lp-tracking-body);
+      font-feature-settings: "palt" 1;
+      line-break: strict;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+    :root { --gut: max(20px, calc((100vw - var(--lp-container)) / 2)); }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    h1, h2, h3 {
+      font-family: var(--lp-font-display);
+      font-weight: 500;
+      line-height: var(--lp-leading-heading);
+      letter-spacing: var(--lp-tracking-display);
+      word-break: auto-phrase;
+      text-wrap: balance;
+      margin: 0;
+    }
+    p { margin: 0; }
+    .ib { display: inline-block; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .container { width: min(100% - 40px, var(--lp-container)); margin-inline: auto; }
+    .vt { writing-mode: vertical-rl; text-orientation: mixed; }
+    :focus-visible { outline: 3px solid var(--lp-focus-ring); outline-offset: 3px; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 54px; padding: 0 32px; border-radius: var(--lp-radius-sm);
+      font: 500 var(--lp-text-sm)/1 var(--lp-font-sans); letter-spacing: 0.06em;
+      text-decoration: none; cursor: pointer; border: 1px solid transparent; white-space: nowrap;
+      transition: background-color var(--lp-dur-ui) var(--lp-ease-ui), color var(--lp-dur-ui) var(--lp-ease-ui);
+    }
+    .btn--primary { background: var(--lp-ink); color: var(--lp-bg); }
+    .btn--primary:hover { background: var(--brand-accent); color: var(--lp-ink-on-accent); }
+    .btn--block { width: 100%; }
+
+    /* ---------- C06 header: centered wordmark, clear over the photo, paper after ---------- */
+    .site-header {
+      position: fixed; inset: 0 0 auto; z-index: 50;
+      color: var(--lp-ink-on-media);
+      border-bottom: 1px solid transparent;
+      transition: background-color var(--lp-dur-ui) var(--lp-ease-ui), color var(--lp-dur-ui) var(--lp-ease-ui), border-color var(--lp-dur-ui) var(--lp-ease-ui);
+    }
+    .site-header.is-solid {
+      color: var(--lp-ink);
+      background: var(--lp-glass-bg);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border-bottom-color: var(--lp-hairline);
+    }
+    .site-header__inner { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; height: 76px; padding-inline: var(--gut); }
+    .nav { display: flex; gap: 32px; font-size: var(--lp-text-sm); letter-spacing: 0.06em; }
+    .nav a, .header-buy { text-decoration: none; }
+    .nav a:hover, .header-buy:hover { text-decoration: underline; text-underline-offset: 6px; }
+    .wordmark { font: 500 var(--lp-text-lg)/1 var(--lp-font-display); letter-spacing: 0.28em; text-decoration: none; white-space: nowrap; }
+    .header-buy { justify-self: end; display: inline-flex; align-items: baseline; gap: 14px; font-size: var(--lp-text-sm); letter-spacing: 0.06em; }
+    .header-buy span { font-family: var(--lp-font-display); font-size: var(--lp-text-base); letter-spacing: 0.04em; opacity: 0.8; }
+    @media (width <= 760px) {
+      .site-header__inner { grid-template-columns: auto minmax(0, 1fr); height: 64px; }
+      .nav { display: none; }
+      .wordmark { font-size: var(--lp-text-base); letter-spacing: 0.2em; }
+      .header-buy span { display: none; }
+    }
+
+    /* ---------- H11 vertical Mincho over the pour ---------- */
+    .h11 {
+      position: relative; isolation: isolate; overflow: hidden;
+      height: max(620px, 100svh);
+      background: var(--brand-secondary);
+      color: var(--lp-ink-on-media);
+    }
+    .h11-media { position: absolute; inset: 0; z-index: -1; }
+    .h11-media img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
+    .h11-scrim { position: absolute; inset: 0; pointer-events: none; }
+    .h11-scrim::before, .h11-scrim::after { content: ""; position: absolute; inset: 0; background: var(--lp-hero-scrim); }
+    .h11-scrim::before {
+      opacity: 0.78;
+      -webkit-mask-image: radial-gradient(ellipse 34% 78% at 8% 44%, black 0%, rgb(0 0 0 / 0.5) 50%, transparent 100%);
+      mask-image: radial-gradient(ellipse 34% 78% at 8% 44%, black 0%, rgb(0 0 0 / 0.5) 50%, transparent 100%);
+    }
+    .h11-scrim::after {
+      opacity: 0.45; bottom: auto; height: 150px;
+      -webkit-mask-image: linear-gradient(to bottom, black, transparent);
+      mask-image: linear-gradient(to bottom, black, transparent);
+    }
+    .h11-copy {
+      position: absolute; top: clamp(128px, 21vh, 210px); left: clamp(28px, 8vw, 150px);
+      display: flex; flex-direction: row-reverse; align-items: flex-start; gap: clamp(18px, 1.8vw, 28px);
+    }
+    .h11-title { font-size: clamp(28px, 3.3vw, 50px); font-weight: 500; line-height: 1.86; letter-spacing: 0.26em; }
+    .h11-title span { display: block; }
+    .h11-title span + span { padding-top: 2.4em; }
+    .h11-origin { font: 500 var(--lp-text-sm)/1 var(--lp-font-display); letter-spacing: 0.42em; padding-top: 0.3em; opacity: 0.9; }
+    .h11-seal {
+      align-self: flex-end; display: grid; place-items: center;
+      width: 34px; height: 34px; margin-bottom: 6px;
+      border-radius: var(--lp-radius-md);
+      background: var(--brand-accent); color: var(--lp-ink-on-accent);
+      font: 600 11px/1 var(--lp-font-display); letter-spacing: 0.08em;
+    }
+    .h11-cue { position: absolute; left: 50%; bottom: 0; width: 1px; height: clamp(48px, 9vh, 88px); background: color-mix(in srgb, var(--lp-ink-on-media) 70%, transparent); }
+    @media (width <= 760px) {
+      .h11 { height: max(560px, 92svh); }
+      .h11-media img { object-position: 59% 50%; }
+      .h11-copy { top: 104px; left: 18px; gap: 14px; }
+      .h11-title { font-size: clamp(22px, 6.6vw, 30px); letter-spacing: 0.2em; }
+      .h11-scrim::before {
+        -webkit-mask-image: radial-gradient(ellipse 80% 70% at 0% 40%, black 0%, rgb(0 0 0 / 0.5) 55%, transparent 100%);
+        mask-image: radial-gradient(ellipse 80% 70% at 0% 40%, black 0%, rgb(0 0 0 / 0.5) 55%, transparent 100%);
+      }
+    }
+
+    /* ---------- V02 curtain: a slit opens into the close-up while the stage is pinned ---------- */
+    .v02 { --p: 1; position: relative; height: 210svh; }
+    .v02-stage {
+      position: sticky; top: 0; height: 100svh; overflow: hidden;
+      display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center; gap: clamp(28px, 5vw, 88px); padding-inline: 20px;
+    }
+    .v02-frame {
+      width: min(74vw, 68svh, 660px); aspect-ratio: 1; overflow: hidden;
+      background: var(--lp-bg-alt);
+      clip-path: inset(calc((1 - var(--p)) * 9%) calc((1 - var(--p)) * 45%));
+    }
+    .v02-frame img { width: 100%; height: 100%; object-fit: cover; transform: scale(calc(1.06 - 0.06 * var(--p))); transform-origin: 50% 50%; }
+    .v02-measure { justify-self: end; align-self: end; margin-bottom: clamp(48px, 12vh, 120px); display: flex; align-items: baseline; gap: 10px; white-space: nowrap; opacity: calc(0.25 + 0.75 * var(--p)); }
+    .v02-measure-key { font-size: var(--lp-text-sm); letter-spacing: 0.06em; color: var(--lp-ink-secondary); }
+    .v02-num { font: 500 clamp(64px, 7vw, 112px)/1 var(--lp-font-display); letter-spacing: -0.02em; }
+    .v02-unit { font: 500 var(--lp-text-xl)/1 var(--lp-font-display); letter-spacing: 0.06em; }
+    .v02-title { justify-self: start; align-self: start; margin-top: clamp(64px, 16vh, 160px); font-size: var(--lp-text-2xl); line-height: 1.9; letter-spacing: 0.3em; }
+    @media (width <= 760px) {
+      .v02 { height: 170svh; }
+      .v02-stage { grid-template-columns: auto auto; grid-template-areas: "frame title" "measure measure"; align-content: center; justify-content: center; gap: 28px 18px; }
+      .v02-frame { grid-area: frame; width: min(70vw, 52svh); }
+      .v02-title { grid-area: title; margin-top: 0; font-size: var(--lp-text-xl); }
+      .v02-measure { grid-area: measure; justify-self: start; margin: 0; }
+      .v02-num { font-size: 56px; }
+    }
+
+    /* ---------- V01 staggered spread: wide bleeds left, tall drops low on the right ---------- */
+    .v01 { padding-block: clamp(120px, 13vw, 196px) clamp(112px, 12vw, 176px); }
+    .v01-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--lp-grid-gap); align-items: start; }
+    .v01-wide { grid-column: 1 / 8; grid-row: 1; margin-left: calc(-1 * var(--gut)); aspect-ratio: 4 / 3; overflow: hidden; }
+    .v01-tall { grid-column: 9 / 13; grid-row: 1 / 3; margin-top: clamp(140px, 17vw, 260px); aspect-ratio: 3 / 4; overflow: hidden; }
+    .v01-wide img, .v01-tall img { width: 100%; height: 100%; object-fit: cover; }
+    .v01-tall img { object-position: 78% 50%; }
+    .v01-text { grid-column: 2 / 8; grid-row: 2; margin-top: clamp(64px, 7vw, 112px); }
+    .v01-text h2 { font-size: var(--lp-text-3xl); line-height: 1.6; letter-spacing: 0.06em; }
+    .v01-text p { margin-top: 28px; font-size: var(--lp-text-base); line-height: 2.2; letter-spacing: 0.06em; color: var(--lp-ink-secondary); }
+    @media (width <= 760px) {
+      .v01-grid { display: block; }
+      .v01-wide { margin-inline: -20px; }
+      .v01-tall { width: 62%; margin: -56px 0 0 auto; position: relative; border: 6px solid var(--lp-bg); }
+      .v01-text { margin-top: 48px; }
+    }
+
+    /* ---------- V07 circular crop inside a textPath ring ---------- */
+    .v07 { background: var(--lp-bg-alt); padding-block: clamp(112px, 13vw, 184px); overflow: hidden; }
+    .v07-grid { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 0.7fr); align-items: center; gap: clamp(32px, 6vw, 104px); }
+    .v07-title { align-self: start; font-size: var(--lp-text-2xl); line-height: 1.9; letter-spacing: 0.3em; }
+    .v07-title span { display: block; }
+    .v07-title span + span { padding-top: 3em; }
+    .v07-seal { --r: 0deg; position: relative; justify-self: center; width: min(100%, 500px); aspect-ratio: 1; color: var(--lp-ink); }
+    .v07-ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(var(--r)); }
+    .v07-ring text { font-family: var(--lp-font-display); font-size: 19px; font-weight: 500; letter-spacing: 0.2em; fill: currentColor; }
+    .v07-ring circle { fill: none; stroke: var(--lp-border-strong); stroke-width: 1; }
+    .v07-photo { position: absolute; inset: 15%; border-radius: 50%; overflow: hidden; background: var(--lp-border); }
+    .v07-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 2% 50%; transform: scale(1.7); transform-origin: 50% 60%; }
+    .v07-facts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--lp-border-strong); }
+    .v07-facts li { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--lp-border); }
+    .v07-k { font-size: var(--lp-text-sm); letter-spacing: 0.06em; color: var(--lp-ink-secondary); }
+    .v07-v { font: 500 var(--lp-text-2xl)/1 var(--lp-font-display); letter-spacing: 0.04em; white-space: nowrap; }
+    @media (width <= 900px) {
+      .v07-grid { grid-template-columns: auto minmax(0, 1fr); }
+      .v07-facts { grid-column: 1 / -1; }
+    }
+    @media (width <= 560px) {
+      .v07-grid { gap: 40px 16px; }
+      .v07-title { font-size: var(--lp-text-xl); }
+    }
+
+    /* ---------- C02 tactile purchase ---------- */
+    .c02 { padding-block: clamp(112px, 13vw, 184px); }
+    .c02-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(40px, 7vw, 120px); align-items: center; }
+    .c02-photo { aspect-ratio: 4 / 5; overflow: hidden; background: var(--lp-bg-alt); }
+    .c02-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 66% 50%; }
+    .c02-photo { display: grid; place-items: center; }
+    .v07-photo img.v07-fire { object-position: 32% 30%; transform: scale(1.9); transform-origin: 32% 30%; }
+    .c02-drawing { width: 84%; height: auto; color: var(--lp-ink); }
+    .c02-d-body path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+    .c02-d-ribs path { fill: none; stroke: currentColor; stroke-width: 0.8; opacity: 0.45; }
+    .c02-d-dim path { fill: none; stroke: var(--brand-accent); stroke-width: 0.9; }
+    .c02-d-label { fill: var(--brand-accent); font: 500 13px var(--lp-font-mono); }
+    .c02-d-note { fill: var(--lp-ink-secondary); font: 400 12px var(--lp-font-sans); letter-spacing: 0.06em; }
+    .c02-form h2 { font-size: var(--lp-text-3xl); letter-spacing: 0.06em; }
+    .c02-price { display: flex; align-items: baseline; gap: 12px; margin-top: 18px; }
+    .c02-price output { font: 500 clamp(32px, 3.4vw, 44px)/1 var(--lp-font-display); letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
+    .c02-tax { font-size: var(--lp-text-xs); letter-spacing: 0.06em; color: var(--lp-ink-muted); }
+    .c02-opt { border: 0; padding: 0; margin: 40px 0 0; min-width: 0; }
+    .c02-opt + .c02-opt { margin-top: 28px; }
+    .c02-opt legend { padding: 0; margin-bottom: 12px; font-size: var(--lp-text-xs); letter-spacing: 0.06em; color: var(--lp-ink-muted); }
+    .c02-choices { display: flex; gap: 12px; }
+    .c02-choice { position: relative; flex: 1; min-width: 0; cursor: pointer; }
+    .c02-choice input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+    .c02-face {
+      display: flex; align-items: center; gap: 14px; height: 72px; padding: 0 18px;
+      border: 1px solid var(--lp-border-strong); border-radius: var(--lp-radius-sm);
+      font-size: var(--lp-text-sm); letter-spacing: 0.06em; white-space: nowrap;
+      transition: border-color var(--lp-dur-ui) var(--lp-ease-ui), background-color var(--lp-dur-ui) var(--lp-ease-ui);
+    }
+    .c02-face svg { flex: none; color: var(--lp-ink-secondary); }
+    .c02-choice input:checked + .c02-face { border-color: var(--lp-ink); background: var(--lp-surface); box-shadow: inset 0 0 0 1px var(--lp-ink); }
+    .c02-choice input:checked + .c02-face svg { color: var(--lp-ink); }
+    .c02-choice input:focus-visible + .c02-face { outline: 3px solid var(--lp-focus-ring); outline-offset: 2px; }
+    /* Glaze swatches keep their real tone in every token set: the token scrim's dark stop over the light media ink */
+    .c02-swatch { position: relative; width: 22px; height: 22px; flex: none; border-radius: 50%; overflow: hidden; background: var(--lp-ink-on-media); border: 1px solid var(--lp-border-strong); }
+    .c02-swatch::before { content: ""; position: absolute; inset: 0; background: var(--lp-hero-scrim); background-size: 1000% 100%; }
+    .c02-swatch--kuro::before { opacity: 1; }
+    .c02-swatch--hai::before { opacity: 0.42; }
+    .c02-spec { margin-top: 28px; font-size: var(--lp-text-sm); letter-spacing: 0.06em; color: var(--lp-ink-secondary); font-variant-numeric: tabular-nums; }
+    .c02-form .btn { margin-top: 28px; }
+    .c02-status { min-height: 1.9em; margin-top: 14px; font-size: var(--lp-text-sm); letter-spacing: 0.08em; color: var(--lp-ok); }
+    @media (width <= 860px) {
+      .c02-grid { grid-template-columns: minmax(0, 1fr); }
+      .c02-photo { aspect-ratio: 4 / 3; }
+    }
+    @media (width <= 420px) { .c02-face { padding: 0 12px; gap: 10px; } }
+
+    /* ---------- C06 footer ---------- */
+    .footer { padding-block: clamp(56px, 6.5vw, 88px) 36px; border-top: 1px solid var(--lp-border); font-size: var(--lp-text-sm); color: var(--lp-ink-secondary); letter-spacing: 0.08em; }
+    .footer__grid { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 32px 48px; }
+    .footer .wordmark { color: var(--lp-ink); }
+    .footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 28px; }
+    .footer a { text-decoration: none; }
+    .footer a:hover { color: var(--lp-ink); text-decoration: underline; }
+    .footer__legal { margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--lp-border); font-size: var(--lp-text-xs); color: var(--lp-ink-muted); }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+      .v02 { --p: 1 !important; height: auto; }
+      .v02-stage { position: static; height: auto; padding-block: 120px; }
+      .v07-seal { --r: 0deg !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="C06" data-part="C06">
+    <div class="site-header__inner">
+      <nav class="nav" aria-label="ページ内">
+        <a href="#V02">器</a>
+        <a href="#V01">朝の一杯</a>
+        <a href="#V07">窯元</a>
+      </nav>
+      <a class="wordmark" href="#top" aria-label="TSUCHI &amp; STEAM トップへ">TSUCHI &amp; STEAM</a>
+      <a class="header-buy" href="#C02"><span>¥8,800〜</span>購入する</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="h11" id="H11" data-part="H11" data-hero aria-labelledby="h11-title">
+      <div class="h11-media" data-hero-media="bleed">
+        <img src="../assets/d2c-hero-pour.png" width="1280" height="720" alt="薄暗い木のテーブルで、黒いドリッパーの粉に細口のケトルから湯を注いでいる。粉の上から湯気が立ちのぼる" decoding="async" fetchpriority="high" />
+        <div class="h11-scrim" data-hero-scrim aria-hidden="true"></div>
+      </div>
+      <div class="h11-copy">
+        <p class="h11-origin vt">美濃焼・土岐</p>
+        <h1 class="h11-title vt" id="h11-title"><span>蒸らしの三十秒を、</span><span>土の厚みで保つ</span></h1>
+        <span class="h11-seal vt" role="img" aria-label="白川工藝の印">白川</span>
+      </div>
+      <span class="h11-cue" aria-hidden="true"></span>
+    </section>
+
+    <section class="v02" id="V02" data-part="V02" aria-labelledby="v02-title">
+      <div class="v02-stage">
+        <p class="v02-measure"><span class="v02-measure-key">土の厚み</span><span class="v02-num">6</span><span class="v02-unit">mm</span></p>
+        <div class="v02-frame">
+          <img src="../assets/d2c-detail-ceramic.png" width="800" height="800" alt="黒い釉薬のドリッパーの縁を間近から写した写真。ざらりとした土肌に水滴が残り、側面に縦の溝が並ぶ" loading="lazy" decoding="async" />
+        </div>
+        <h2 class="v02-title vt" id="v02-title">櫛で引いた十八本の筋</h2>
+      </div>
+    </section>
+
+    <section class="v01" id="V01" data-part="V01" aria-labelledby="v01-title">
+      <div class="container v01-grid">
+        <div class="v01-wide">
+          <img src="../assets/d2c-scene-morning.png" width="1200" height="900" alt="白い漆喰の壁に木漏れ日が映る台所のカウンター。黒い陶器のカップと麻のふきん、コーヒー豆をのせた木のスプーン" loading="lazy" decoding="async" />
+        </div>
+        <div class="v01-tall">
+          <img src="../assets/corp-timber-architecture.png" width="900" height="1200" alt="土岐の工房の、杉を組んだ格子の壁と打ち放しの柱" loading="lazy" decoding="async" />
+        </div>
+        <div class="v01-text">
+          <h2 id="v01-title"><span class="ib">朝の一杯を、</span><span class="ib">急がない</span></h2>
+          <p>湯を落として三十秒、粉がふくらむのを待つ</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="v07" id="V07" data-part="V07" aria-labelledby="v07-title">
+      <div class="container v07-grid">
+        <h2 class="v07-title vt" id="v07-title"><span>土岐の窯で、</span><span>ひとつずつ挽く</span></h2>
+        <div class="v07-seal">
+          <svg class="v07-ring" viewBox="0 0 500 500" role="img" aria-label="MINO WARE, TOKI GIFU, SHIRAKAWA KOGEI">
+            <defs><path id="v07-path" d="M250,250 m-226,0 a226,226 0 1,1 452,0 a226,226 0 1,1 -452,0" /></defs>
+            <circle cx="250" cy="250" r="204" />
+            <text><textPath href="#v07-path" textLength="1400" lengthAdjust="spacing">MINO WARE · TOKI, GIFU · SHIRAKAWA KOGEI · TSUCHI &amp; STEAM ·</textPath></text>
+          </svg>
+          <div class="v07-photo">
+            <img class="v07-fire" src="../assets/cabin-hearth-dining.png" width="1200" height="900" alt="炉で赤く燃える薪の火" loading="lazy" decoding="async" />
+          </div>
+        </div>
+        <ul class="v07-facts">
+          <li><span class="v07-k">素焼き</span><span class="v07-v">780℃</span></li>
+          <li><span class="v07-k">本焼き</span><span class="v07-v">1,250℃</span></li>
+          <li><span class="v07-k">窯出しまで</span><span class="v07-v">約三週間</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="c02" id="C02" data-part="C02" aria-labelledby="c02-title">
+      <div class="container c02-grid">
+        <div class="c02-photo">
+          <svg class="c02-drawing" data-diagram viewBox="0 0 400 500" role="img" aria-labelledby="c02-drawing-t">
+            <title id="c02-drawing-t">スチームドリッパーの立面図　口径108ミリ、高さ82ミリ、土の厚み6ミリ、内側に18本の溝</title>
+            <g class="c02-d-body">
+              <path d="M84 150 H316 L262 318 H138 Z" />
+              <path d="M128 334 H272 V350 H128 Z" />
+              <path d="M110 350 H290" />
+            </g>
+            <g class="c02-d-ribs">
+              <path d="M110 160 L150 312" /><path d="M136 160 L166 312" /><path d="M162 160 L182 312" /><path d="M188 160 L196 312" />
+              <path d="M212 160 L204 312" /><path d="M238 160 L218 312" /><path d="M264 160 L234 312" /><path d="M290 160 L250 312" />
+            </g>
+            <g class="c02-d-dim">
+              <path d="M84 104 V136 M316 104 V136 M84 116 H316" />
+              <path d="M346 150 H362 M346 350 H362 M354 150 V350" />
+              <path d="M84 150 l8 -3 v6 z M316 150 l-8 -3 v6 z" />
+            </g>
+            <text class="c02-d-label" x="200" y="104" text-anchor="middle">φ108</text>
+            <text class="c02-d-label" x="372" y="254">82</text>
+            <text class="c02-d-note" x="138" y="404">土の厚み 6mm ／ 溝 18本</text>
+            <text class="c02-d-note" x="138" y="428">美濃 土岐 · 黒釉</text>
+          </svg>
+        </div>
+        <form class="c02-form" id="c02-form" aria-labelledby="c02-title" novalidate>
+          <h2 id="c02-title">スチームドリッパー</h2>
+          <p class="c02-price"><output id="c02-price" for="c02-form">¥8,800</output><span class="c02-tax">税込</span></p>
+          <fieldset class="c02-opt">
+            <legend>サイズ</legend>
+            <div class="c02-choices">
+              <label class="c02-choice"><input type="radio" name="size" value="one" checked /><span class="c02-face"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M9 9h14l-4 12h-6z M7 24h18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /></svg>1杯用</span></label>
+              <label class="c02-choice"><input type="radio" name="size" value="multi" /><span class="c02-face"><svg width="36" height="36" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 7h22l-6 15h-10z M2 25h28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /></svg>2〜4杯用</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="c02-opt">
+            <legend>釉薬</legend>
+            <div class="c02-choices">
+              <label class="c02-choice"><input type="radio" name="glaze" value="kuro" checked /><span class="c02-face"><span class="c02-swatch c02-swatch--kuro" aria-hidden="true"></span>黒釉</span></label>
+              <label class="c02-choice"><input type="radio" name="glaze" value="hai" /><span class="c02-face"><span class="c02-swatch c02-swatch--hai" aria-hidden="true"></span>灰釉</span></label>
+            </div>
+          </fieldset>
+          <p class="c02-spec" id="c02-spec">直径108 × 高さ82mm・約380g・受け皿付き</p>
+          <button type="button" class="btn btn--primary btn--block" id="c02-buy">カートに入れる</button>
+          <p class="c02-status" id="c02-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" data-part="C06">
+    <div class="container">
+      <div class="footer__grid">
+        <a class="wordmark" href="#top">TSUCHI &amp; STEAM</a>
+        <ul>
+          <li><a href="#V02">器</a></li>
+          <li><a href="#V01">朝の一杯</a></li>
+          <li><a href="#V07">窯元</a></li>
+          <li><a href="#C02">購入</a></li>
+          <li><a href="#top">特定商取引法に基づく表記</a></li>
+        </ul>
+      </div>
+      <p class="footer__legal">© 2026 Shirakawa Kogei Co., Ltd.</p>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+      const clamp = (v) => Math.max(0, Math.min(1, v));
+
+      // C06: the header stays clear over the photograph, then turns to paper
+      const header = document.querySelector('.site-header');
+      const hero = document.getElementById('H11');
+      const onHeader = () => { if (header && hero) header.classList.toggle('is-solid', window.scrollY > hero.offsetHeight - header.offsetHeight - 8); };
+
+      // V02: the curtain opens with the scroll position of the pinned stage (instant under reduced motion)
+      const curtain = document.getElementById('V02');
+      const onCurtain = () => {
+        if (!curtain) return;
+        if (reduce.matches) { curtain.style.setProperty('--p', '1'); return; }
+        const r = curtain.getBoundingClientRect();
+        const travel = Math.max(1, curtain.offsetHeight - window.innerHeight);
+        curtain.style.setProperty('--p', clamp((-r.top + window.innerHeight * 0.35) / (travel * 0.8)).toFixed(3));
+      };
+
+      // V07: the ring turns with the page, up to 120 degrees across the section
+      const seal = document.querySelector('.v07-seal');
+      const onSeal = () => {
+        if (!seal || reduce.matches) return;
+        const r = seal.getBoundingClientRect();
+        const t = clamp(1 - (r.bottom) / (window.innerHeight + r.height));
+        seal.style.setProperty('--r', (t * 120).toFixed(1) + 'deg');
+      };
+
+      let ticking = false;
+      const frame = () => { ticking = false; onHeader(); onCurtain(); onSeal(); };
+      window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+      window.addEventListener('resize', frame);
+      frame();
+
+      // C02: size and glaze update the price and the spec line; the cart result is one quiet line
+      const form = document.getElementById('c02-form');
+      if (form) {
+        const SIZE = {
+          one: { label: '1杯用', price: 8800, spec: '直径108 × 高さ82mm・約380g・受け皿付き' },
+          multi: { label: '2〜4杯用', price: 11000, spec: '直径126 × 高さ96mm・約520g・受け皿付き' }
+        };
+        const GLAZE = { kuro: { label: '黒釉', add: 0 }, hai: { label: '灰釉', add: 1100 } };
+        const price = document.getElementById('c02-price');
+        const spec = document.getElementById('c02-spec');
+        const status = document.getElementById('c02-status');
+        const buy = document.getElementById('c02-buy');
+        const yen = (n) => '¥' + n.toLocaleString('ja-JP');
+        const pick = () => {
+          const s = SIZE[(form.elements.size || {}).value] || SIZE.one;
+          const g = GLAZE[(form.elements.glaze || {}).value] || GLAZE.kuro;
+          return { s, g, total: s.price + g.add };
+        };
+        const render = () => {
+          const { s, total } = pick();
+          if (price) price.textContent = yen(total);
+          if (spec) spec.textContent = s.spec;
+          if (status) status.textContent = '';
+        };
+        form.addEventListener('change', render);
+        if (buy) buy.addEventListener('click', () => {
+          const { s, g, total } = pick();
+          if (status) status.textContent = 'カートに追加　' + s.label + '・' + g.label + '　' + yen(total);
+        });
+        render();
+      }
+    })();
+  </script>
+</body>
+</html>

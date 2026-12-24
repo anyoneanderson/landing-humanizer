@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="ja" id="top"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kiroku Cloud｜現場帳票</title>
+<meta name="lh-hashtags" content="#lp #btob #ai-saas #ui-diagram-led #interactive-ui #clean-gothic">
+<style>
+/* TOKENS:BEGIN jp-saas-crisp */
+:root {
+  /* Typefaces */
+  --lp-font-display: "Plus Jakarta Sans", "Noto Sans JP", "Hiragino Sans", sans-serif;
+  --lp-font-sans: "Plus Jakarta Sans", "Noto Sans JP", "Hiragino Sans", sans-serif;
+  --lp-font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Type scale */
+  --lp-text-xs: 12px;
+  --lp-text-sm: 14px;
+  --lp-text-base: 16px;
+  --lp-text-lg: 18px;
+  --lp-text-xl: 22px;
+  --lp-text-2xl: clamp(24px, 2.6vw, 32px);
+  --lp-text-3xl: clamp(30px, 3.8vw, 44px);
+  --lp-text-hero: clamp(36px, 4.8vw, 58px);
+
+  /* Leading, tracking and display weight */
+  --lp-leading-display: 1.22;
+  --lp-leading-heading: 1.32;
+  --lp-leading-body: 1.82;
+  --lp-tracking-display: -0.025em;
+  --lp-tracking-body: 0.02em;
+  --lp-weight-display: 700;
+
+  /* Surfaces */
+  --lp-bg: #FFFFFF;
+  --lp-bg-alt: #F4F6FA;
+  --lp-surface: #FFFFFF;
+  --lp-surface-elevated: #F9FAFC;
+  --lp-hero-scrim: linear-gradient(90deg, rgb(15 23 42 / 0.82) 0%, rgb(15 23 42 / 0.42) 55%, rgb(15 23 42 / 0.12) 100%);
+  --lp-glass-bg: rgb(255 255 255 / 0.86);
+
+  /* Ink */
+  --lp-ink: #151B3C;
+  --lp-ink-secondary: #475569;
+  --lp-ink-muted: #64748B;
+  --lp-ink-on-accent: #FFFFFF;
+  --lp-ink-on-media: #F8FAFC;
+
+  /* Lines */
+  --lp-border: #E2E8F0;
+  --lp-border-strong: #CBD5E1;
+  --lp-hairline: rgb(15 23 42 / 0.08);
+
+  /* Brand knobs (override these first for a client brand) */
+  --brand-accent: #0B5FFF;
+  --brand-accent-hover: #0047CC;
+  --brand-accent-subtle: #EFF4FF;
+  --brand-secondary: #0F172A;
+
+  /* States, badges and focus */
+  --lp-ok: #15803D;
+  --lp-ok-subtle: #DCFCE7;
+  --lp-warn: #B45309;
+  --lp-warn-subtle: #FEF3C7;
+  --lp-badge-bg: #EEF2FF;
+  --lp-focus-ring: rgb(11 95 255 / 0.28);
+
+  /* Layout */
+  --lp-container: 1200px;
+  --lp-section-py: clamp(72px, 8vw, 112px);
+  --lp-grid-gap: clamp(20px, 2.4vw, 32px);
+
+  /* Corners */
+  --lp-radius-sm: 6px;
+  --lp-radius-md: 10px;
+  --lp-radius-lg: 16px;
+  --lp-radius-pill: 9999px;
+
+  /* Depth */
+  --lp-shadow-sm: 0 1px 3px rgb(15 23 42 / 0.06);
+  --lp-shadow-elevated: 0 16px 40px rgb(15 23 42 / 0.08);
+
+  /* Motion */
+  --lp-ease-ui: cubic-bezier(0.33, 1, 0.68, 1);
+  --lp-ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  --lp-dur-ui: 200ms;
+  --lp-dur-reveal: 560ms;
+}
+/* TOKENS:END */
+h1,h2,h3,p,blockquote,figcaption{word-break:auto-phrase}
+
+:root{
+--paper:var(--lp-bg);--ink:var(--lp-ink);--font:var(--lp-font-sans);--weight:var(--lp-weight-display);
+--accent:color-mix(in srgb,var(--brand-accent) 68%,var(--lp-ink));
+--button:color-mix(in srgb,var(--brand-accent) 80%,rgb(from var(--lp-ink-on-accent) calc(255 - r) calc(255 - g) calc(255 - b)));
+--on:var(--lp-ink-on-accent);--shade:rgb(from var(--lp-ink-on-media) calc(255 - r + 8) calc(255 - g + 9) calc(255 - b + 15));
+--highlight:color-mix(in srgb,var(--brand-accent) 26%,var(--lp-ink-on-media));--tint:color-mix(in srgb,var(--brand-accent) 9%,var(--lp-bg));--rule:color-mix(in srgb,var(--lp-ink) 30%,var(--lp-bg));
+--round:var(--lp-radius-pill)
+}
+*{box-sizing:border-box}body{background:var(--lp-bg);color:var(--lp-ink);font:var(--lp-text-base)/var(--lp-leading-body) var(--lp-font-sans);margin:0}
+h1,h2,h3{font-family:var(--lp-font-display);font-weight:var(--lp-weight-display)}
+button,input,textarea,select{font:inherit;color:inherit}
+option{background:var(--lp-surface);color:var(--lp-ink)}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+body:has(#catalog-overlay-host){padding-bottom:104px}
+@media (width <= 680px){body:has(#catalog-overlay-host){padding-bottom:188px}}
+
+
+    * {
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 30px;
+    }
+    body {
+      margin: 0;
+      color: var(--lp-ink);
+      font:
+        16px/1.9 var(--lp-font-sans);
+      --green: var(--accent);
+      --mint: var(--tint);
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+    button,
+    input,
+    select {
+      font: inherit;
+      color: inherit;
+    }
+    button,
+    a,
+    select {
+      cursor: pointer;
+    }
+    h1,
+    h2,
+    h3,
+    p,
+    figure {
+      margin: 0;
+    }
+    header,
+    nav,
+    .actions,
+    .logo,
+    .row,
+    footer,
+    .tag {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    header,
+    footer,
+    .row {
+      justify-content: space-between;
+    }
+    header {
+      height: 88px;
+      padding: 0 5%;
+    }
+    nav {
+      font-size: 14px;
+      font-weight: 700;
+      gap: 3vw;
+    }
+    nav a:hover,
+    footer a:hover {
+      text-decoration: underline;
+    }
+    .logo {
+      font:
+        800 26px/1 
+        var(--lp-font-sans);
+      letter-spacing: -1.3px;
+      gap: 9px;
+      white-space: nowrap;
+    }
+    .logo svg {
+      width: 35px;
+    }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      background: var(--green);
+      color: var(--lp-surface);
+      border: 1px solid var(--green);
+      font-weight: 700;
+      padding: 15px 27px;
+      border-radius: var(--lp-radius-md);
+      transition:
+        background 0.2s,
+        transform 0.2s;
+    }
+    .cta:hover {
+      transform: translateY(-3px);
+      background: var(--button);
+    }
+    .secondary {
+      background: var(--lp-surface);
+      color: var(--green);
+    }
+    .secondary:hover {
+      background: var(--tint);
+    }
+    header .cta {
+      padding: 9px 21px;
+      gap: 10px;
+    }
+    .cta svg {
+      width: 20px;
+    }
+    .hero {
+      margin: 0 2%;
+      border-radius: var(--lp-radius-pill);
+      background: var(--tint);
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 54% 46%;
+      align-items: center;
+    }
+    .hero:before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 52%;
+      aspect-ratio: 1;
+      right: 0;
+      top: 14%;
+      background: var(--lp-badge-bg);
+      border-radius: var(--round);
+    }
+    .intro {
+      padding: 65px 0 80px 11%;
+    }
+    .tag {
+      font-size: clamp(14px, 1.22vw, 22px);
+      font-weight: bold;
+      gap: 12px;
+    }
+    .tag:before {
+      content: "";
+      width: 32px;
+      height: 3px;
+      background: var(--brand-accent);
+    }
+    h1 {
+      font-size: clamp(40px, 4.85vw, 90px);
+      letter-spacing: -0.055em;
+      line-height: 1.33;
+      margin: 24px 0;
+    }
+    em {
+      font-style: normal;
+      color: var(--green);
+      position: relative;
+    }
+    em:after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 10px;
+      background: var(--lp-badge-bg);
+      z-index: -1;
+      transform: rotate(-2deg);
+    }
+    .intro p {
+      font-size: clamp(15px, 1.27vw, 22px);
+      font-weight: 500;
+    }
+    .actions {
+      gap: 14px;
+      margin-top: 38px;
+    }
+    .photo {
+      position: relative;
+      margin: 7% 9% 7% 5%;
+      aspect-ratio: 0.91;
+    }
+    .photo img {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      object-fit: cover;
+      object-position: center 28%;
+      border-radius: 49% 49% var(--lp-radius-lg) var(--lp-radius-lg);
+    }
+    .sample {
+      position: absolute;
+      bottom: 6%;
+      left: -16%;
+      width: 53%;
+      min-width: 235px;
+      background: var(--lp-surface);
+      padding: 5%;
+      border-radius: var(--lp-radius-lg);
+      box-shadow: 0 18px 38px color-mix(in srgb,var(--shade) 15%,transparent);
+      font-size: clamp(12px, 1vw, 19px);
+      line-height: 1.45;
+    }
+    .sample strong {
+      font-size: 1.24em;
+    }
+    .sample .row {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--lp-border);
+    }
+    .sample b {
+      font-size: 1.15em;
+    }
+    .sample small {
+      display: block;
+      font: bold 0.8em var(--lp-font-display);
+      color: var(--green);
+      margin-bottom: 7px;
+    }
+    .check {
+      color: var(--green);
+    }
+    .save {
+      background: var(--tint);
+      font-size: 0.88em;
+      color: var(--accent);
+      font-weight: bold;
+      padding: 8px 10px;
+      margin-top: 16px;
+      border-radius: var(--lp-radius-sm);
+      text-align: center;
+    }
+    .save span {
+      display: inline-block;
+      height: 8px;
+      width: 8px;
+      background: var(--brand-accent);
+      border-radius: var(--round);
+      margin-right: 7px;
+    }
+    section {
+      width: min(1120px, 86%);
+      margin: 110px auto;
+    }
+    h2 {
+      font-size: clamp(29px, 3vw, 48px);
+      line-height: 1.45;
+      letter-spacing: -0.045em;
+    }
+    .demo {
+      display: grid;
+      grid-template-columns: 46% 46%;
+      gap: 8%;
+      align-items: center;
+    }
+    .demo p {
+      margin: 22px 0;
+      color: var(--lp-ink-secondary);
+    }
+    .toggle {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: bold;
+      color: var(--green);
+      font-size: 15px;
+    }
+    .toggle input {
+      appearance: none;
+      width: 48px;
+      height: 28px;
+      border-radius: var(--lp-radius-lg);
+      background: var(--lp-ink-secondary);
+      margin: 0;
+      padding: 4px;
+      cursor: pointer;
+    }
+    .toggle input:before {
+      display: block;
+      content: "";
+      background: var(--lp-surface);
+      border-radius: var(--round);
+      height: 20px;
+      width: 20px;
+      transition: transform 0.2s;
+    }
+    .toggle input:checked {
+      background: var(--green);
+    }
+    .toggle input:checked:before {
+      transform: translateX(20px);
+    }
+    .office {
+      background: var(--mint);
+      padding: 20px 24px;
+      margin-top: 28px;
+      border-radius: var(--lp-radius-md);
+    }
+    .office strong {
+      display: block;
+      color: var(--green);
+      font-size: 13px;
+    }
+    .office output {
+      font-weight: bold;
+    }
+    footer {
+      padding: 30px 6%;
+      border-top: 1px solid var(--lp-border);
+      font-size: 13px;
+    }
+    @media (width <= 1050px) {
+      .actions .cta {
+        padding: 13px 15px;
+        gap: 9px;
+        font-size: 14px;
+      }
+      .intro {
+        padding-left: 8%;
+      }
+      .photo {
+        aspect-ratio: 0.78;
+      }
+      .sample {
+        left: -10%;
+        min-width: 210px;
+      }
+      .demo {
+        gap: 4%;
+        grid-template-columns: 48% 48%;
+      }
+    }
+    @media (width <= 800px) {
+      header {
+        height: 68px;
+      }
+      .logo {
+        font-size: 21px;
+        gap: 5px;
+      }
+      .logo svg {
+        width: 29px;
+      }
+      nav > a:not(.cta) {
+        display: none;
+      }
+      header .cta {
+        font-size: 12px;
+        padding: 7px 12px;
+        gap: 5px;
+      }
+      .hero {
+        display: block;
+        margin: 0 10px;
+        border-radius: var(--lp-radius-lg);
+      }
+      .intro {
+        padding: 36px 5% 0;
+      }
+      .tag {
+        font-size: min(3.45vw, 14px);
+        gap: 8px;
+      }
+      .tag:before {
+        width: 22px;
+      }
+      h1 {
+        font-size: min(9.55vw, 58px);
+        margin: 16px 0;
+      }
+      .intro p {
+        font-size: 14px;
+      }
+      .intro br.desktop {
+        display: none;
+      }
+      .actions {
+        margin-top: 24px;
+        gap: 8px;
+      }
+      .actions .cta {
+        padding: 12px 4px;
+        gap: 5px;
+        font-size: clamp(12px, 3.35vw, 16px);
+        flex: 1;
+        max-width: 220px;
+      }
+      .cta svg {
+        width: 16px;
+      }
+      .photo {
+        margin: 26px 5% 6% 19%;
+        aspect-ratio: 0.96;
+        max-height: 460px;
+      }
+      .photo img {
+        object-position: 50% 23%;
+      }
+      .hero:before {
+        top: auto;
+        bottom: -9%;
+        width: 106%;
+      }
+      .sample {
+        left: -19%;
+        bottom: 3%;
+        min-width: 154px;
+        padding: 12px;
+        font-size: 10px;
+        border-radius: var(--lp-radius-md);
+      }
+      .sample .row {
+        margin-top: 7px;
+        padding-top: 6px;
+        gap: 4px;
+      }
+      .save {
+        margin-top: 8px;
+        padding: 6px 2px;
+      }
+      .demo {
+        display: block;
+      }
+      section {
+        margin: 66px auto;
+        width: 89%;
+      }
+      .demo p {
+        font-size: 15px;
+      }
+      footer {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      * {
+        transition: none !important;
+      }
+    }
+  
+.cta:not(.secondary){background:var(--button);color:var(--on)}
+/* Merged layer: Astra's hero signature stays; lower sections are quieter. */
+.pair{display:grid;justify-items:start;gap:14px;margin-top:38px}
+.capsule{position:relative;display:inline-flex;align-items:center;gap:12px;min-height:60px;padding:0 32px 0 22px;border-radius:14px;background:var(--button);color:var(--on);font-weight:800;font-size:clamp(17px,1.35vw,21px);line-height:1.3;box-shadow:0 4px 0 color-mix(in srgb,var(--button) 58%,var(--shade)),0 14px 28px color-mix(in srgb,var(--shade) 16%,transparent);transition:transform .2s,box-shadow .2s}
+.capsule:hover{transform:translateY(2px);box-shadow:0 2px 0 color-mix(in srgb,var(--button) 58%,var(--shade)),0 8px 18px color-mix(in srgb,var(--shade) 16%,transparent)}
+.capsule svg{width:20px;height:20px;flex:none}
+.capsule .free{position:absolute;top:-11px;right:12px;padding:2px 10px;border-radius:var(--round);background:var(--lp-surface);color:var(--accent);border:1.5px solid var(--button);font-size:11px;font-weight:800;line-height:1.3}
+.subpill{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 18px;margin-left:clamp(14px,1.3vw,22px);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:var(--round);background:var(--lp-surface);color:var(--accent);font-size:13px;font-weight:700;transition:background .2s}
+.subpill:hover{background:var(--tint)}
+.subpill svg{width:16px}
+.hero .intro{padding-block:5vw}.hero .photo{margin-bottom:9%}
+.lede{font-size:clamp(15px,1.2vw,19px);font-weight:500;margin-top:4px}
+.demo .hint{margin:18px 0 26px;color:var(--lp-ink-secondary);font-size:15px}
+.toggle input:before{background:var(--lp-ink-on-media)}
+.device{position:relative;padding:14px;background:color-mix(in srgb,var(--lp-ink) 5%,var(--lp-bg));border:1.5px solid color-mix(in srgb,var(--lp-ink) 16%,transparent);border-radius:calc(var(--lp-radius-lg) + 12px);box-shadow:0 1px 0 color-mix(in srgb,var(--lp-ink-on-media) 40%,transparent) inset,0 24px 48px -18px color-mix(in srgb,var(--shade) 22%,transparent),0 2px 6px color-mix(in srgb,var(--shade) 6%,transparent)}
+.device:before{content:"";position:absolute;top:5px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:var(--round);background:color-mix(in srgb,var(--lp-ink) 28%,transparent)}
+.screen{padding:clamp(20px,2.6vw,34px);background:var(--lp-surface);border:1px solid var(--lp-hairline);border-radius:var(--lp-radius-lg)}
+.screen .row small{font:600 12px/1 var(--lp-font-mono);color:var(--lp-ink-muted)}
+.screen label{display:block;font-size:13px;font-weight:700;margin:16px 0 0;color:var(--lp-ink-secondary)}
+.screen input,.screen select{display:block;width:100%;margin-top:6px;padding:10px 12px;background:var(--lp-bg-alt);border:1px solid var(--lp-border);border-radius:var(--lp-radius-sm);font-size:16px}
+.screen button{width:100%;margin-top:20px;padding:12px;border:0;border-radius:var(--lp-radius-md);background:var(--button);color:var(--on);font-weight:700;transition:background .2s}
+.screen button:hover{background:var(--accent)}
+.screen output{display:flex;align-items:center;gap:8px;min-height:1.6em;margin-top:14px;font-size:13px;font-weight:700;color:var(--lp-ink-muted)}
+.screen output:before{content:"";width:7px;height:7px;flex:none;border-radius:var(--round);background:currentColor}
+.screen output.is-saved{color:var(--lp-warn)}.screen output.is-sent{color:var(--accent)}
+.plans{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:var(--lp-grid-gap);padding-top:56px;border-top:1px solid var(--lp-border)}
+.plans h2{font-size:clamp(24px,2.2vw,34px)}
+.prices{display:grid;grid-template-columns:1fr 1fr}
+.plan{padding:0 clamp(20px,3vw,44px)}
+.plan + .plan{border-left:1px solid var(--lp-border)}
+.plan:first-child{padding-left:0}
+.plan h3{font-size:15px;color:var(--lp-ink-secondary);letter-spacing:.04em}
+.price{display:flex;align-items:baseline;gap:6px;min-height:76px;margin:10px 0 0;color:var(--lp-ink);font-weight:700;font-size:15px}
+.price b{font:700 clamp(40px,3.6vw,54px)/1 var(--lp-font-display);letter-spacing:-.03em;color:var(--accent)}
+.price .ask{font-size:clamp(24px,2.2vw,32px);letter-spacing:-.01em;color:var(--lp-ink)}
+.calc{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 14px;margin-top:18px;font-size:13px;color:var(--lp-ink-secondary)}
+.calc input{width:100%;accent-color:var(--accent)}
+.calc output{grid-column:1/-1;font-size:15px;font-weight:700;color:var(--lp-ink)}
+.plan dl{margin:24px 0 0;border-top:1px solid var(--lp-hairline)}
+.plan dl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--lp-hairline);font-size:14px}
+.plan dt{color:var(--lp-ink-muted)}.plan dd{margin:0;font-weight:700}
+.ask-link{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font-weight:700;color:var(--accent);border-bottom:1px solid currentColor;padding-bottom:2px}
+.ask-link svg{width:16px;transition:transform .2s}.ask-link:hover svg{transform:translateX(3px)}
+.closing{display:grid;grid-template-columns:1fr auto;align-items:center;gap:var(--lp-grid-gap);margin:0 2% 24px;padding:clamp(48px,6vw,84px) max(5%,calc((100% - 1120px) / 2 - 2%));background:var(--tint);border-radius:var(--lp-radius-lg)}
+.closing h2{font-size:clamp(26px,2.8vw,42px)}
+.closing .pair{margin-top:0;justify-items:end}
+.closing .subpill{margin:0 clamp(14px,1.3vw,22px) 0 0}
+@media (width <= 800px){
+.hero .intro{padding-top:30px}.pair{justify-items:center;margin-top:24px}.subpill{margin-left:0}
+.capsule{font-size:17px}
+.plans{display:block;padding-top:40px}.prices{display:block;margin-top:20px}
+.plan{padding:0}.plan + .plan{border-left:0;border-top:1px solid var(--lp-border);margin-top:32px;padding-top:28px}
+.price{min-height:0}
+.device{margin-top:28px}
+.closing{display:block;margin:0 10px 16px;padding:44px 6%;text-align:center}
+.closing .pair{justify-items:center;margin-top:24px}.closing .subpill{margin:0}
+}
+</style>
+</head><body>
+
+  <header data-part="C06"
+    ><a class="logo" href="#top"
+      ><svg viewBox="0 0 36 38" fill="none" aria-hidden="true" data-brand-logo>
+        <rect x="1" y="3" width="26" height="34" rx="7" fill="#007966" />
+        <path d="m8 18 7 7L33 5" stroke="#eaf8f4" stroke-width="6" />
+        <path d="m8 14 7 7L33 2" stroke="#34d396" stroke-width="5" /></svg
+      >Kiroku Cloud</a
+    >
+    <nav
+      ><a href="#demo">使い方</a><a href="#price">料金プラン</a
+      ><a href="#guide">資料ダウンロード</a
+      ><a href="#demo" class="cta">無料で試す</a></nav
+    ></header
+  >
+  <main>
+    <div class="hero" data-part="H15" data-hero>
+      <div class="intro">
+        <div class="tag">製造・物流・食品倉庫の現場帳票クラウド</div>
+        <h1><em>圏外</em>でも、<br />記録は止まらない。</h1>
+        <p class="lede">紙の点検表を、冷凍庫の中で書けるタブレットへ。</p>
+        <div class="pair" data-part="A02">
+          <a href="#demo" class="capsule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>無料で体験する<b class="free">30日間無料</b></a>
+          <a class="subpill" href="#guide" data-guide><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>資料ダウンロード</a>
+        </div>
+      </div>
+      <figure class="photo">
+        <img src="../assets/kiroku.jpg" width="1122" height="1402" alt="倉庫内でタブレットに点検結果を入力する担当者" />
+        <figcaption class="sample" data-part="M03" data-ui-preview><small>08:30　/　A 棟</small><strong>冷凍庫の始業点検</strong><div class="row">庫内温度<b>−22.5 ℃</b></div><div class="row">扉の開閉<b class="check">正常</b></div><div class="save"><span></span>端末に保存しました</div></figcaption>
+      </figure>
+    </div>
+    <section id="demo" class="demo" data-part="U09">
+      <div>
+        <h2>冷凍庫から出たら、<br />本社にも同じ記録が。</h2>
+        <label class="toggle"><input type="checkbox" id="signal" />電波あり <span id="state">（現在は圏外）</span></label>
+        <div class="office"><strong>本社の画面　/　A 棟</strong><output id="report" aria-live="polite">点検結果を待っています</output></div>
+      </div>
+      <form class="device" data-ui-preview aria-label="現場のタブレット">
+        <div class="screen">
+          <div class="row"><h3>始業点検</h3><small>A 棟　08:30</small></div>
+          <label>庫内温度（℃）<input type="number" name="temp" step="0.1" required value="-22.5" /></label>
+          <label>扉の開閉<select name="door"><option>正常</option><option>要確認</option></select></label>
+          <button>記録する</button>
+          <output id="result" aria-live="polite">未送信の記録はありません</output>
+        </div>
+      </form>
+    </section>
+    <section class="plans" id="price" data-part="C03">
+      <h2>料金プラン</h2>
+      <div class="prices">
+        <div class="plan">
+          <h3>スタンダード</h3>
+          <div class="price">月額<b>1,980</b>円 / 人</div>
+          <label class="calc">利用人数<input type="range" min="1" max="100" value="12" aria-label="利用人数" /><output>12人で 月額 23,760円</output></label>
+          <dl><div><dt>拠点</dt><dd>1拠点から</dd></div><div><dt>導入支援</dt><dd>オンライン</dd></div></dl>
+        </div>
+        <div class="plan">
+          <h3>エンタープライズ</h3>
+          <div class="price"><b class="ask">個別見積もり</b></div>
+          <a class="ask-link" href="#guide">見積もりを相談する<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+          <dl><div><dt>拠点</dt><dd>複数の工場・倉庫</dd></div><div><dt>導入支援</dt><dd>現地に伺います</dd></div></dl>
+        </div>
+      </div>
+    </section>
+    <div class="closing" id="guide" data-part="C05">
+      <h2>次の始業点検から、<br />紙をやめてみる。</h2>
+      <div class="pair">
+        <a href="#demo" class="capsule"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>無料で体験する<b class="free">30日間無料</b></a>
+        <a class="subpill" href="#guide" data-guide><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>資料ダウンロード</a>
+      </div>
+    </div>
+  </main>
+  <footer data-part="C06"><strong>Kiroku Cloud　株式会社みなとシステムズ</strong><a href="#top">ページ上部へ</a></footer>
+  <script>
+    const form = document.querySelector("form"),
+      signal = document.querySelector("#signal"),
+      result = document.querySelector("#result");
+    let pending = "";
+    function sync() {
+      document.querySelector("#state").textContent = signal.checked
+        ? "（通信中）"
+        : "（現在は圏外）";
+      if (pending && signal.checked) {
+        document.querySelector("#report").textContent = pending;
+        pending = "";
+        result.textContent = "本社に届きました";
+        result.className = "is-sent";
+      }
+    }
+    signal.onchange = sync;
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      pending = form.temp.value + " ℃　／　扉の開閉　" + form.door.value;
+      result.textContent = "端末に保存しました。電波を待っています";
+      result.className = "is-saved";
+      sync();
+    };
+    const guide = new Blob(
+      [
+        `<!doctype html><html lang="ja" id="top"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Kiroku Cloud サービス資料</title><style>body{max-width:680px;margin:6% auto;font:16px/2 sans-serif;padding:18px}h1,h2{font-weight:bold}h2{border-top:1px solid;padding-top:18px}</style><h1>Kiroku Cloud</h1>製造・物流・食品倉庫向け 現場帳票クラウド<h2>始業点検を例に</h2><ol><li>冷凍庫で温度と扉の状態を確認し、紙の点検表の代わりにスマホやタブレットに入力します。</li><li>圏外では端末に保存。電波の届く場所に戻ると自動で本社に共有します。</li><li>オンラインなら本社でも同じ帳票をリアルタイムに確認できます。日報にも使えます。</li></ol><h2>プラン</h2>スタンダード　月額 1,980 円 / 人<br>エンタープライズ　個別見積もり<h2>導入前に現場で確認すること</h2>紙から転記している項目、電波の届かない作業場所、帳票を見る本社の担当者を洗い出しておきます。<hr>株式会社みなとシステムズ</html>`,
+      ],
+      { type: "text/html;charset=utf-8" },
+    );
+    const range = document.querySelector(".calc input");
+    range.oninput = () => {
+      range.nextElementSibling.textContent = range.value + "人で 月額 " + (range.value * 1980).toLocaleString("ja-JP") + "円";
+    };
+    for (const a of document.querySelectorAll("[data-guide]")) {
+      a.href = URL.createObjectURL(guide);
+      a.download = "Kiroku-Cloud.html";
+    }
+  </script>
+</body></html>

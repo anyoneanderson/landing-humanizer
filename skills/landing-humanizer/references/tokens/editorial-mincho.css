@@ -1,0 +1,88 @@
+/*
+ * editorial-mincho — Editorial Mincho display on warm paper with an oxblood accent
+ * Measured from Morisawa 2026 and Japanese craft brand LPs.
+ * Values the measurement did not cover follow the jp-saas-crisp baseline or are derived
+ * from this set's own ink and accent (scrim, glass, hairline, focus ring).
+ * To apply: replace everything from TOKENS:BEGIN through TOKENS:END in a page with the block below.
+ */
+/* TOKENS:BEGIN editorial-mincho */
+:root {
+  /* Typefaces */
+  --lp-font-display: "Cormorant Garamond", "Shippori Mincho", "Noto Serif JP", "Hiragino Mincho ProN", serif;
+  --lp-font-sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+  --lp-font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Type scale */
+  --lp-text-xs: 12px;
+  --lp-text-sm: 14px;
+  --lp-text-base: 16px;
+  --lp-text-lg: 18px;
+  --lp-text-xl: 22px;
+  --lp-text-2xl: clamp(24px, 2.6vw, 32px);
+  --lp-text-3xl: clamp(30px, 3.8vw, 44px);
+  --lp-text-hero: clamp(36px, 4.8vw, 60px);
+
+  /* Leading, tracking and display weight */
+  --lp-leading-display: 1.36;
+  --lp-leading-heading: 1.42;
+  --lp-leading-body: 1.92;
+  --lp-tracking-display: 0.03em;
+  --lp-tracking-body: 0.04em;
+  --lp-weight-display: 600;
+
+  /* Surfaces */
+  --lp-bg: #FAF8F5;
+  --lp-bg-alt: #F1EDE6;
+  --lp-surface: #FFFFFF;
+  --lp-surface-elevated: #F6F3ED;
+  --lp-hero-scrim: linear-gradient(90deg, rgb(28 26 23 / 0.82) 0%, rgb(28 26 23 / 0.42) 55%, rgb(28 26 23 / 0.12) 100%);
+  --lp-glass-bg: rgb(250 248 245 / 0.86);
+
+  /* Ink */
+  --lp-ink: #1C1A17;
+  --lp-ink-secondary: #4E4942;
+  --lp-ink-muted: #787167;
+  --lp-ink-on-accent: #FFFFFF;
+  --lp-ink-on-media: #FAF8F5;
+
+  /* Lines */
+  --lp-border: #E2DDD4;
+  --lp-border-strong: #C9C2B6;
+  --lp-hairline: rgb(28 26 23 / 0.08);
+
+  /* Brand knobs (override these first for a client brand) */
+  --brand-accent: #8C3B2B;
+  --brand-accent-hover: #702D20;
+  --brand-accent-subtle: #F7ECE9;
+  --brand-secondary: #2B2823;
+
+  /* States, badges and focus */
+  --lp-ok: #15803D;
+  --lp-ok-subtle: #DCFCE7;
+  --lp-warn: #B45309;
+  --lp-warn-subtle: #FEF3C7;
+  --lp-badge-bg: #F7ECE9;
+  --lp-focus-ring: rgb(140 59 43 / 0.28);
+
+  /* Layout */
+  --lp-container: 1120px;
+  --lp-section-py: clamp(72px, 8vw, 112px);
+  --lp-grid-gap: clamp(20px, 2.4vw, 32px);
+
+  /* Corners */
+  --lp-radius-sm: 2px;
+  --lp-radius-md: 3px;
+  --lp-radius-lg: 6px;
+  --lp-radius-pill: 9999px;
+
+  /* Depth */
+  --lp-shadow-sm: 0 1px 3px rgb(28 26 23 / 0.06);
+  --lp-shadow-elevated: 0 16px 40px rgb(28 26 23 / 0.08);
+
+  /* Motion */
+  --lp-ease-ui: cubic-bezier(0.33, 1, 0.68, 1);
+  --lp-ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  --lp-dur-ui: 200ms;
+  --lp-dur-reveal: 700ms;
+}
+/* TOKENS:END */

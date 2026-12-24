@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>パーツ 7／7｜特徴的な導線と印（A01–A06・M01–M04） | landing-humanizer</title>
+  <meta name="description" content="丸い送り印のカプセル、主カプセルと副ピル、二重輪の招待状、写真の角の予約口、1行の罫線リンク、ミシン目の参加券、ギザ丸、落款、状態ピル、写真の外縁の時刻" />
+  <meta name="lh-hashtags" content="#lp #brand-site #event-campaign #subtle-motion #high-jump" />
+  <!--
+    Parts catalog 7/7: signature CTAs and tactile marks (A01-A06, M01-M04).
+    A01, A02 and M03 use 「Kiroku Cloud」, A03 「青葉ロボティクス」, A04 and M04 a fictional seaside inn, A05 a fictional
+    technical advisory, A06 「PRINT SHIFT 2027」, and M01 and M02 a fictional Mino pottery studio.
+    A page adopts at most one A-part for its primary action and at most one M-part; arrows are inline SVG, never text glyphs.
+    Copy a part by taking its <section data-part="..">, the CSS under its ID comment and its script under the same comment.
+    Every part passes landing-humanizer-check.mjs --catalog-part with FAIL 0 under all 10 token sets.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Shippori+Mincho:wght@500;600&family=Space+Grotesk:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* TOKENS:BEGIN jp-saas-crisp */
+    :root {
+      /* Typefaces */
+      --lp-font-display: "Plus Jakarta Sans", "Noto Sans JP", "Hiragino Sans", sans-serif;
+      --lp-font-sans: "Plus Jakarta Sans", "Noto Sans JP", "Hiragino Sans", sans-serif;
+      --lp-font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+      /* Type scale */
+      --lp-text-xs: 12px;
+      --lp-text-sm: 14px;
+      --lp-text-base: 16px;
+      --lp-text-lg: 18px;
+      --lp-text-xl: 22px;
+      --lp-text-2xl: clamp(24px, 2.6vw, 32px);
+      --lp-text-3xl: clamp(30px, 3.8vw, 44px);
+      --lp-text-hero: clamp(36px, 4.8vw, 58px);
+
+      /* Leading, tracking and display weight */
+      --lp-leading-display: 1.22;
+      --lp-leading-heading: 1.32;
+      --lp-leading-body: 1.82;
+      --lp-tracking-display: -0.025em;
+      --lp-tracking-body: 0.02em;
+      --lp-weight-display: 700;
+
+      /* Surfaces */
+      --lp-bg: #FFFFFF;
+      --lp-bg-alt: #F4F6FA;
+      --lp-surface: #FFFFFF;
+      --lp-surface-elevated: #F9FAFC;
+      --lp-hero-scrim: linear-gradient(90deg, rgb(15 23 42 / 0.82) 0%, rgb(15 23 42 / 0.42) 55%, rgb(15 23 42 / 0.12) 100%);
+      --lp-glass-bg: rgb(255 255 255 / 0.86);
+
+      /* Ink */
+      --lp-ink: #151B3C;
+      --lp-ink-secondary: #475569;
+      --lp-ink-muted: #64748B;
+      --lp-ink-on-accent: #FFFFFF;
+      --lp-ink-on-media: #F8FAFC;
+
+      /* Lines */
+      --lp-border: #E2E8F0;
+      --lp-border-strong: #CBD5E1;
+      --lp-hairline: rgb(15 23 42 / 0.08);
+
+      /* Brand knobs (override these first for a client brand) */
+      --brand-accent: #0B5FFF;
+      --brand-accent-hover: #0047CC;
+      --brand-accent-subtle: #EFF4FF;
+      --brand-secondary: #0F172A;
+
+      /* States, badges and focus */
+      --lp-ok: #15803D;
+      --lp-ok-subtle: #DCFCE7;
+      --lp-warn: #B45309;
+      --lp-warn-subtle: #FEF3C7;
+      --lp-badge-bg: #EEF2FF;
+      --lp-focus-ring: rgb(11 95 255 / 0.28);
+
+      /* Layout */
+      --lp-container: 1200px;
+      --lp-section-py: clamp(72px, 8vw, 112px);
+      --lp-grid-gap: clamp(20px, 2.4vw, 32px);
+
+      /* Corners */
+      --lp-radius-sm: 6px;
+      --lp-radius-md: 10px;
+      --lp-radius-lg: 16px;
+      --lp-radius-pill: 9999px;
+
+      /* Depth */
+      --lp-shadow-sm: 0 1px 3px rgb(15 23 42 / 0.06);
+      --lp-shadow-elevated: 0 16px 40px rgb(15 23 42 / 0.08);
+
+      /* Motion */
+      --lp-ease-ui: cubic-bezier(0.33, 1, 0.68, 1);
+      --lp-ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+      --lp-dur-ui: 200ms;
+      --lp-dur-reveal: 560ms;
+    }
+    /* TOKENS:END */
+
+    /* ---------- Base (shared by every parts catalog) ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--lp-bg);
+      color: var(--lp-ink);
+      font-family: var(--lp-font-sans);
+      font-size: var(--lp-text-base);
+      line-height: var(--lp-leading-body);
+      letter-spacing: var(--lp-tracking-body);
+      font-feature-settings: "palt" 1;
+      line-break: strict;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; }
+    h1, h2, h3 {
+      font-family: var(--lp-font-display);
+      font-weight: var(--lp-weight-display);
+      line-height: var(--lp-leading-heading);
+      letter-spacing: var(--lp-tracking-display);
+      word-break: auto-phrase;
+      text-wrap: balance;
+      margin: 0;
+    }
+    p { margin: 0; text-wrap: pretty; }
+    ul, ol { margin: 0; padding: 0; list-style: none; }
+    [hidden] { display: none !important; }
+    .ib { display: inline-block; }
+    .tnum { font-variant-numeric: tabular-nums; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .container { width: min(100% - 32px, var(--lp-container)); margin-inline: auto; }
+    :focus-visible { outline: 3px solid var(--lp-focus-ring); outline-offset: 2px; }
+
+    /* Catalog chrome: the file title and the part ID in each section's corner */
+    .cat-head { padding: 20px 0; border-bottom: 1px solid var(--lp-border); }
+    .cat-head__title { font: 500 var(--lp-text-sm)/1.4 var(--lp-font-mono); color: var(--lp-ink-muted); letter-spacing: 0.02em; }
+    .part { position: relative; padding-block: var(--lp-section-py); }
+    .part-id {
+      position: absolute; top: 14px; left: 16px; z-index: 3; margin: 0;
+      font: 500 var(--lp-text-xs)/1.2 var(--lp-font-mono); letter-spacing: 0.04em; color: var(--lp-ink-muted);
+    }
+    .part-id code { margin-right: 6px; color: var(--brand-accent); font: inherit; font-weight: 600; }
+    .part h2 { font-size: var(--lp-text-3xl); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 48px; padding: 0 22px; border: 1px solid transparent; border-radius: var(--lp-radius-md);
+      font: 600 var(--lp-text-base)/1 var(--lp-font-sans); letter-spacing: 0.02em; text-decoration: none; cursor: pointer;
+      transition: background-color var(--lp-dur-ui) var(--lp-ease-ui), color var(--lp-dur-ui) var(--lp-ease-ui);
+    }
+    .btn--primary { background: var(--brand-accent); color: var(--lp-ink-on-accent); }
+    .btn--primary:hover { background: var(--brand-accent-hover); }
+    .btn--ghost { background: transparent; color: inherit; border-color: currentColor; }
+    .part--alt { background: var(--lp-bg-alt); }
+    .arrow-svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* ---------- A01 raised keycap with a perched condition chip ---------- */
+    .a01__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 48px; }
+    .a01 h2 { max-width: 14em; font-size: clamp(30px, 4.2vw, 52px); }
+    .cta-keycap {
+      position: relative; display: inline-flex; align-items: center; gap: 12px; min-height: 60px; padding: 0 32px 0 22px;
+      border-radius: 14px; background: var(--brand-accent); color: var(--lp-ink-on-accent); text-decoration: none;
+      font: 800 var(--lp-text-lg)/1.3 var(--lp-font-sans); letter-spacing: 0.02em;
+      box-shadow: 0 4px 0 color-mix(in srgb, var(--brand-accent) 58%, var(--lp-ink)), 0 14px 28px color-mix(in srgb, var(--lp-ink) 14%, transparent);
+      transition: transform var(--lp-dur-ui) var(--lp-ease-ui), box-shadow var(--lp-dur-ui) var(--lp-ease-ui);
+    }
+    .cta-keycap:hover { transform: translateY(2px); box-shadow: 0 2px 0 color-mix(in srgb, var(--brand-accent) 58%, var(--lp-ink)), 0 8px 18px color-mix(in srgb, var(--lp-ink) 14%, transparent); }
+    .cta-keycap__icon { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .cta-keycap__chip {
+      position: absolute; top: -11px; right: 12px; padding: 2px 10px; border-radius: var(--lp-radius-pill);
+      background: var(--lp-surface); color: var(--lp-ink); border: 1.5px solid var(--brand-accent);
+      font-size: 11px; font-weight: 800; line-height: 1.3;
+    }
+
+    /* ---------- A02 parent keycap and quiet child pill ---------- */
+    .a02__grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+    .a02 h2 { font-size: clamp(30px, 4vw, 48px); }
+    .a02__pair { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+    .cta-subpill {
+      display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 0 16px;
+      border: 1px solid var(--lp-border-strong); border-radius: var(--lp-radius-pill); color: var(--lp-ink-secondary);
+      font: 500 var(--lp-text-sm)/1 var(--lp-font-sans); text-decoration: none;
+      transition: border-color var(--lp-dur-ui) var(--lp-ease-ui), color var(--lp-dur-ui) var(--lp-ease-ui);
+    }
+    .cta-subpill:hover { border-color: var(--lp-ink); color: var(--lp-ink); }
+    .cta-subpill small { color: var(--lp-ink-muted); font-size: var(--lp-text-xs); }
+
+    /* ---------- A03 tilted double-ring medallion ---------- */
+    .a03 { background: var(--brand-accent); color: var(--lp-ink-on-accent); }
+    .a03 .part-id, .a03 .part-id code { color: var(--lp-ink-on-accent); opacity: 0.76; }
+    .a03__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px 48px; }
+    .a03 h2 { font-size: clamp(32px, 4.6vw, 60px); }
+    .cta-medallion {
+      position: relative; display: grid; place-items: center; width: 148px; height: 148px; flex: none; border-radius: 50%;
+      background: var(--lp-ink-on-accent); color: var(--brand-accent); text-align: center; text-decoration: none;
+      font: 700 var(--lp-text-sm)/1.55 var(--lp-font-sans); letter-spacing: 0.06em; transform: rotate(-8deg);
+      transition: transform var(--lp-dur-ui) var(--lp-ease-ui);
+    }
+    .cta-medallion::before, .cta-medallion::after { content: ""; position: absolute; border-radius: 50%; border: 1px solid currentColor; }
+    .cta-medallion::before { inset: 7px; opacity: 0.7; }
+    .cta-medallion::after { inset: 12px; opacity: 0.35; }
+    .cta-medallion:hover, .cta-medallion:focus-visible { transform: rotate(0deg) scale(1.04); }
+
+    /* ---------- A04 notched photo-corner CTA ---------- */
+    .a04 h2 { margin-bottom: clamp(24px, 3vw, 36px); }
+    .a04__photo { position: relative; margin: 0; }
+    .a04__photo img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--lp-radius-lg); }
+    .a04__notch {
+      position: absolute; right: 0; bottom: 0; padding: 16px 0 0 16px; background: var(--lp-bg);
+      border-top-left-radius: calc(var(--lp-radius-lg) + 14px);
+    }
+    /* Two inverted corners keep the notch edge curved where it meets the photo. */
+    .a04__notch::before, .a04__notch::after { content: ""; position: absolute; width: 24px; height: 24px; background: radial-gradient(circle at 0 0, transparent 23.5px, var(--lp-bg) 24px); }
+    .a04__notch::before { right: 0; top: -24px; }
+    .a04__notch::after { left: -24px; bottom: 0; }
+    .cta-notch {
+      display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 28px 0 24px;
+      border-radius: var(--lp-radius-pill); background: var(--lp-ink); color: var(--lp-bg);
+      font: 600 var(--lp-text-base)/1 var(--lp-font-sans); letter-spacing: 0.04em; text-decoration: none;
+      transition: background-color var(--lp-dur-ui) var(--lp-ease-ui);
+    }
+    .cta-notch:hover { background: var(--brand-accent); color: var(--lp-ink-on-accent); }
+
+    /* ---------- A05 full-row hairline link ---------- */
+    .a05 h2 { margin-bottom: clamp(24px, 3vw, 36px); }
+    .cta-row {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 24px; align-items: center; padding: 26px 4px;
+      border-top: 1px solid var(--lp-ink); color: var(--lp-ink); text-decoration: none;
+    }
+    .cta-row + .cta-row { border-top-color: var(--lp-border); }
+    .a05__rows { border-bottom: 1px solid var(--lp-ink); }
+    .cta-row__verb { font: var(--lp-weight-display) var(--lp-text-2xl)/1.3 var(--lp-font-display); letter-spacing: var(--lp-tracking-display); }
+    .cta-row__meta { color: var(--lp-ink-muted); font-size: var(--lp-text-sm); white-space: nowrap; }
+    /* A square tag at the row end names the act; hovering the row fills it. */
+    .cta-row__tag {
+      display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1px solid var(--lp-ink);
+      font: 600 var(--lp-text-sm)/1 var(--lp-font-sans); letter-spacing: 0.04em; white-space: nowrap;
+      transition: background-color var(--lp-dur-ui) var(--lp-ease-ui), color var(--lp-dur-ui) var(--lp-ease-ui);
+    }
+    .cta-row:hover .cta-row__tag, .cta-row:focus-visible .cta-row__tag { background: var(--lp-ink); color: var(--lp-bg); }
+    .cta-row:hover .cta-row__verb { color: var(--brand-accent); }
+
+    /* ---------- A06 perforated ticket ---------- */
+    .a06__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px 48px; }
+    .a06 h2 { font-size: clamp(30px, 4vw, 48px); }
+    .cta-ticket {
+      --notch: 12px;
+      display: grid; grid-template-columns: auto auto; min-height: 92px; color: var(--lp-ink-on-accent); text-decoration: none;
+      filter: drop-shadow(0 12px 18px color-mix(in srgb, var(--lp-ink) 18%, transparent));
+      transition: transform var(--lp-dur-ui) var(--lp-ease-ui);
+    }
+    .cta-ticket:hover { transform: translateY(-2px); }
+    .cta-ticket__stub, .cta-ticket__main { display: grid; align-content: center; padding: 14px 24px; background: var(--brand-accent); }
+    .cta-ticket__stub {
+      gap: 4px; border-radius: var(--lp-radius-md) 0 0 var(--lp-radius-md); text-align: center;
+      -webkit-mask: radial-gradient(circle at 100% 0, transparent var(--notch), black calc(var(--notch) + 0.5px)) top / 100% 51% no-repeat, radial-gradient(circle at 100% 100%, transparent var(--notch), black calc(var(--notch) + 0.5px)) bottom / 100% 51% no-repeat;
+      mask: radial-gradient(circle at 100% 0, transparent var(--notch), black calc(var(--notch) + 0.5px)) top / 100% 51% no-repeat, radial-gradient(circle at 100% 100%, transparent var(--notch), black calc(var(--notch) + 0.5px)) bottom / 100% 51% no-repeat;
+    }
+    .cta-ticket__main {
+      grid-auto-flow: column; gap: 18px; align-items: center; padding-left: 26px; border-left: 2px dashed color-mix(in srgb, var(--lp-ink-on-accent) 55%, transparent);
+      border-radius: 0 var(--lp-radius-md) var(--lp-radius-md) 0;
+      -webkit-mask: radial-gradient(circle at 0 0, transparent var(--notch), black calc(var(--notch) + 0.5px)) top / 100% 51% no-repeat, radial-gradient(circle at 0 100%, transparent var(--notch), black calc(var(--notch) + 0.5px)) bottom / 100% 51% no-repeat;
+      mask: radial-gradient(circle at 0 0, transparent var(--notch), black calc(var(--notch) + 0.5px)) top / 100% 51% no-repeat, radial-gradient(circle at 0 100%, transparent var(--notch), black calc(var(--notch) + 0.5px)) bottom / 100% 51% no-repeat;
+    }
+    .cta-ticket__date { font: 700 var(--lp-text-2xl)/1 var(--lp-font-mono); letter-spacing: -0.02em; }
+    .cta-ticket__day { font: 600 var(--lp-text-xs)/1 var(--lp-font-mono); letter-spacing: 0.12em; opacity: 0.8; }
+    .cta-ticket__label { font: 700 var(--lp-text-lg)/1.2 var(--lp-font-sans); letter-spacing: 0.04em; }
+    .cta-ticket__code { width: 64px; height: 34px; color: var(--lp-ink-on-accent); opacity: 0.85; }
+
+    /* ---------- M01 rotated rosette stamp ---------- */
+    .m01__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+    .m01__card { position: relative; margin: 0; }
+    .m01__card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--lp-radius-lg); }
+    .mark-rosette {
+      position: absolute; top: -22px; right: -14px; display: grid; place-items: center; width: 96px; height: 96px;
+      transform: rotate(12deg); color: var(--lp-ink); text-align: center; font: 700 var(--lp-text-sm)/1.25 var(--lp-font-sans); letter-spacing: 0.04em;
+    }
+    .mark-rosette svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--lp-warn-subtle); stroke: var(--lp-ink); stroke-width: 1.4; }
+    .mark-rosette span { position: relative; }
+    .m01 h2 { font-size: clamp(28px, 3.6vw, 44px); }
+    .m01__when { margin-top: 18px; color: var(--lp-ink-secondary); font-variant-numeric: tabular-nums; }
+
+    /* ---------- M02 single-character craft seal ---------- */
+    .m02__grid { display: grid; grid-template-columns: minmax(0, 0.9fr) auto; gap: clamp(28px, 6vw, 96px); align-items: start; justify-content: center; }
+    .m02__photo { margin: 0; }
+    .m02__photo img { width: 100%; max-width: 440px; aspect-ratio: 4 / 5; object-fit: cover; }
+    .m02__copy { display: flex; flex-direction: column; align-items: center; gap: 28px; }
+    .m02 h2 {
+      writing-mode: vertical-rl; font-family: "Shippori Mincho", var(--lp-font-display), serif; font-weight: 600;
+      font-size: clamp(26px, 3.2vw, 40px); line-height: 1.7; letter-spacing: 0.16em;
+    }
+    .mark-seal {
+      display: grid; place-items: center; width: 44px; height: 44px; border: 1.5px solid var(--brand-accent); border-radius: var(--lp-radius-sm);
+      color: var(--brand-accent); font: 600 22px/1 "Shippori Mincho", var(--lp-font-display), serif; transform: rotate(-3deg);
+    }
+
+    /* ---------- M03 dot-and-verb status pill ---------- */
+    .m03 h2 { margin-bottom: clamp(24px, 3vw, 36px); }
+    .m03__list { max-width: 720px; border-top: 1px solid var(--lp-border-strong); }
+    .m03__list li { display: grid; grid-template-columns: 4em minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 16px 4px; border-bottom: 1px solid var(--lp-border); white-space: nowrap; }
+    .m03__list time { font: 600 var(--lp-text-sm)/1 var(--lp-font-mono); color: var(--lp-ink-muted); }
+    .m03__form { overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+    .mark-state {
+      display: inline-flex; align-items: center; gap: 8px; min-height: 30px; padding: 0 12px; border-radius: var(--lp-radius-pill);
+      font: 600 var(--lp-text-xs)/1 var(--lp-font-sans); letter-spacing: 0.02em;
+    }
+    .mark-state::before { content: ""; width: 7px; height: 7px; flex: none; border-radius: 50%; background: currentColor; }
+    .mark-state--saved { background: var(--lp-warn-subtle); color: var(--lp-warn); }
+    .mark-state--shared { background: var(--lp-ok-subtle); color: var(--lp-ok); }
+    .mark-state--sending { background: var(--brand-accent-subtle); color: var(--brand-accent); }
+
+    /* ---------- M04 vertical place-and-time note on the outer edge ---------- */
+    .m04__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 96px); align-items: end; }
+    .m04__photo { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px; align-items: end; margin: 0; }
+    .m04__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+    .mark-edge { writing-mode: vertical-rl; font: 500 var(--lp-text-xs)/1 var(--lp-font-mono); letter-spacing: 0.18em; color: var(--lp-ink-muted); white-space: nowrap; }
+    .m04 h2 { font-size: clamp(28px, 3.6vw, 44px); }
+
+    @media (width <= 900px) {
+      .a02__grid, .m01__grid, .m04__grid { grid-template-columns: minmax(0, 1fr); }
+      .m02__grid { grid-template-columns: minmax(0, 1fr) auto; gap: 20px; }
+    }
+    @media (width <= 640px) {
+      .cta-row { grid-template-columns: minmax(0, 1fr) auto; }
+      .cta-row__meta { grid-column: 1; grid-row: 2; }
+      .cta-row__tag { grid-row: 1 / span 2; grid-column: 2; padding: 0 12px; }
+      .a04__notch { position: static; padding: 14px 0 0; background: none; }
+      .a04__notch::before, .a04__notch::after { display: none; }
+      .cta-ticket__main { padding-inline: 20px 16px; gap: 12px; }
+      .cta-ticket__stub { padding-inline: 16px; }
+      .cta-ticket__code { display: none; }
+      .m03__list li { grid-template-columns: 3.6em minmax(0, 1fr); }
+      .m03__list .mark-state { grid-column: 2; justify-self: start; }
+      .mark-rosette { top: -18px; right: 6px; width: 80px; height: 80px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="cat-head">
+    <div class="container"><p class="cat-head__title">landing-humanizer パーツ 7／7　特徴的な導線と印</p></div>
+  </header>
+
+  <main>
+    <!-- ===================== A01 ===================== -->
+    <section class="part a01" id="A01" data-part="A01">
+      <p class="part-id"><code>A01</code>条件の札を載せた立体キーキャップ</p>
+      <div class="container a01__row">
+        <h2><span class="ib">次の始業点検から、</span><span class="ib">紙をやめてみる。</span></h2>
+        <a class="cta-keycap" href="#A01"><svg class="cta-keycap__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>無料で体験する<b class="cta-keycap__chip">30日間無料</b></a>
+      </div>
+    </section>
+
+    <!-- ===================== A02 ===================== -->
+    <section class="part part--alt a02" id="A02" data-part="A02">
+      <p class="part-id"><code>A02</code>主キーキャップと控えめな副ピル</p>
+      <div class="container a02__grid">
+        <h2><span class="ib">圏外でも、</span><span class="ib">記録は止まらない。</span></h2>
+        <div class="a02__pair">
+          <a class="cta-keycap" href="#A02"><svg class="cta-keycap__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>2週間試す</a>
+          <a class="cta-subpill" href="#A02"><svg class="arrow-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>資料ダウンロード<small>PDF 2.4MB</small></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== A03 ===================== -->
+    <section class="part a03" id="A03" data-part="A03">
+      <p class="part-id"><code>A03</code>二重輪の円い招待状</p>
+      <div class="container a03__row">
+        <h2><span class="ib">まずは、</span><span class="ib">話しませんか。</span></h2>
+        <a class="cta-medallion" href="#A03">カジュアル面談を<br />申し込む</a>
+      </div>
+    </section>
+
+    <!-- ===================== A04 ===================== -->
+    <section class="part a04" id="A04" data-part="A04">
+      <p class="part-id"><code>A04</code>写真の角を切り欠いた予約口</p>
+      <div class="container">
+        <h2>夕方の窓から、凪の海を。</h2>
+        <figure class="a04__photo">
+          <img src="../assets/inn.jpg" width="1672" height="941" alt="木枠の窓越しに夕方の水平線が見える海辺の客室" loading="lazy" decoding="async" />
+          <div class="a04__notch"><a class="cta-notch" href="#A04"><svg class="arrow-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>空室を見る</a></div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================== A05 ===================== -->
+    <section class="part part--alt a05" id="A05" data-part="A05">
+      <p class="part-id"><code>A05</code>1行まるごとの罫線リンク</p>
+      <div class="container">
+        <h2>基幹刷新の相談</h2>
+        <div class="a05__rows">
+          <a class="cta-row" href="#A05"><span class="cta-row__verb">技術相談を申し込む</span><span class="cta-row__meta">初回 60分・オンライン</span><span class="cta-row__tag">日程を選ぶ</span></a>
+          <a class="cta-row" href="#A05"><span class="cta-row__verb">設計の進め方を読む</span><span class="cta-row__meta">12ページ・5分</span><span class="cta-row__tag">PDF を開く</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== A06 ===================== -->
+    <section class="part a06" id="A06" data-part="A06">
+      <p class="part-id"><code>A06</code>ミシン目で切り分ける参加券</p>
+      <div class="container a06__row">
+        <h2><span class="ib">紙と印刷の一日、</span><span class="ib">蔵前で。</span></h2>
+        <a class="cta-ticket" href="#A06">
+          <span class="cta-ticket__stub"><span class="cta-ticket__date tnum">6.12</span><span class="cta-ticket__day">SAT</span></span>
+          <span class="cta-ticket__main"><span class="cta-ticket__label">参加を申し込む</span><svg class="cta-ticket__code" viewBox="0 0 64 34" fill="currentColor" aria-hidden="true"><rect x="0" width="3" height="34"/><rect x="6" width="1.5" height="34"/><rect x="10" width="4" height="34"/><rect x="17" width="1.5" height="34"/><rect x="21" width="2.5" height="34"/><rect x="27" width="5" height="34"/><rect x="35" width="1.5" height="34"/><rect x="39" width="3" height="34"/><rect x="45" width="1.5" height="34"/><rect x="49" width="4" height="34"/><rect x="56" width="2" height="34"/><rect x="61" width="3" height="34"/></svg></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===================== M01 ===================== -->
+    <section class="part part--alt m01" id="M01" data-part="M01">
+      <p class="part-id"><code>M01</code>角に1つだけ掛けるギザ丸</p>
+      <div class="container m01__grid">
+        <figure class="m01__card">
+          <img src="../assets/wheel.jpg" width="1536" height="1024" alt="工房の光の中で蹴ろくろを回し濡れた土を挽く陶芸家" loading="lazy" decoding="async" />
+          <span class="mark-rosette"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,2 58,14 72,8 74,23 89,24 84,38 97,46 86,56 94,69 80,73 79,88 65,84 56,97 46,86 33,95 28,81 13,82 17,67 4,60 15,50 5,39 19,33 16,18 31,18 36,4 46,14"/></svg><span>参加<br />無料</span></span>
+        </figure>
+        <div>
+          <h2>ろくろの体験会</h2>
+          <p class="m01__when">6月12日（土）　11:00・14:00　美濃の工房</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== M02 ===================== -->
+    <section class="part m02" id="M02" data-part="M02">
+      <p class="part-id"><code>M02</code>余白に押す一文字の落款</p>
+      <div class="container m02__grid">
+        <figure class="m02__photo"><img src="../assets/clay.jpg" width="1122" height="1402" alt="斜めの光で鉄釉の粒が浮かぶ器の縁の接写" loading="lazy" decoding="async" /></figure>
+        <div class="m02__copy">
+          <h2>土の粒が、釉の下で光る。</h2>
+          <span class="mark-seal" aria-label="落款　土">土</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== M03 ===================== -->
+    <section class="part part--alt m03" id="M03" data-part="M03">
+      <p class="part-id"><code>M03</code>色点と保存先で示す状態</p>
+      <div class="container">
+        <h2>今朝の記録</h2>
+        <ol class="m03__list">
+          <li><time class="tnum">08:30</time><span class="m03__form">冷凍庫の始業点検　A 棟</span><span class="mark-state mark-state--saved">端末に保存しました</span></li>
+          <li><time class="tnum">08:42</time><span class="m03__form">フォークリフトの日常点検</span><span class="mark-state mark-state--sending">本社に送信中</span></li>
+          <li><time class="tnum">07:55</time><span class="m03__form">入荷検品　第2バース</span><span class="mark-state mark-state--shared">本社に共有済み</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== M04 ===================== -->
+    <section class="part m04" id="M04" data-part="M04">
+      <p class="part-id"><code>M04</code>写真の外縁に縦に添える時刻</p>
+      <div class="container m04__grid">
+        <figure class="m04__photo">
+          <img src="../assets/bath.jpg" width="1122" height="1402" alt="朝の静かな海を望む檜の湯船" loading="lazy" decoding="async" />
+          <span class="mark-edge">06:10　東の湯殿</span>
+        </figure>
+        <h2><span class="ib">朝いちばんの湯は、</span><span class="ib">海と同じ色。</span></h2>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,1280 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>パーツ 4／7｜製品の見せ方と実績（U01–U15） | landing-humanizer</title>
+  <meta name="description" content="タブレット画面の番号ピン、3層の構成図、導入前後の切り替え、重なるカード、1行の CLI、人物写真の声、社章つきロゴウォール、1行セルの比較表、圏外から本社へ同期するタブレット、契約差分の検査、面積差で主従を見せる Bento、動く照合ログ、長さと面積で見せる導入前後、L字に切り欠いた作品集、フォルダ耳の事業レール" />
+  <meta name="lh-hashtags" content="#lp #service-site #btob #ai-saas #ui-diagram-led #interactive-ui #clean-gothic" />
+  <!--
+    Parts catalog 4/7: product visuals and proof (U01-U15).
+    U01-U13 use one fictional product, 「Kiroku Cloud」 (現場帳票クラウド, 株式会社みなとシステムズ).
+    U14 and U15 use the fictional design studio 「鏡設計室」.
+    Proof is shown with a photograph, a diagram, a switch or a portrait; text stays at one line per item.
+    Copy a part by taking its <section data-part="..">, the CSS under its ID comment and its script under the same comment.
+    Every part passes landing-humanizer-check.mjs --catalog-part with FAIL 0 under all 10 token sets.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700&family=Shippori+Mincho:wght@500;600&family=Space+Grotesk:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* TOKENS:BEGIN stripe-slate */
+    :root {
+      /* Typefaces */
+      --lp-font-display: "Inter", "Noto Sans JP", sans-serif;
+      --lp-font-sans: "Inter", "Noto Sans JP", sans-serif;
+      --lp-font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+      /* Type scale */
+      --lp-text-xs: 12px;
+      --lp-text-sm: 14px;
+      --lp-text-base: 16px;
+      --lp-text-lg: 18px;
+      --lp-text-xl: 22px;
+      --lp-text-2xl: clamp(24px, 2.6vw, 32px);
+      --lp-text-3xl: clamp(30px, 3.8vw, 44px);
+      --lp-text-hero: clamp(36px, 4.5vw, 52px);
+
+      /* Leading, tracking and display weight */
+      --lp-leading-display: 1.18;
+      --lp-leading-heading: 1.32;
+      --lp-leading-body: 1.82;
+      --lp-tracking-display: -0.02em;
+      --lp-tracking-body: 0.02em;
+      --lp-weight-display: 600;
+
+      /* Surfaces */
+      --lp-bg: #FFFFFF;
+      --lp-bg-alt: #F8FAFD;
+      --lp-surface: #FFFFFF;
+      --lp-surface-elevated: #F1F5F9;
+      --lp-hero-scrim: linear-gradient(90deg, rgb(6 27 49 / 0.82) 0%, rgb(6 27 49 / 0.42) 55%, rgb(6 27 49 / 0.12) 100%);
+      --lp-glass-bg: rgb(255 255 255 / 0.86);
+
+      /* Ink */
+      --lp-ink: #061B31;
+      --lp-ink-secondary: #425466;
+      --lp-ink-muted: #64748D;
+      --lp-ink-on-accent: #FFFFFF;
+      --lp-ink-on-media: #F8FAFD;
+
+      /* Lines */
+      --lp-border: #E3E8EE;
+      --lp-border-strong: #CBD5E1;
+      --lp-hairline: rgb(6 27 49 / 0.08);
+
+      /* Brand knobs (override these first for a client brand) */
+      --brand-accent: #4F46E5;
+      --brand-accent-hover: #4338CA;
+      --brand-accent-subtle: #EEF2FF;
+      --brand-secondary: #0A2540;
+
+      /* States, badges and focus */
+      --lp-ok: #15803D;
+      --lp-ok-subtle: #DCFCE7;
+      --lp-warn: #B45309;
+      --lp-warn-subtle: #FEF3C7;
+      --lp-badge-bg: #EEF2FF;
+      --lp-focus-ring: rgb(79 70 229 / 0.28);
+
+      /* Layout */
+      --lp-container: 1200px;
+      --lp-section-py: clamp(72px, 8vw, 112px);
+      --lp-grid-gap: clamp(20px, 2.4vw, 32px);
+
+      /* Corners */
+      --lp-radius-sm: 4px;
+      --lp-radius-md: 8px;
+      --lp-radius-lg: 14px;
+      --lp-radius-pill: 9999px;
+
+      /* Depth */
+      --lp-shadow-sm: 0 1px 3px rgb(6 27 49 / 0.06);
+      --lp-shadow-elevated: 0 16px 40px rgb(6 27 49 / 0.08);
+
+      /* Motion */
+      --lp-ease-ui: cubic-bezier(0.33, 1, 0.68, 1);
+      --lp-ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+      --lp-dur-ui: 220ms;
+      --lp-dur-reveal: 560ms;
+    }
+    /* TOKENS:END */
+
+    /* ---------- Base (shared by every parts catalog) ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--lp-bg);
+      color: var(--lp-ink);
+      font-family: var(--lp-font-sans);
+      font-size: var(--lp-text-base);
+      line-height: var(--lp-leading-body);
+      letter-spacing: var(--lp-tracking-body);
+      font-feature-settings: "palt" 1;
+      line-break: strict;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; }
+    h1, h2, h3 {
+      font-family: var(--lp-font-display);
+      font-weight: var(--lp-weight-display);
+      line-height: var(--lp-leading-heading);
+      letter-spacing: var(--lp-tracking-display);
+      word-break: auto-phrase;
+      text-wrap: balance;
+      margin: 0;
+    }
+    p { margin: 0; text-wrap: pretty; }
+    ul, ol { margin: 0; padding: 0; list-style: none; }
+    [hidden] { display: none !important; }
+    .ib { display: inline-block; }
+    .tnum { font-variant-numeric: tabular-nums; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .container { width: min(100% - 32px, var(--lp-container)); margin-inline: auto; }
+    :focus-visible { outline: 3px solid var(--lp-focus-ring); outline-offset: 2px; }
+
+    /* Catalog chrome: the file title and the part ID in each section's corner */
+    .cat-head { padding: 20px 0; border-bottom: 1px solid var(--lp-border); }
+    .cat-head__title { font: 500 var(--lp-text-sm)/1.4 var(--lp-font-mono); color: var(--lp-ink-muted); letter-spacing: 0.02em; }
+    .part { position: relative; padding-block: var(--lp-section-py); }
+    .part-id {
+      position: absolute; top: 14px; left: 16px; z-index: 3; margin: 0;
+      font: 500 var(--lp-text-xs)/1.2 var(--lp-font-mono); letter-spacing: 0.04em; color: var(--lp-ink-muted);
+    }
+    .part-id code { margin-right: 6px; color: var(--brand-accent); font: inherit; font-weight: 600; }
+    .part h2 { font-size: var(--lp-text-3xl); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 48px; padding: 0 22px; border: 1px solid transparent; border-radius: var(--lp-radius-md);
+      font: 600 var(--lp-text-base)/1 var(--lp-font-sans); letter-spacing: 0.02em; text-decoration: none; cursor: pointer;
+      transition: background-color var(--lp-dur-ui) var(--lp-ease-ui), color var(--lp-dur-ui) var(--lp-ease-ui);
+    }
+    .btn--primary { background: var(--brand-accent); color: var(--lp-ink-on-accent); }
+    .btn--primary:hover { background: var(--brand-accent-hover); }
+    .btn--ghost { background: transparent; color: inherit; border-color: currentColor; }
+    /* ---------- U01 hotspot pins on a rugged tablet screen ---------- */
+    .u01 { background: var(--lp-bg-alt); }
+    .u01 h2 { text-align: center; }
+    /* Tabs above a wide product screen: each tab carries the same round number as its pin on the screen. */
+    .u01__tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: clamp(24px, 3vw, 36px); }
+    .u01__tab {
+      display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 6px 20px 6px 6px;
+      border: 1px solid var(--lp-border-strong); border-radius: var(--lp-radius-pill); background: var(--lp-surface); color: var(--lp-ink-secondary);
+      font: 600 var(--lp-text-base)/1 var(--lp-font-sans); cursor: pointer;
+      transition: background-color var(--lp-dur-ui) var(--lp-ease-ui), color var(--lp-dur-ui) var(--lp-ease-ui), border-color var(--lp-dur-ui) var(--lp-ease-ui);
+    }
+    .u01__tab b { display: grid; place-items: center; width: 34px; height: 34px; flex: none; border-radius: 50%; background: var(--lp-bg-alt); color: var(--lp-ink); font: 600 var(--lp-text-sm)/1 var(--lp-font-mono); }
+    .u01__tab[aria-pressed="true"] { border-color: var(--lp-ink); background: var(--lp-ink); color: var(--lp-bg); }
+    .u01__tab[aria-pressed="true"] b { background: var(--brand-accent); color: var(--lp-ink-on-accent); }
+    .u01__stage { max-width: 980px; margin: clamp(32px, 4vw, 48px) auto 0; }
+    .u01__device {
+      position: relative; padding: 16px; border-radius: 32px;
+      background: linear-gradient(160deg, color-mix(in srgb, var(--lp-ink) 88%, var(--lp-bg)) 0%, var(--lp-ink) 100%);
+      box-shadow: 0 40px 80px -32px color-mix(in srgb, var(--lp-ink) 60%, transparent);
+    }
+    .u01__screen { border-radius: 18px; overflow: hidden; background: var(--lp-surface); color: var(--lp-ink); }
+    .u01__bar { display: flex; align-items: center; gap: 10px; padding: 12px 18px; background: var(--brand-accent); color: var(--lp-ink-on-accent); font-size: var(--lp-text-sm); font-weight: 600; }
+    .u01__bar span:last-child { margin-left: auto; font: 500 var(--lp-text-xs)/1 var(--lp-font-mono); opacity: 0.85; }
+    .u01__form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; padding: 16px; }
+    .u01__zone { position: relative; padding: 16px; border-radius: 14px; border: 1px solid var(--lp-border); background: var(--lp-surface-elevated); transition: border-color var(--lp-dur-ui) var(--lp-ease-ui), box-shadow var(--lp-dur-ui) var(--lp-ease-ui); }
+    .u01__zone.is-on { border-color: var(--brand-accent); box-shadow: 0 0 0 4px var(--lp-focus-ring); }
+    .u01__zone--wide { grid-column: 1 / -1; }
+    .u01__label { font-size: var(--lp-text-xs); font-weight: 600; letter-spacing: 0.06em; color: var(--lp-ink-muted); }
+    .u01__read { display: flex; align-items: baseline; gap: 10px; margin-top: 6px; }
+    .u01__read b { font: 700 clamp(28px, 3vw, 40px)/1 var(--lp-font-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+    .u01__read span { font-size: var(--lp-text-xs); color: var(--lp-ink-secondary); }
+    .u01__scale { position: relative; height: 12px; margin-top: 14px; border-radius: 4px; background: repeating-linear-gradient(90deg, var(--lp-border-strong) 0 1px, transparent 1px 5%); }
+    .u01__scale i { position: absolute; top: 0; bottom: 0; left: 30%; width: 45%; border-radius: 4px; border: 1px solid var(--lp-ok); background: color-mix(in srgb, var(--lp-ok) 28%, transparent); }
+    .u01__scale b { position: absolute; top: -6px; bottom: -6px; left: 52%; width: 3px; border-radius: 2px; background: var(--lp-ink); }
+    .u01__shots { display: grid; grid-template-columns: minmax(0, 1fr) 60px; gap: 8px; margin-top: 10px; }
+    .u01__shots img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
+    .u01__add { align-self: end; aspect-ratio: 1; display: grid; place-items: center; border-radius: 10px; border: 1.5px dashed var(--lp-border-strong); color: var(--lp-ink-muted); }
+    .u01__add svg { width: 18px; height: 18px; }
+    .u01__seals { display: grid; gap: 10px; margin-top: 12px; }
+    .u01__seals li { display: flex; align-items: center; gap: 12px; font-size: var(--lp-text-sm); }
+    .u01__seals li span:last-child { margin-left: auto; font: 400 var(--lp-text-xs)/1 var(--lp-font-mono); color: var(--lp-ink-muted); }
+    .u01__seal { width: 42px; height: 42px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--lp-warn); color: var(--lp-warn); font: 700 11px/1.1 var(--lp-font-sans); text-align: center; transform: rotate(-8deg); }
+    .u01__seal--wait { border-style: dashed; border-color: var(--lp-border-strong); color: var(--lp-ink-muted); transform: none; }
+    .u01__pin {
+      position: absolute; right: 12px; top: 12px; z-index: 2; width: 44px; height: 44px; padding: 0; border-radius: 50%;
+      display: grid; place-items: center; border: 2px solid var(--lp-surface); background: var(--lp-ink); color: var(--lp-bg);
+      font: 600 var(--lp-text-xs)/1 var(--lp-font-mono); cursor: pointer; box-shadow: 0 8px 20px -6px color-mix(in srgb, var(--lp-ink) 60%, transparent);
+      transition: background-color var(--lp-dur-ui) var(--lp-ease-ui), transform var(--lp-dur-ui) var(--lp-ease-ui);
+    }
+    .u01__pin[aria-pressed="true"] { background: var(--brand-accent); color: var(--lp-ink-on-accent); transform: scale(1.1); }
+    @media (width <= 520px) {
+      .u01__device { padding: 10px; border-radius: 24px; }
+      .u01__form { grid-template-columns: minmax(0, 1fr); padding: 12px; }
+      .u01__tab { min-height: 44px; padding-right: 14px; font-size: var(--lp-text-sm); }
+      .u01__tab b { width: 30px; height: 30px; }
+    }
+
+    /* ---------- U02 three-layer system diagram (legacy, contract core, destination) ---------- */
+    .u02 { background: var(--lp-bg); background-image: linear-gradient(var(--lp-hairline) 1px, transparent 1px), linear-gradient(90deg, var(--lp-hairline) 1px, transparent 1px); background-size: 40px 40px; }
+    .u02 h2 { margin-bottom: clamp(32px, 5vw, 56px); }
+    .u02__arch { display: grid; grid-template-columns: minmax(0, 1fr) 120px minmax(0, 1.1fr) 120px minmax(0, 1fr); }
+    .u02__node { display: flex; flex-direction: column; background: var(--lp-surface); border: 1px solid var(--lp-border-strong); border-radius: var(--lp-radius-sm); }
+    .u02__node--core { border-color: var(--brand-accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-accent) 14%, transparent); }
+    .u02__head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--lp-border); }
+    .u02__node--core .u02__head { background: color-mix(in srgb, var(--brand-accent) 10%, var(--lp-surface)); }
+    .u02__head h3 { font-size: var(--lp-text-base); font-weight: 600; letter-spacing: 0; }
+    .u02__head span { font: 400 11px/1 var(--lp-font-mono); color: var(--lp-ink-muted); white-space: nowrap; }
+    .u02__body { display: grid; gap: 10px; padding: 14px 16px 16px; align-content: start; flex: 1; }
+    .u02__rows li { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 9px 10px; border: 1px solid var(--lp-border); background: var(--lp-bg-alt); font-size: var(--lp-text-sm); }
+    .u02__rows li + li { margin-top: 6px; }
+    .u02__rows i { width: 8px; height: 8px; border-radius: 50%; background: var(--lp-ok); }
+    .u02__rows i.is-wait { background: var(--lp-warn); }
+    .u02__rows span { font: 400 11px/1 var(--lp-font-mono); color: var(--lp-ink-muted); }
+    .u02__rule { padding: 9px 12px; border: 1px solid var(--lp-border); background: var(--lp-bg-alt); font-size: var(--lp-text-sm); }
+    .u02__ok { display: flex; justify-content: space-between; gap: 10px; padding: 9px 12px; border: 1px solid var(--lp-ok); background: var(--lp-ok-subtle); color: var(--lp-ok); font-size: var(--lp-text-xs); font-weight: 600; }
+    .u02__link { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; padding-inline: 8px; }
+    .u02__link span { font: 400 11px/1.4 var(--lp-font-mono); color: var(--lp-ink-secondary); text-align: center; }
+    .u02__wire { position: relative; width: 100%; height: 0; border-top: 1px solid var(--lp-ink-secondary); }
+    .u02__wire.is-async { border-top-style: dashed; }
+    .u02__wire::after { content: ""; position: absolute; right: -1px; top: -5px; border: 5px solid transparent; border-left: 7px solid var(--lp-ink-secondary); border-right: 0; }
+    @media (width <= 980px) {
+      .u02__arch { grid-template-columns: minmax(0, 1fr); }
+      .u02__link { flex-direction: row; justify-content: flex-start; height: 68px; padding: 0 0 0 28px; }
+      .u02__wire { width: 0; height: 100%; flex: none; border-top: 0; border-left: 1px solid var(--lp-ink-secondary); }
+      .u02__wire.is-async { border-left-style: dashed; }
+      .u02__wire::after { right: auto; top: auto; left: -5px; bottom: -1px; border: 5px solid transparent; border-top: 7px solid var(--lp-ink-secondary); border-bottom: 0; }
+      .u02__link span { text-align: left; padding-left: 12px; }
+    }
+
+    /* ---------- U03 before and after, side by side, scaled by daily deliveries ---------- */
+    .u03__grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+    .u03__seg { display: inline-flex; margin-top: 28px; padding: 4px; border: 1px solid var(--lp-border); border-radius: var(--lp-radius-pill); background: var(--lp-bg-alt); }
+    .u03__seg button {
+      min-height: 40px; padding: 0 18px; border: 0; border-radius: var(--lp-radius-pill); background: transparent;
+      color: var(--lp-ink-secondary); font: 600 var(--lp-text-sm)/1 var(--lp-font-sans); font-variant-numeric: tabular-nums; cursor: pointer;
+    }
+    .u03__seg button[aria-pressed="true"] { background: var(--lp-surface); color: var(--lp-ink); box-shadow: var(--lp-shadow-sm); }
+    .u03__save { display: flex; align-items: baseline; gap: 12px; margin-top: 28px; }
+    .u03__save span { color: var(--lp-ink-secondary); }
+    .u03__save b { font: 600 clamp(40px, 5vw, 64px)/1 var(--lp-font-display); letter-spacing: -0.03em; color: var(--brand-accent); }
+    .u03__rows { display: grid; gap: clamp(22px, 3vw, 32px); }
+    .u03__row { display: grid; grid-template-columns: 4.5em minmax(0, 1fr) 6.5em; gap: 14px; align-items: center; }
+    .u03__row > span { font-weight: 600; }
+    .u03__row > b { white-space: nowrap; text-align: right; font: 600 var(--lp-text-lg)/1 var(--lp-font-display); font-variant-numeric: tabular-nums; }
+    .u03__track { display: flex; height: 28px; border-radius: var(--lp-radius-sm); overflow: hidden; background: var(--lp-bg-alt); }
+    .u03__track i { display: block; flex: 0 0 var(--w); height: 100%; }
+    .u03__track i + i { border-left: 2px solid var(--lp-bg); }
+    .u03__s1 { background: color-mix(in srgb, var(--lp-ink) 72%, var(--lp-bg)); }
+    .u03__s2 { background: color-mix(in srgb, var(--lp-ink) 52%, var(--lp-bg)); }
+    .u03__s3 { background: color-mix(in srgb, var(--lp-ink) 34%, var(--lp-bg)); }
+    .u03__s4 { background: color-mix(in srgb, var(--lp-ink) 18%, var(--lp-bg)); }
+    .u03__sa { background: var(--brand-accent); }
+    .u03__key { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; margin-top: 4px; font-size: var(--lp-text-sm); color: var(--lp-ink-secondary); }
+    .u03__key li { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+    .u03__key i { width: 12px; height: 12px; flex: none; border-radius: 2px; }
+    .u03__key b { margin-left: auto; color: var(--lp-ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+    /* ---------- U04 sticky card stack: three high-contrast cards with a proof object each ---------- */
+    .u04 h2 { margin-bottom: clamp(32px, 5vw, 56px); }
+    .u04__deck { display: grid; gap: 24px; }
+    .u04__card {
+      position: sticky; top: calc(88px + var(--i) * 20px);
+      display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 4vw, 48px); align-items: end;
+      min-height: 300px; padding: clamp(26px, 3.4vw, 44px);
+      border: 1px solid var(--lp-border); border-radius: 24px; background: var(--lp-surface); color: var(--lp-ink);
+      box-shadow: 0 -12px 40px -12px color-mix(in srgb, var(--lp-ink) 18%, transparent);
+    }
+    .u04__card--ink { background: var(--lp-ink); color: var(--lp-bg); border-color: var(--lp-ink); }
+    .u04__card--accent { background: var(--brand-accent); color: var(--lp-ink-on-accent); border-color: var(--brand-accent); }
+    .u04__text { display: grid; align-content: end; align-self: stretch; }
+    .u04__card h3 { font-size: clamp(26px, 2.8vw, 38px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+    .u04__proof { padding: 18px; border-radius: 16px; font-size: var(--lp-text-sm); border: 1px solid var(--lp-border); background: var(--lp-bg-alt); }
+    .u04__card--ink .u04__proof { background: color-mix(in srgb, var(--lp-bg) 8%, transparent); border-color: color-mix(in srgb, var(--lp-bg) 16%, transparent); }
+    .u04__card--accent .u04__proof { background: color-mix(in srgb, var(--lp-ink-on-accent) 12%, transparent); border-color: color-mix(in srgb, var(--lp-ink-on-accent) 28%, transparent); }
+    .u04__log { display: grid; gap: 12px; }
+    .u04__log li { display: grid; grid-template-columns: 52px 12px minmax(0, 1fr); align-items: center; gap: 10px; }
+    .u04__log time { font: 400 var(--lp-text-xs)/1 var(--lp-font-mono); opacity: 0.7; }
+    .u04__dot { width: 10px; height: 10px; border-radius: 50%; border: 2px solid currentColor; }
+    .u04__dot--ok { background: var(--lp-ok); border-color: var(--lp-ok); }
+    .u04__route { display: grid; gap: 10px; }
+    .u04__route li { display: flex; align-items: center; gap: 12px; font-weight: 600; }
+    .u04__route li span:last-child { margin-left: auto; font: 400 var(--lp-text-xs)/1 var(--lp-font-mono); opacity: 0.8; }
+    .u04__stamp { width: 32px; height: 32px; flex: none; border-radius: 50%; border: 2px solid currentColor; display: grid; place-items: center; font-size: 11px; font-weight: 700; }
+    .u04__stamp--wait { border-style: dashed; opacity: 0.6; }
+    .u04__card .u04__proof--shot { position: relative; padding: 0; overflow: hidden; border: 0; }
+    .u04__proof--shot img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .u04__status {
+      position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 14px; border-radius: 12px; background: var(--lp-surface); color: var(--lp-ink); font-weight: 600; box-shadow: var(--lp-shadow-sm);
+    }
+    .u04__pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--lp-radius-pill); background: var(--lp-warn-subtle); color: var(--lp-warn); font-size: var(--lp-text-xs); white-space: nowrap; }
+    .u04__pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    @media (width <= 860px) { .u04__card { grid-template-columns: minmax(0, 1fr); min-height: 0; top: calc(72px + var(--i) * 14px); } }
+
+    /* ---------- U05 minimal CLI snippet ---------- */
+    .u05__grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.3fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
+    .u05__term {
+      border-radius: var(--lp-radius-lg); overflow: hidden;
+      background: color-mix(in srgb, var(--lp-ink) 94%, var(--lp-bg)); color: var(--lp-bg);
+      font: 400 var(--lp-text-sm)/1.8 var(--lp-font-mono);
+    }
+    .u05__cmd { display: flex; align-items: center; gap: 12px; padding: 14px 16px 14px 20px; border-bottom: 1px solid color-mix(in srgb, var(--lp-bg) 16%, transparent); }
+    .u05__cmd code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; font: inherit; }
+    .u05__copy {
+      flex: none; min-height: 34px; padding: 0 14px; border: 1px solid color-mix(in srgb, var(--lp-bg) 36%, transparent);
+      border-radius: var(--lp-radius-sm); background: transparent; color: inherit; font: 500 var(--lp-text-xs)/1 var(--lp-font-sans); cursor: pointer;
+    }
+    .u05__out { margin: 0; padding: 16px 20px 20px; overflow-x: auto; font: inherit; }
+    .u05__ok { color: color-mix(in srgb, var(--lp-ok) 55%, var(--lp-bg)); }
+    .u05__ng { color: color-mix(in srgb, var(--lp-warn) 55%, var(--lp-bg)); }
+    .u05__dim { opacity: 0.66; }
+
+    /* ---------- U06 portrait-led voice ---------- */
+    .u06__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+    .u06__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--lp-radius-lg); }
+    .u06 blockquote { margin: 0; }
+    .u06 blockquote p { font: var(--lp-weight-display) clamp(26px, 3.2vw, 42px)/1.45 var(--lp-font-display); letter-spacing: var(--lp-tracking-display); word-break: auto-phrase; text-wrap: balance; }
+    .u06__who { display: flex; align-items: center; gap: 16px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--lp-border-strong); }
+    .u06__who svg { width: 44px; height: 44px; flex: none; color: var(--lp-ink); }
+    .u06__org { display: block; font-size: 13px; color: var(--lp-ink-secondary); letter-spacing: 0.04em; }
+    .u06__name { display: block; margin-top: 4px; font: 700 18px/1.3 var(--lp-font-display); }
+
+    /* ---------- U07 SVG emblem logo wall ---------- */
+    .u07 h2 { margin-bottom: clamp(32px, 4vw, 48px); }
+    .u07__wall { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: 1px solid var(--lp-border); border-left: 1px solid var(--lp-border); }
+    .u07__item {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 148px; padding: 20px 12px;
+      border-right: 1px solid var(--lp-border); border-bottom: 1px solid var(--lp-border);
+      color: var(--lp-ink-secondary); font-size: var(--lp-text-sm); font-weight: 500; text-align: center;
+    }
+    .u07__item svg { width: 40px; height: 40px; color: var(--lp-ink); }
+
+    /* ---------- U08 one-line comparison matrix ---------- */
+    .u08 h2 { margin-bottom: clamp(28px, 4vw, 44px); }
+    .u08__scroll { overflow-x: auto; }
+    .u08 table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: var(--lp-text-sm); }
+    .u08 th, .u08 td { padding: 16px 14px; border-bottom: 1px solid var(--lp-border); text-align: left; white-space: nowrap; }
+    .u08 thead th { color: var(--lp-ink-secondary); font-weight: 500; }
+    .u08 thead th:not(:first-child), .u08 tbody td { text-align: center; }
+    .u08 tbody th { font-weight: 500; }
+    .u08 .is-ours { background: var(--brand-accent-subtle); color: var(--lp-ink); font-weight: 600; }
+    .u08 thead .is-ours { color: var(--brand-accent); }
+
+    @media (width <= 860px) {
+      .u03__grid, .u05__grid, .u06__grid, .u04__card { grid-template-columns: 1fr; }
+      .u07__wall { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .u04__card { min-height: 0; }
+    }
+    @media (max-width: 640px) {
+      .u02__svg--wide { display: none; }
+      .u02__svg--tall { display: block; }
+      .u07__wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .u01__pin { width: 44px; height: 44px; }
+      .u03__row { grid-template-columns: 3.4em minmax(0, 1fr) auto; gap: 10px; }
+      .u03__row > b { font-size: var(--lp-text-base); }
+      .u03__key { grid-template-columns: minmax(0, 1fr); }
+    }
+    /* ---------- U09 offline-to-HQ sync on a thin-bezel tablet ---------- */
+    .u09 { background: var(--lp-bg-alt); }
+    .u09__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+    .u09__switch {
+      display: inline-flex; align-items: center; gap: 12px; min-height: 44px; margin-top: 28px; padding: 6px 18px 6px 6px;
+      border: 1px solid var(--lp-border-strong); border-radius: var(--lp-radius-pill); background: var(--lp-surface); color: var(--lp-ink);
+      font: 600 var(--lp-text-sm)/1 var(--lp-font-sans); cursor: pointer;
+    }
+    .u09__knob { position: relative; width: 44px; height: 26px; flex: none; border-radius: var(--lp-radius-pill); background: var(--lp-border-strong); transition: background-color var(--lp-dur-ui) var(--lp-ease-ui); }
+    .u09__knob::after {
+      content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%;
+      background: var(--lp-surface); box-shadow: var(--lp-shadow-sm); transition: transform var(--lp-dur-ui) var(--lp-ease-ui);
+    }
+    .u09__switch[aria-checked="true"] .u09__knob { background: var(--lp-ok); }
+    .u09__switch[aria-checked="true"] .u09__knob::after { transform: translateX(18px); }
+    .u09__office { margin-top: 24px; padding: 18px 20px; border: 1px solid var(--lp-border); border-radius: var(--lp-radius-lg); background: var(--lp-surface); }
+    .u09__office-head { font: 600 var(--lp-text-xs)/1.4 var(--lp-font-mono); letter-spacing: 0.04em; color: var(--lp-ink-muted); }
+    .u09__feed { display: grid; gap: 8px; margin-top: 12px; font-size: var(--lp-text-sm); }
+    .u09__feed li { padding: 10px 12px; border-radius: var(--lp-radius-md); background: var(--lp-ok-subtle); color: var(--lp-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .u09__feed li.u09__empty { padding-inline: 0; background: transparent; color: var(--lp-ink-muted); }
+    .u09__device {
+      position: relative; margin: 0; padding: 12px; border-radius: 30px; background: var(--lp-ink);
+      box-shadow: 0 1px 0 color-mix(in srgb, var(--lp-bg) 18%, transparent) inset, 0 32px 64px -28px color-mix(in srgb, var(--lp-ink) 55%, transparent);
+    }
+    .u09__device::before {
+      content: ""; position: absolute; top: 4px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%;
+      background: color-mix(in srgb, var(--lp-bg) 40%, transparent);
+    }
+    .u09__screen { padding: clamp(20px, 2.6vw, 32px); border-radius: 20px; background: var(--lp-surface); color: var(--lp-ink); }
+    .u09__bar { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--lp-border); }
+    .u09__bar strong { font-size: var(--lp-text-lg); }
+    .u09__bar span { font: 500 var(--lp-text-xs)/1 var(--lp-font-mono); color: var(--lp-ink-muted); }
+    .u09__screen label { display: block; margin-top: 16px; font-size: var(--lp-text-sm); font-weight: 600; color: var(--lp-ink-secondary); }
+    .u09__screen input, .u09__screen select {
+      display: block; width: 100%; min-height: 44px; margin-top: 6px; padding: 0 12px; border: 1px solid var(--lp-border);
+      border-radius: var(--lp-radius-sm); background: var(--lp-bg-alt); color: var(--lp-ink); font: 500 var(--lp-text-base)/1 var(--lp-font-sans);
+    }
+    .u09__record {
+      width: 100%; min-height: 48px; margin-top: 20px; border: 0; border-radius: var(--lp-radius-md); background: var(--brand-accent);
+      color: var(--lp-ink-on-accent); font: 700 var(--lp-text-base)/1 var(--lp-font-sans); cursor: pointer;
+      transition: background-color var(--lp-dur-ui) var(--lp-ease-ui);
+    }
+    .u09__record:hover { background: var(--brand-accent-hover); }
+    .u09__state { display: flex; align-items: center; gap: 8px; min-height: 1.6em; margin-top: 14px; font-size: var(--lp-text-sm); font-weight: 600; color: var(--lp-ink-muted); }
+    .u09__dot { width: 8px; height: 8px; flex: none; border-radius: 50%; background: currentColor; }
+    .u09__state[data-state="saved"] { color: var(--lp-warn); }
+    .u09__state[data-state="sent"] { color: var(--lp-ok); }
+    @media (width <= 900px) { .u09__grid { grid-template-columns: minmax(0, 1fr); } }
+
+    /* ---------- U10 API contract diff checker ---------- */
+    .u10__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+    .u10__panel { border: 1px solid var(--lp-border); border-radius: var(--lp-radius-lg); background: var(--lp-surface); overflow: hidden; box-shadow: var(--lp-shadow-elevated); }
+    .u10__head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--lp-border); font: 600 var(--lp-text-xs)/1.4 var(--lp-font-mono); color: var(--lp-ink-muted); }
+    .u10__verdict { padding: 4px 10px; border-radius: var(--lp-radius-pill); background: var(--lp-ok-subtle); color: var(--lp-ok); font-family: var(--lp-font-sans); }
+    .u10__verdict[data-state="blocked"] { background: var(--lp-warn-subtle); color: var(--lp-warn); }
+    .u10__schema { padding: 12px 10px; background: var(--lp-bg-alt); font: 500 var(--lp-text-sm)/1.8 var(--lp-font-mono); }
+    .u10__line { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 0 8px; border-radius: var(--lp-radius-sm); white-space: pre; }
+    .u10__line code { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; font: inherit; }
+    .u10__line--field { transition: background-color var(--lp-dur-ui) var(--lp-ease-ui); }
+    .u10__line--field:hover { background: var(--lp-surface); }
+    .u10__line.is-del code { color: var(--lp-warn); text-decoration: line-through; }
+    .u10__line.is-del { background: var(--lp-warn-subtle); }
+    .u10__toggle {
+      flex: none; min-height: 30px; padding: 0 12px; border: 1px solid var(--lp-border-strong); border-radius: var(--lp-radius-pill);
+      background: var(--lp-surface); color: var(--lp-ink-secondary); font: 600 var(--lp-text-xs)/1 var(--lp-font-sans); cursor: pointer; white-space: nowrap;
+    }
+    .u10__toggle[aria-pressed="true"] { border-color: var(--lp-warn); background: var(--lp-warn); color: var(--lp-bg); }
+    .u10__consumers li {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 14px; align-items: center; padding: 14px 18px;
+      border-top: 1px solid var(--lp-border); font-size: var(--lp-text-sm); white-space: nowrap;
+    }
+    .u10__svc { font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+    .u10__consumers code { font: 500 var(--lp-text-xs)/1 var(--lp-font-mono); color: var(--lp-ink-muted); }
+    .u10__res { min-width: 7.5em; text-align: right; font-weight: 600; color: var(--lp-ok); }
+    .u10__consumers li.is-broken .u10__res { color: var(--lp-warn); }
+    @media (width <= 900px) { .u10__grid { grid-template-columns: minmax(0, 1fr); } }
+    @media (width <= 520px) {
+      .u10__consumers li { grid-template-columns: minmax(0, 1fr) auto; }
+      .u10__consumers code { display: none; }
+      .u10__line { white-space: nowrap; }
+      .u10__toggle { padding: 0 10px; }
+    }
+
+    /* ---------- U11 priority bento: one lead tile at twice the area of the next, a photo tile and two small facts ---------- */
+    .u11 h2 { margin-bottom: clamp(28px, 4vw, 48px); }
+    .u11__grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(220px, auto));
+      gap: clamp(12px, 1.6vw, 20px);
+    }
+    .u11__tile { position: relative; overflow: hidden; border-radius: var(--lp-radius-lg); background: var(--lp-bg-alt); }
+    .u11__tile--lead {
+      grid-column: 1 / span 2; grid-row: 1 / span 2; display: flex; flex-direction: column; justify-content: space-between; gap: 28px;
+      padding: clamp(24px, 3vw, 40px); background: var(--lp-ink); color: var(--lp-bg);
+    }
+    .u11__tile--lead h3 { font-size: clamp(26px, 2.8vw, 38px); font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; }
+    .u11__fact { margin-top: 14px; font-size: var(--lp-text-sm); opacity: 0.8; }
+    .u11__chart { width: 100%; height: auto; overflow: visible; }
+    .u11__band { fill: color-mix(in srgb, var(--lp-bg) 10%, transparent); }
+    .u11__line { fill: none; stroke: var(--lp-bg); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+    .u11__out { fill: var(--brand-accent); stroke: var(--lp-bg); stroke-width: 3; }
+    .u11__fix { fill: none; stroke: var(--brand-accent); stroke-width: 2; stroke-dasharray: 4 5; }
+    .u11__axis { fill: currentColor; opacity: 0.66; font: 500 13px/1 var(--lp-font-mono); }
+    .u11__tile--photo { grid-column: 3 / span 2; grid-row: 1; min-height: 240px; }
+    .u11__tile--photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+    .u11__plate {
+      position: absolute; left: 14px; bottom: 14px; max-width: calc(100% - 28px); padding: 10px 14px; border-radius: var(--lp-radius-md);
+      background: var(--lp-surface); color: var(--lp-ink); font-size: var(--lp-text-base); font-weight: 600; letter-spacing: 0;
+    }
+    .u11__tile--small { display: flex; align-items: flex-end; padding: clamp(18px, 2vw, 24px); border: 1px solid var(--lp-border); background: var(--lp-surface); }
+    .u11__num { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; width: 100%; font-size: var(--lp-text-sm); color: var(--lp-ink-secondary); }
+    .u11__num b { font: 700 clamp(28px, 2.6vw, 38px)/1 var(--lp-font-display); letter-spacing: -0.02em; color: var(--lp-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    @media (width <= 860px) {
+      .u11__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; }
+      .u11__tile--lead { grid-column: 1 / -1; grid-row: auto; }
+      .u11__tile--photo { grid-column: 1 / -1; grid-row: auto; min-height: 260px; }
+    }
+    @media (max-width: 640px) {
+      .u11__grid { grid-template-columns: minmax(0, 1fr); }
+      .u11__tile .btn, .u11__btn { width: 100%; min-height: 48px; justify-content: center; }
+    }
+
+    /* ---------- U12 claim beside a live artifact: short points left, a working log window that steps through checks right ---------- */
+    .u12 { background: var(--lp-bg-alt); }
+    .u12__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+    .u12__points { display: grid; gap: 14px; margin-top: 28px; }
+    .u12__points li { display: grid; grid-template-columns: 28px minmax(0, 1fr); align-items: baseline; gap: 10px; font-weight: 500; }
+    .u12__points b { font: 600 var(--lp-text-xs)/1 var(--lp-font-mono); color: var(--brand-accent); }
+    .u12__window { border-radius: var(--lp-radius-lg); overflow: hidden; background: var(--lp-ink); color: var(--lp-bg); box-shadow: var(--lp-shadow-elevated); }
+    .u12__head {
+      display: flex; align-items: center; gap: 12px; padding: 12px 14px 12px 18px;
+      border-bottom: 1px solid color-mix(in srgb, var(--lp-bg) 16%, transparent); font: 500 var(--lp-text-xs)/1.4 var(--lp-font-mono);
+    }
+    .u12__state { margin-left: auto; padding: 4px 10px; border-radius: var(--lp-radius-pill); background: color-mix(in srgb, var(--lp-bg) 12%, transparent); white-space: nowrap; }
+    .u12__state[data-state="ok"] { background: var(--lp-ok); color: var(--lp-ink-on-accent); }
+    .u12__pause {
+      display: grid; place-items: center; width: 44px; height: 44px; flex: none; padding: 0;
+      border: 1px solid color-mix(in srgb, var(--lp-bg) 36%, transparent); border-radius: 50%; background: transparent; color: inherit; cursor: pointer;
+    }
+    .u12__pause svg { width: 12px; height: 12px; fill: currentColor; }
+    .u12__pause .is-play { display: none; }
+    .u12.is-paused .u12__pause .is-play { display: block; }
+    .u12.is-paused .u12__pause .is-pause { display: none; }
+    .u12__log { padding: 10px 0 14px; font: 400 var(--lp-text-sm)/1.6 var(--lp-font-mono); }
+    .u12__log li {
+      display: grid; grid-template-columns: 5.2em minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 8px 18px;
+      opacity: 0.3; transition: opacity var(--lp-dur-ui) var(--lp-ease-ui), background-color var(--lp-dur-ui) var(--lp-ease-ui);
+    }
+    .u12__log li.is-done { opacity: 1; }
+    .u12__log li.is-now { opacity: 1; background: color-mix(in srgb, var(--brand-accent) 26%, transparent); }
+    .u12__log time { opacity: 0.66; }
+    .u12__log span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .u12__res { color: color-mix(in srgb, var(--lp-ok) 55%, var(--lp-bg)); white-space: nowrap; }
+    .u12__res--back { color: color-mix(in srgb, var(--lp-warn) 60%, var(--lp-bg)); }
+    @media (width <= 900px) { .u12__grid { grid-template-columns: minmax(0, 1fr); } }
+    @media (width <= 520px) { .u12__log li { grid-template-columns: minmax(0, 1fr) auto; } .u12__log time { display: none; } }
+
+    /* ---------- U13 proportional scale contrast: before and after drawn as lengths and areas, one fact per case ---------- */
+    .u13 h2 { margin-bottom: clamp(28px, 4vw, 48px); }
+    .u13__cases { border-top: 1px solid var(--lp-border-strong); }
+    .u13__case {
+      display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(20px, 4vw, 64px); align-items: center;
+      padding-block: clamp(24px, 3vw, 36px); border-bottom: 1px solid var(--lp-border);
+    }
+    .u13__case h3 { font-size: var(--lp-text-xl); font-weight: 600; }
+    .u13__fact { margin-top: 8px; font-size: var(--lp-text-sm); color: var(--lp-ink-secondary); }
+    .u13__bars { display: grid; gap: 10px; }
+    .u13__bar { display: flex; align-items: center; gap: 14px; }
+    .u13__bar small { flex: 0 0 3.4em; font-size: var(--lp-text-xs); color: var(--lp-ink-muted); }
+    .u13__bar > i { display: block; flex: 0 0 calc(var(--w) * 0.72); height: 34px; border-radius: var(--lp-radius-sm); background: color-mix(in srgb, var(--lp-ink) 28%, var(--lp-bg)); }
+    .u13__bar--after > i, .u13__bar--after .u13__dots i { background: var(--brand-accent); }
+    .u13__bar b { font: 600 var(--lp-text-lg)/1 var(--lp-font-display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .u13__dots { display: flex; gap: 8px; }
+    .u13__dots i { width: clamp(34px, 4vw, 52px); aspect-ratio: 1; border-radius: var(--lp-radius-sm); background: color-mix(in srgb, var(--lp-ink) 28%, var(--lp-bg)); }
+    @media (width <= 760px) {
+      .u13__case { grid-template-columns: minmax(0, 1fr); }
+      .u13__dots { gap: 5px; }
+      .u13__dots i { width: 28px; }
+      .u13__bar > i { flex-basis: calc(var(--w) * 0.56); }
+    }
+
+    /* ---------- U14 Works Bento: the two rows flip their ratio, and a background-colored L-shaped shelf cuts into each photo ---------- */
+    .u14 h2 { margin-bottom: clamp(24px, 3vw, 40px); }
+    .u14__row { display: grid; gap: clamp(12px, 1.6vw, 20px); }
+    .u14__row + .u14__row { margin-top: clamp(12px, 1.6vw, 20px); }
+    .u14__row--a { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+    .u14__row--b { grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); }
+    .u14__item { position: relative; min-height: clamp(440px, 42vw, 580px); overflow: hidden; background: var(--lp-bg-alt); }
+    .u14__item > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    /* The shelf covers the lower-left 78% in the page background; the right 22% of the photo runs on to the bottom edge. */
+    .u14__shelf {
+      position: absolute; left: 0; bottom: 0; width: 78%;
+      display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 16px;
+      padding: clamp(16px, 1.6vw, 22px) clamp(16px, 1.6vw, 22px) 0 0; background: var(--lp-bg);
+    }
+    .u14__step { position: absolute; left: 0; bottom: 100%; padding: 12px 16px 0 0; background: var(--lp-bg); }
+    .u14__pill {
+      display: inline-block; padding: 6px 12px; border-radius: var(--lp-radius-pill);
+      background: var(--lp-ink); color: var(--lp-bg); font: 600 var(--lp-text-xs)/1 var(--lp-font-sans); letter-spacing: 0.04em;
+    }
+    .u14__shelf h3 { font-size: var(--lp-text-xl); }
+    .u14__go {
+      grid-row: 1; grid-column: 2; display: grid; place-items: center; width: 44px; height: 44px;
+      border: 1px solid var(--lp-ink); border-radius: 50%; color: var(--lp-ink);
+      transition: background-color var(--lp-dur-ui) var(--lp-ease-ui), color var(--lp-dur-ui) var(--lp-ease-ui);
+    }
+    .u14__go:hover { background: var(--lp-ink); color: var(--lp-bg); }
+    .u14__go svg { width: 18px; height: 18px; }
+    @media (width <= 760px) {
+      .u14__row--a, .u14__row--b { grid-template-columns: minmax(0, 1fr); }
+      .u14__item { min-height: 400px; }
+      .u14__shelf { width: 84%; }
+    }
+    @media (max-width: 640px) {
+      .u14__item, .u14__card { min-height: 0; display: flex; flex-direction: column; background: var(--lp-bg); }
+      .u14__item > img, .u14__card > img { position: static; width: 100%; height: auto; aspect-ratio: 4 / 3; }
+      .u14__shelf {
+        position: static; width: 100%;
+        grid-template-columns: minmax(0, 1fr) auto; align-items: center; row-gap: 10px;
+        padding: 14px 0 8px;
+      }
+      .u14__step { position: static; grid-column: 1 / -1; padding: 0; background: transparent; }
+      .u14__shelf h3 { grid-column: 1; }
+      .u14__go { grid-row: 2; grid-column: 2; width: 44px; height: 44px; }
+    }
+
+    /* ---------- U15 business rail: a vertical Prev / Next bar beside a snap track of folder-tab cards with vertical Japanese titles ---------- */
+    .u15 h2 { margin-bottom: clamp(24px, 3vw, 40px); }
+    .u15__stage { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: clamp(16px, 2vw, 28px); align-items: stretch; }
+    .u15__nav { display: grid; grid-template-rows: 1fr 1fr; border: 1px solid var(--lp-border-strong); border-radius: var(--lp-radius-sm); }
+    .u15__btn {
+      display: grid; place-items: center; align-content: center; gap: 10px; min-height: 64px; padding: 14px 0; border: 0; background: transparent;
+      color: var(--lp-ink); font: 500 var(--lp-text-xs)/1 var(--lp-font-mono); letter-spacing: 0.12em; cursor: pointer;
+      transition: background-color var(--lp-dur-ui) var(--lp-ease-ui), color var(--lp-dur-ui) var(--lp-ease-ui);
+    }
+    .u15__btn + .u15__btn { border-top: 1px solid var(--lp-border-strong); }
+    .u15__btn:hover:not(:disabled) { background: var(--lp-ink); color: var(--lp-bg); }
+    .u15__btn:disabled { color: var(--lp-ink-muted); cursor: default; }
+    .u15__btn svg { width: 20px; height: 20px; }
+    .u15__track { min-width: 0; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+    .u15__track::-webkit-scrollbar { display: none; }
+    .u15__list { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 24px) / 2); gap: 24px; }
+    .u15__card { display: grid; justify-items: start; scroll-snap-align: start; }
+    .u15__tab {
+      position: relative; z-index: 1; margin-bottom: -1px; padding: 12px 22px 11px;
+      border: 1px solid var(--lp-border); border-bottom: 0; border-radius: var(--lp-radius-sm) var(--lp-radius-sm) 0 0;
+      background: var(--lp-surface); font: 500 var(--lp-text-xs)/1 var(--lp-font-mono); letter-spacing: 0.12em; color: var(--lp-ink-secondary);
+    }
+    .u15__body {
+      justify-self: stretch; display: grid; grid-template-columns: minmax(0, 74fr) minmax(0, 26fr);
+      border: 1px solid var(--lp-border); border-radius: 0 var(--lp-radius-sm) var(--lp-radius-sm) var(--lp-radius-sm); overflow: hidden; background: var(--lp-surface);
+    }
+    .u15__body img { width: 100%; height: 100%; min-height: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .u15__spine { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 18px; padding: 22px 10px; border-left: 1px solid var(--lp-border); }
+    .u15__spine h3 { writing-mode: vertical-rl; font-size: var(--lp-text-lg); letter-spacing: 0.14em; line-height: 1.3; }
+    .u15__go {
+      display: grid; place-items: center; width: 44px; height: 44px; flex: none; border: 1px solid var(--lp-ink); border-radius: var(--lp-radius-sm); color: var(--lp-ink);
+      transition: background-color var(--lp-dur-ui) var(--lp-ease-ui), color var(--lp-dur-ui) var(--lp-ease-ui);
+    }
+    .u15__go:hover { background: var(--lp-ink); color: var(--lp-surface); }
+    .u15__go svg { width: 18px; height: 18px; }
+    @media (width <= 760px) {
+      .u15__stage { grid-template-columns: minmax(0, 1fr); }
+      .u15__nav { order: 2; grid-template-rows: none; grid-template-columns: 1fr 1fr; }
+      .u15__btn { grid-auto-flow: column; justify-content: center; min-height: 48px; }
+      .u15__btn + .u15__btn { border-top: 0; border-left: 1px solid var(--lp-border-strong); }
+      .u15__list { grid-auto-columns: 86%; gap: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+      .u12__pause { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="cat-head">
+    <div class="container"><p class="cat-head__title">landing-humanizer パーツ 4／7　製品の見せ方と実績</p></div>
+  </header>
+
+  <main>
+    <!-- ===================== U01 ===================== -->
+    <section class="part u01" id="U01" data-part="U01">
+      <p class="part-id"><code>U01</code>番号ピンの図解</p>
+      <div class="container">
+        <h2><span class="ib">検品票1枚で、</span><span class="ib">その場で終わる</span></h2>
+        <div class="u01__tabs" role="group" aria-label="検品票の機能">
+          <button type="button" class="u01__tab" data-pin="0" aria-pressed="true"><b>1</b>温度の基準判定</button>
+          <button type="button" class="u01__tab" data-pin="1" aria-pressed="false"><b>2</b>その場で写真添付</button>
+          <button type="button" class="u01__tab" data-pin="2" aria-pressed="false"><b>3</b>押印と自動回覧</button>
+        </div>
+        <div class="u01__stage">
+          <div class="u01__device">
+            <div class="u01__screen">
+              <p class="u01__bar"><span>入荷検品 B-12便</span><span>12.14 06:40</span></p>
+              <div class="u01__form">
+                <div class="u01__zone u01__zone--wide is-on" data-zone="0">
+                  <button type="button" class="u01__pin" data-pin="0" aria-pressed="true" aria-label="1 温度の基準">1</button>
+                  <p class="u01__label">荷台の温度</p>
+                  <p class="u01__read"><b>4.2℃</b><span>基準 2〜8℃</span></p>
+                  <div class="u01__scale" aria-hidden="true"><i></i><b></b></div>
+                </div>
+                <div class="u01__zone" data-zone="1">
+                  <button type="button" class="u01__pin" data-pin="1" aria-pressed="false" aria-label="2 写真の添付">2</button>
+                  <p class="u01__label">外箱の状態</p>
+                  <div class="u01__shots">
+                    <img src="../assets/recruit-hands-prototype.png" width="1200" height="900" alt="入荷した基板ユニットの角を工具で確かめる手元" loading="lazy" decoding="async" />
+                    <span class="u01__add" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 4v12M4 10h12" /></svg></span>
+                  </div>
+                </div>
+                <div class="u01__zone" data-zone="2">
+                  <button type="button" class="u01__pin" data-pin="2" aria-pressed="false" aria-label="3 承認の印">3</button>
+                  <p class="u01__label">承認</p>
+                  <ul class="u01__seals">
+                    <li><span class="u01__seal">班長<br />佐伯</span>班長<span>07:12</span></li>
+                    <li><span class="u01__seal u01__seal--wait">倉庫長</span>倉庫長<span>回覧中</span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== U02 ===================== -->
+    <section class="part u02" id="U02" data-part="U02">
+      <p class="part-id"><code>U02</code>3ノードの流れ図</p>
+      <div class="container">
+        <h2>帳票が集計に届くまで</h2>
+        <div class="u02__arch" role="group" aria-label="現場のタブレットから Kiroku Cloud を経て基幹システムへ帳票が届く構成図">
+          <article class="u02__node">
+            <div class="u02__head"><h3>現場のタブレット</h3><span>iPad · Android</span></div>
+            <div class="u02__body">
+              <ul class="u02__rows">
+                <li><i></i>B-12便 検品<span>送信済み</span></li>
+                <li><i></i>冷凍庫 温度<span>送信済み</span></li>
+                <li><i class="is-wait"></i>B-13便 検品<span>端末に保存</span></li>
+              </ul>
+            </div>
+          </article>
+          <div class="u02__link"><span>HTTPS · 再送キュー</span><b class="u02__wire is-async" aria-hidden="true"></b><span>電波が戻ったら送信</span></div>
+          <article class="u02__node u02__node--core">
+            <div class="u02__head"><h3>Kiroku Cloud</h3><span>照合・承認</span></div>
+            <div class="u02__body">
+              <p class="u02__rule">数量の差が2個までなら自動で承認</p>
+              <p class="u02__rule">写真のない破損報告は差し戻し</p>
+              <p class="u02__ok"><span>照合済み</span><span class="tnum">1,284件</span></p>
+            </div>
+          </article>
+          <div class="u02__link"><span>CSV · REST API</span><b class="u02__wire" aria-hidden="true"></b><span>毎晩 02:00 に連携</span></div>
+          <article class="u02__node">
+            <div class="u02__head"><h3>基幹システム</h3><span>自社 ERP</span></div>
+            <div class="u02__body">
+              <ul class="u02__rows">
+                <li><i></i>在庫<span>inventory</span></li>
+                <li><i></i>請求<span>billing</span></li>
+                <li><i></i>品質記録<span>quality</span></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== U03 ===================== -->
+    <section class="part u03" id="U03" data-part="U03">
+      <p class="part-id"><code>U03</code>導入前後の同時比較と試算</p>
+      <div class="container u03__grid">
+        <div>
+          <h2>1日の検品にかかる時間</h2>
+          <div class="u03__seg" role="group" aria-label="1日の検品便数">
+            <button type="button" data-u03-runs="20" aria-pressed="true">20便</button>
+            <button type="button" data-u03-runs="50" aria-pressed="false">50便</button>
+            <button type="button" data-u03-runs="100" aria-pressed="false">100便</button>
+          </div>
+          <p class="u03__save" aria-live="polite"><span>削減</span><b class="tnum" data-u03-save>月53時間</b></p>
+        </div>
+        <div class="u03__rows">
+          <div class="u03__row"><span>導入前</span><div class="u03__track" aria-hidden="true"><i class="u03__s1" style="--w: 25%;"></i><i class="u03__s2" style="--w: 15.625%;"></i><i class="u03__s3" style="--w: 50%;"></i><i class="u03__s4" style="--w: 9.375%;"></i></div><b data-u03-min="160">2時間40分</b></div>
+          <div class="u03__row"><span>導入後</span><div class="u03__track" aria-hidden="true"><i class="u03__sa" style="--w: 9.375%;"></i></div><b data-u03-min="15">15分</b></div>
+          <ul class="u03__key">
+            <li><i class="u03__s1"></i>紙に記入<b data-u03-min="40">40分</b></li>
+            <li><i class="u03__s2"></i>事務所へ回収<b data-u03-min="25">25分</b></li>
+            <li><i class="u03__s3"></i>表計算へ入力<b data-u03-min="80">80分</b></li>
+            <li><i class="u03__s4"></i>照合<b data-u03-min="15">15分</b></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== U04 ===================== -->
+    <section class="part u04" id="U04" data-part="U04">
+      <p class="part-id"><code>U04</code>重なるカード</p>
+      <div class="container">
+        <h2>帳票ひとつで終わる三つの作業</h2>
+        <ol class="u04__deck">
+          <li class="u04__card u04__card--ink" style="--i: 0;">
+            <div class="u04__text"><h3>写真つきの検品記録</h3></div>
+            <div class="u04__proof u04__proof--shot">
+              <img src="../assets/saas-tablet-hand-closeup.png" width="1200" height="900" alt="冷蔵室でタブレットの記録を確かめる手元" loading="lazy" decoding="async" />
+              <div class="u04__status"><span>外箱の角に凹み</span><span class="u04__pill">要確認</span></div>
+            </div>
+          </li>
+          <li class="u04__card" style="--i: 1;">
+            <div class="u04__text"><h3>押印順の自動回覧</h3></div>
+            <div class="u04__proof">
+              <ol class="u04__route">
+                <li><span class="u04__stamp">班</span>班長<span>07:12 承認</span></li>
+                <li><span class="u04__stamp">課</span>課長<span>08:30 承認</span></li>
+                <li><span class="u04__stamp u04__stamp--wait">倉</span>倉庫長<span>確認待ち</span></li>
+              </ol>
+            </div>
+          </li>
+          <li class="u04__card u04__card--accent" style="--i: 2;">
+            <div class="u04__text"><h3>拠点別の夜間自動集計</h3></div>
+            <div class="u04__proof">
+              <ol class="u04__log">
+                <li><time>23:58</time><span class="u04__dot"></span>横浜 第2倉庫 412件</li>
+                <li><time>23:59</time><span class="u04__dot"></span>相模原工場 298件</li>
+                <li><time>02:00</time><span class="u04__dot u04__dot--ok"></span>基幹システムへ送信</li>
+              </ol>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== U05 ===================== -->
+    <section class="part u05" id="U05" data-part="U05">
+      <p class="part-id"><code>U05</code>1行の CLI</p>
+      <div class="container u05__grid">
+        <h2><span class="ib">帳票スキーマを</span><span class="ib">CI で事前検証</span></h2>
+        <div class="u05__term">
+          <div class="u05__cmd"><code data-cli>npx @kiroku/cli validate ./schemas</code><button type="button" class="u05__copy" data-copy>コピー</button></div>
+          <pre class="u05__out"><span class="u05__ok">✓</span> schemas/receiving-check.yaml    <span class="u05__dim">12 fields (offline: true)</span>
+<span class="u05__ok">✓</span> schemas/shipping-order.yaml      <span class="u05__dim">9 fields (approvers: 2)</span>
+<span class="u05__ng">✗</span> schemas/monthly-stock.yaml:18    <span class="u05__ng">missing required key "approver_role"</span>
+<span class="u05__dim">Validated 3 schemas in 42ms (2 passed, 1 error)</span></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== U06 ===================== -->
+    <section class="part u06" id="U06" data-part="U06">
+      <p class="part-id"><code>U06</code>人物写真の声</p>
+      <div class="container">
+        <figure class="u06__grid" style="margin: 0;">
+          <div class="u06__photo"><img src="../assets/recruit-rooftop-portrait.png" width="900" height="1200" alt="晴れたオフィスのテラスに立つ情報システム課の担当者" loading="lazy" decoding="async" /></div>
+          <div>
+            <blockquote><p>検品票を探して倉庫を歩き回る時間が、朝の仕事から消えました</p></blockquote>
+            <figcaption class="u06__who"><svg data-brand-logo viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><rect x="4" y="11" width="36" height="22" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M4 22h36M22 11v22" stroke="currentColor" stroke-width="2.5"/></svg><span><span class="u06__org">鳴海物流株式会社　情報システム課</span><span class="u06__name">村瀬 亮</span></span></figcaption>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================== U07 ===================== -->
+    <section class="part u07" id="U07" data-part="U07">
+      <p class="part-id"><code>U07</code>社章つきロゴウォール</p>
+      <div class="container">
+        <h2>使っている現場</h2>
+        <ul class="u07__wall">
+          <li class="u07__item"><svg data-brand-logo viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><rect x="5" y="9" width="30" height="22" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M5 20h30" stroke="currentColor" stroke-width="2.5"/></svg>鳴海物流</li>
+          <li class="u07__item"><svg data-brand-logo viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="14" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="20" cy="20" r="5" fill="currentColor"/></svg>汐見台精機</li>
+          <li class="u07__item"><svg data-brand-logo viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><path d="M20 5 35 32H5Z" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>青葉ロボティクス</li>
+          <li class="u07__item"><svg data-brand-logo viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><path d="M8 32V8l12 12L32 8v24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>千田ヶ丘電装</li>
+          <li class="u07__item"><svg data-brand-logo viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><path d="M5 26c5-7 10-7 15 0s10 7 15 0M5 15c5-7 10-7 15 0s10 7 15 0" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>くろしお計画研究所</li>
+          <li class="u07__item"><svg data-brand-logo viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><rect x="7" y="7" width="12" height="12" fill="currentColor"/><rect x="21" y="21" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>奏オートメーション</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== U08 ===================== -->
+    <section class="part u08" id="U08" data-part="U08">
+      <p class="part-id"><code>U08</code>1行セルの比較表</p>
+      <div class="container">
+        <h2>紙と表計算との違い</h2>
+        <div class="u08__scroll">
+          <table data-comparison>
+            <thead>
+              <tr><th scope="col">項目</th><th scope="col" class="is-ours">Kiroku Cloud</th><th scope="col">紙の帳票</th><th scope="col">表計算ソフト</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">写真の添付</th><td class="is-ours">●</td><td>ー</td><td>別ファイル</td></tr>
+              <tr><th scope="row">承認の記録</th><td class="is-ours">●</td><td>押印</td><td>ー</td></tr>
+              <tr><th scope="row">電波のない場所での入力</th><td class="is-ours">●</td><td>●</td><td>ー</td></tr>
+              <tr><th scope="row">帳票の作り替え</th><td class="is-ours">画面で編集</td><td>印刷し直し</td><td>●</td></tr>
+              <tr><th scope="row">使い始めるまで</th><td class="is-ours">2週間</td><td>すぐ</td><td>半日</td></tr>
+              <tr><th scope="row">費用</th><td class="is-ours tnum">1人 月980円</td><td>印刷代</td><td>ライセンス代</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== U09 ===================== -->
+    <section class="part u09" id="U09" data-part="U09">
+      <p class="part-id"><code>U09</code>圏外から本社へ同期する実機タブレット</p>
+      <div class="container u09__grid">
+        <div>
+          <h2><span class="ib">冷凍庫から出たら、</span><span class="ib">本社にも同じ記録が。</span></h2>
+          <button type="button" class="u09__switch" role="switch" aria-checked="false" data-u09-signal><span class="u09__knob" aria-hidden="true"></span><span data-u09-signal-label>圏外</span></button>
+          <div class="u09__office" role="region" aria-label="本社の画面">
+            <p class="u09__office-head">本社の画面　A 棟</p>
+            <ol class="u09__feed" data-u09-feed aria-live="polite"><li class="u09__empty">記録を待っています</li></ol>
+          </div>
+        </div>
+        <form class="u09__device" aria-label="現場のタブレット" data-u09-form>
+          <div class="u09__screen" data-ui-preview>
+            <div class="u09__bar"><strong>始業点検</strong><span>A 棟　冷凍庫</span></div>
+            <label>庫内温度（℃）<input type="number" name="temp" step="0.1" value="-22.5" required /></label>
+            <label>扉の開閉<select name="door"><option>正常</option><option>要確認</option></select></label>
+            <button type="submit" class="u09__record">記録する</button>
+            <p class="u09__state" data-u09-state><span class="u09__dot" aria-hidden="true"></span><span data-u09-state-text aria-live="polite">未送信の記録はありません</span></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===================== U10 ===================== -->
+    <section class="part u10" id="U10" data-part="U10">
+      <p class="part-id"><code>U10</code>仕様変更の影響を試す契約差分</p>
+      <div class="container u10__grid">
+        <h2><span class="ib">項目を1つ外すと、</span><span class="ib">どこが止まるか。</span></h2>
+        <div class="u10__panel" data-ui-preview>
+          <div class="u10__head"><span>GET /orders/{id}　公開前の検査</span><output class="u10__verdict" data-u10-verdict aria-live="polite">検査通過</output></div>
+          <div class="u10__schema" role="group" aria-label="レスポンスの項目">
+            <div class="u10__line"><code>{</code></div>
+            <div class="u10__line"><code>  "order_id": "118",</code></div>
+            <div class="u10__line u10__line--field" data-u10-line="status"><code>  "status": "shipped",</code><button type="button" class="u10__toggle" data-u10-field="status" aria-pressed="false" aria-label="status を除外して試す">除外して試す</button></div>
+            <div class="u10__line u10__line--field" data-u10-line="shipped_at"><code>  "shipped_at": "2027-06-12T09:40",</code><button type="button" class="u10__toggle" data-u10-field="shipped_at" aria-pressed="false" aria-label="shipped_at を除外して試す">除外して試す</button></div>
+            <div class="u10__line u10__line--field" data-u10-line="items"><code>  "items": [3]</code><button type="button" class="u10__toggle" data-u10-field="items" aria-pressed="false" aria-label="items を除外して試す">除外して試す</button></div>
+            <div class="u10__line"><code>}</code></div>
+          </div>
+          <ul class="u10__consumers">
+            <li data-u10-needs="status shipped_at"><span class="u10__svc">倉庫アプリ</span><code>status shipped_at</code><span class="u10__res">通過</span></li>
+            <li data-u10-needs="items"><span class="u10__svc">請求バッチ</span><code>items</code><span class="u10__res">通過</span></li>
+            <li data-u10-needs="status"><span class="u10__svc">顧客ポータル</span><code>status</code><span class="u10__res">通過</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== U11 ===================== -->
+    <section class="part u11" id="U11" data-part="U11">
+      <p class="part-id"><code>U11</code>面積差で主従を見せる Bento</p>
+      <div class="container">
+        <h2><span class="ib">いちばん効いたのは、</span><span class="ib">温度の記録</span></h2>
+        <div class="u11__grid">
+          <article class="u11__tile u11__tile--lead">
+            <div>
+              <h3><span class="ib">温度が外れたら、</span><span class="ib">3分で現場へ戻る</span></h3>
+              <p class="u11__fact">冷凍庫12台の夜間の逸脱41件を、すべて当日中に是正</p>
+            </div>
+            <svg class="u11__chart" viewBox="0 0 480 200" data-diagram role="img" aria-label="夜間の庫内温度。2時台に一度だけ基準を外れ、3分後に基準内へ戻った">
+              <rect class="u11__band" x="0" y="60" width="480" height="80" rx="6" />
+              <polyline class="u11__line" points="0,110 60,104 120,112 170,98 205,30 232,96 290,106 350,100 410,108 480,102" />
+              <circle class="u11__out" cx="205" cy="30" r="9" />
+              <path class="u11__fix" d="M205 42 V 96 H 232" />
+              <text class="u11__axis" x="0" y="190">22:00</text>
+              <text class="u11__axis" x="186" y="190">02:14</text>
+              <text class="u11__axis" x="430" y="190">06:00</text>
+            </svg>
+          </article>
+          <article class="u11__tile u11__tile--photo">
+            <img src="../assets/kiroku.jpg" width="1122" height="1402" alt="冷蔵倉庫でタブレットに点検結果を入力する作業者" loading="lazy" decoding="async" />
+            <h3 class="u11__plate">冷蔵倉庫の通路で、その場で入力</h3>
+          </article>
+          <article class="u11__tile u11__tile--small"><p class="u11__num">写真の添付<b>2タップ</b></p></article>
+          <article class="u11__tile u11__tile--small"><p class="u11__num">承認が揃うまで<b>40分</b></p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== U12 ===================== -->
+    <section class="part u12" id="U12" data-part="U12">
+      <p class="part-id"><code>U12</code>主張と動く実物窓</p>
+      <div class="container u12__grid">
+        <div>
+          <h2><span class="ib">照合の手順を、</span><span class="ib">そのまま見せる</span></h2>
+          <ul class="u12__points">
+            <li><b>01</b>便ごとに温度・数量・写真を照合</li>
+            <li><b>02</b>外れた項目だけを担当者へ差し戻し</li>
+            <li><b>03</b>承認が揃った記録だけを基幹へ送信</li>
+          </ul>
+        </div>
+        <div class="u12__window" data-ui-preview>
+          <div class="u12__head">
+            <span>照合ログ　B-14便</span>
+            <output class="u12__state" data-u12-state aria-live="polite">照合中</output>
+            <button type="button" class="u12__pause" aria-label="ログの再生を一時停止" aria-pressed="false" data-u12-toggle>
+              <svg class="is-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.4" height="12" rx="1" /><rect x="9.6" y="2" width="3.4" height="12" rx="1" /></svg>
+              <svg class="is-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.4v11.2L13.4 8z" /></svg>
+            </button>
+          </div>
+          <ol class="u12__log" data-u12-log>
+            <li><time>06:41:02</time><span>受信　検品票 12件</span><span class="u12__res">OK</span></li>
+            <li><time>06:41:03</time><span>荷台温度 4.2℃（基準 2〜8℃）</span><span class="u12__res">OK</span></li>
+            <li><time>06:41:03</time><span>数量 箱番号 0412 で差 3個</span><span class="u12__res u12__res--back">差し戻し</span></li>
+            <li><time>06:44:18</time><span>班長が再検品　差 0個</span><span class="u12__res">OK</span></li>
+            <li><time>06:52:40</time><span>写真 12件と破損報告を照合</span><span class="u12__res">OK</span></li>
+            <li><time>07:12:05</time><span>班長と倉庫長の承認</span><span class="u12__res">OK</span></li>
+            <li><time>07:12:06</time><span>基幹システムへ送信</span><span class="u12__res">送信済み</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== U13 ===================== -->
+    <section class="part u13" id="U13" data-part="U13">
+      <p class="part-id"><code>U13</code>長さと面積で見せる導入前後</p>
+      <div class="container">
+        <h2><span class="ib">同じ3拠点、</span><span class="ib">同じ帳票で比べると</span></h2>
+        <div class="u13__cases">
+          <div class="u13__case">
+            <div><h3>帳票の作り替え</h3><p class="u13__fact">12種の帳票を画面で直し、印刷と配布を待たなくなった</p></div>
+            <div class="u13__bars">
+              <p class="u13__bar"><small>導入前</small><i style="--w: 100%;"></i><b>6か月</b></p>
+              <p class="u13__bar u13__bar--after"><small>導入後</small><i style="--w: 50%;"></i><b>3か月</b></p>
+            </div>
+          </div>
+          <div class="u13__case">
+            <div><h3>月末の照合担当</h3><p class="u13__fact">表計算への転記がなくなり、照合は差分の確認だけになった</p></div>
+            <div class="u13__bars">
+              <p class="u13__bar"><small>導入前</small><span class="u13__dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><b>6名</b></p>
+              <p class="u13__bar u13__bar--after"><small>導入後</small><span class="u13__dots" aria-hidden="true"><i></i><i></i></span><b>2名</b></p>
+            </div>
+          </div>
+          <div class="u13__case">
+            <div><h3>監査前の書類集め</h3><p class="u13__fact">拠点別の記録を夜間に集計し、当日に出力するだけになった</p></div>
+            <div class="u13__bars">
+              <p class="u13__bar"><small>導入前</small><i style="--w: 100%;"></i><b>10日</b></p>
+              <p class="u13__bar u13__bar--after"><small>導入後</small><i style="--w: 20%;"></i><b>2日</b></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ===================== U14 ===================== -->
+    <section class="part u14" id="U14" data-part="U14">
+      <p class="part-id"><code>U14</code>L字切り欠きの作品集 Bento</p>
+      <div class="container">
+        <h2>Works</h2>
+        <div class="u14__row u14__row--a">
+          <article class="u14__item">
+            <img src="../assets/prototype.jpg" width="1248" height="832" alt="ヒノキの構造模型の横に置いた、削り出しのアルミ製光学モジュール" loading="lazy" decoding="async" />
+            <div class="u14__shelf">
+              <span class="u14__step"><span class="u14__pill">光学制御</span></span>
+              <h3>検査ラインの光学モジュール</h3>
+              <a class="u14__go" href="#U14" aria-label="検査ラインの光学モジュールの詳細"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            </div>
+          </article>
+          <article class="u14__item">
+            <img src="../assets/observatory.jpg" width="1344" height="756" alt="夕暮れの水盤に映る、玄武岩とガラスの研究棟" loading="lazy" decoding="async" />
+            <div class="u14__shelf">
+              <span class="u14__step"><span class="u14__pill">研究施設</span></span>
+              <h3>観測棟の環境制御</h3>
+              <a class="u14__go" href="#U14" aria-label="観測棟の環境制御の詳細"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            </div>
+          </article>
+        </div>
+        <div class="u14__row u14__row--b">
+          <article class="u14__item">
+            <img src="../assets/monograph.jpg" width="1248" height="832" alt="朝の光が差す石の台で開いた、建築の作品集" loading="lazy" decoding="async" />
+            <div class="u14__shelf">
+              <span class="u14__step"><span class="u14__pill">出版</span></span>
+              <h3>制御設計の技術書</h3>
+              <a class="u14__go" href="#U14" aria-label="制御設計の技術書の詳細"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            </div>
+          </article>
+          <article class="u14__item">
+            <img src="../assets/lab.jpg" width="1536" height="1024" alt="日の差す実験室で、試作の試験台を囲んで話す技術者たち" loading="lazy" decoding="async" />
+            <div class="u14__shelf">
+              <span class="u14__step"><span class="u14__pill">実験設備</span></span>
+              <h3>材料試験室の計測系</h3>
+              <a class="u14__go" href="#U14" aria-label="材料試験室の計測系の詳細"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== U15 ===================== -->
+    <section class="part u15" id="U15" data-part="U15">
+      <p class="part-id"><code>U15</code>フォルダ耳と縦書き題目の事業レール</p>
+      <div class="container">
+        <h2>Business</h2>
+        <div class="u15__stage">
+          <div class="u15__nav" role="group" aria-label="事業カードの送り">
+            <button type="button" class="u15__btn" data-u15-prev aria-controls="u15-track" aria-label="前の事業"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg><span>Prev</span></button>
+            <button type="button" class="u15__btn" data-u15-next aria-controls="u15-track" aria-label="次の事業"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span>Next</span></button>
+          </div>
+          <div class="u15__track" id="u15-track" role="region" aria-label="事業の一覧" tabindex="0" data-u15-track>
+            <ul class="u15__list">
+            <li class="u15__card">
+              <span class="u15__tab">Business 01</span>
+              <div class="u15__body">
+                <img src="../assets/prototype.jpg" width="1248" height="832" alt="ヒノキの構造模型の横に置いた、削り出しのアルミ製光学モジュール" loading="lazy" decoding="async" />
+                <div class="u15__spine">
+                  <h3>光学検査の設計</h3>
+                  <a class="u15__go" href="#U15" aria-label="光学検査の設計を見る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+                </div>
+              </div>
+            </li>
+            <li class="u15__card">
+              <span class="u15__tab">Business 02</span>
+              <div class="u15__body">
+                <img src="../assets/lab.jpg" width="1536" height="1024" alt="日の差す実験室で、試作の試験台を囲んで話す技術者たち" loading="lazy" decoding="async" />
+                <div class="u15__spine">
+                  <h3>研究設備の計測</h3>
+                  <a class="u15__go" href="#U15" aria-label="研究設備の計測を見る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+                </div>
+              </div>
+            </li>
+            <li class="u15__card">
+              <span class="u15__tab">Business 03</span>
+              <div class="u15__body">
+                <img src="../assets/hardware.jpg" width="1122" height="1402" alt="ロボットの車台で、駆動輪のボルトと配線を調整する手元" loading="lazy" decoding="async" />
+                <div class="u15__spine">
+                  <h3>搬送機の制御</h3>
+                  <a class="u15__go" href="#U15" aria-label="搬送機の制御を見る"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+                </div>
+              </div>
+            </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // U01: a pin on the tablet or a tab above it selects the same zone
+    (() => {
+      const btns = [...document.querySelectorAll('.u01 [data-pin]')];
+      const zones = [...document.querySelectorAll('.u01 [data-zone]')];
+      btns.forEach((b) => b.addEventListener('click', () => {
+        const i = b.dataset.pin;
+        btns.forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.pin === i)));
+        zones.forEach((z) => z.classList.toggle('is-on', z.dataset.zone === i));
+      }));
+    })();
+
+    // U03: the daily delivery count scales every time and the monthly saving (22 working days)
+    (() => {
+      const root = document.querySelector('.u03');
+      if (!root) return;
+      const buttons = [...root.querySelectorAll('[data-u03-runs]')];
+      const save = root.querySelector('[data-u03-save]');
+      const fmt = (min) => {
+        const m = Math.round(min);
+        const h = Math.floor(m / 60);
+        return h ? `${h}時間${m % 60 ? `${m % 60}分` : ''}` : `${m}分`;
+      };
+      const update = (runs) => {
+        const k = runs / 20;
+        root.querySelectorAll('[data-u03-min]').forEach((el) => { el.textContent = fmt(Number(el.dataset.u03Min) * k); });
+        save.textContent = `月${Math.floor(((160 - 15) * k * 22) / 60)}時間`;
+      };
+      buttons.forEach((b) => b.addEventListener('click', () => {
+        buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        update(Number(b.dataset.u03Runs));
+      }));
+    })();
+
+    // U05: copy the command and confirm in place for two seconds
+    (() => {
+      const button = document.querySelector('[data-copy]');
+      const cmd = document.querySelector('[data-cli]').textContent;
+      button.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(cmd); button.textContent = 'コピーしました'; }
+        catch (_) { button.textContent = '選択してコピー'; }
+        setTimeout(() => { button.textContent = 'コピー'; }, 2000);
+      });
+    })();
+
+    // U09: records made offline wait on the tablet and reach the HQ screen when the signal returns
+    (() => {
+      const root = document.querySelector('.u09');
+      if (!root) return;
+      const signal = root.querySelector('[data-u09-signal]');
+      const signalLabel = root.querySelector('[data-u09-signal-label]');
+      const form = root.querySelector('[data-u09-form]');
+      const feed = root.querySelector('[data-u09-feed]');
+      const state = root.querySelector('[data-u09-state]');
+      const stateText = root.querySelector('[data-u09-state-text]');
+      const queue = [];
+      let minutes = 8 * 60 + 30;
+      const online = () => signal.getAttribute('aria-checked') === 'true';
+      const setState = (kind, text) => { state.dataset.state = kind; stateText.textContent = text; };
+      const flush = () => {
+        if (!online() || !queue.length) return;
+        feed.querySelector('.u09__empty')?.remove();
+        queue.splice(0).forEach((row) => {
+          const li = document.createElement('li');
+          li.textContent = row;
+          feed.prepend(li);
+        });
+        setState('sent', '本社に共有済み');
+      };
+      signal.addEventListener('click', () => {
+        const on = !online();
+        signal.setAttribute('aria-checked', String(on));
+        signalLabel.textContent = on ? '電波あり' : '圏外';
+        flush();
+      });
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const time = `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
+        minutes += 1;
+        const temp = Number(form.elements.temp.value).toFixed(1).replace('-', '−');
+        queue.push(`${time}　始業点検　${temp} ℃・扉 ${form.elements.door.value}`);
+        if (online()) flush();
+        else setState('saved', `端末に保存しました（${queue.length}件）`);
+      });
+    })();
+
+    // U10: excluding a response field strikes its line and marks the services that read it
+    (() => {
+      const root = document.querySelector('.u10');
+      if (!root) return;
+      const toggles = [...root.querySelectorAll('[data-u10-field]')];
+      const verdict = root.querySelector('[data-u10-verdict]');
+      const update = () => {
+        const removed = toggles.filter((t) => t.getAttribute('aria-pressed') === 'true').map((t) => t.dataset.u10Field);
+        root.querySelectorAll('[data-u10-line]').forEach((line) => line.classList.toggle('is-del', removed.includes(line.dataset.u10Line)));
+        let broken = 0;
+        root.querySelectorAll('[data-u10-needs]').forEach((li) => {
+          const miss = li.dataset.u10Needs.split(' ').filter((f) => removed.includes(f));
+          li.classList.toggle('is-broken', miss.length > 0);
+          li.querySelector('.u10__res').textContent = miss.length ? `${miss[0]} が無い` : '通過';
+          if (miss.length) broken += 1;
+        });
+        verdict.dataset.state = broken ? 'blocked' : 'ok';
+        verdict.textContent = broken ? `公開前に検知　${broken}サービス` : '検査通過';
+      };
+      toggles.forEach((t) => t.addEventListener('click', () => {
+        const on = t.getAttribute('aria-pressed') !== 'true';
+        t.setAttribute('aria-pressed', String(on));
+        t.textContent = on ? '戻す' : '除外して試す';
+        t.setAttribute('aria-label', `${t.dataset.u10Field} を${on ? '戻す' : '除外して試す'}`);
+        update();
+      }));
+    })();
+
+    // U12: the log steps through one check at a time and starts over; the button pauses it, and reduced motion shows every line at rest
+    (() => {
+      const root = document.querySelector('.u12');
+      if (!root) return;
+      const rows = [...root.querySelectorAll('[data-u12-log] li')];
+      const state = root.querySelector('[data-u12-state]');
+      const toggle = root.querySelector('[data-u12-toggle]');
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+      let step = 0;
+      let timer = 0;
+      const paint = (n) => {
+        rows.forEach((li, i) => { li.classList.toggle('is-done', i < n); li.classList.toggle('is-now', i === n); });
+        const done = n >= rows.length;
+        state.dataset.state = done ? 'ok' : 'run';
+        state.textContent = done ? '送信まで完了' : '照合中';
+      };
+      const tick = () => {
+        step = step > rows.length ? 0 : step + 1;
+        paint(step);
+        timer = setTimeout(tick, step >= rows.length ? 3200 : 1400);
+      };
+      const stop = () => { clearTimeout(timer); timer = 0; };
+      const start = () => { stop(); if (!root.classList.contains('is-paused') && !(reduce && reduce.matches)) timer = setTimeout(tick, 1400); };
+      toggle.addEventListener('click', () => {
+        const paused = root.classList.toggle('is-paused');
+        toggle.setAttribute('aria-pressed', String(paused));
+        toggle.setAttribute('aria-label', paused ? 'ログの再生を再開' : 'ログの再生を一時停止');
+        if (paused) stop(); else start();
+      });
+      const settle = () => { if (reduce && reduce.matches) { stop(); paint(rows.length); } else { paint(step); start(); } };
+      if (reduce && reduce.addEventListener) reduce.addEventListener('change', settle);
+      settle();
+    })();
+    // U15: Prev and Next scroll the snap track by one card; each button is disabled at its end, and reduced motion jumps instead of gliding
+    (() => {
+      const root = document.querySelector('.u15');
+      if (!root) return;
+      const track = root.querySelector('[data-u15-track]');
+      const list = track.querySelector('.u15__list');
+      const prev = root.querySelector('[data-u15-prev]');
+      const next = root.querySelector('[data-u15-next]');
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+      const step = () => {
+        const card = list.querySelector('.u15__card');
+        return card ? card.getBoundingClientRect().width + (parseFloat(getComputedStyle(list).columnGap) || 0) : track.clientWidth;
+      };
+      const sync = () => {
+        prev.disabled = track.scrollLeft <= 2;
+        next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
+      };
+      const go = (dir) => track.scrollBy({ left: dir * step(), behavior: reduce && reduce.matches ? 'auto' : 'smooth' });
+      prev.addEventListener('click', () => go(-1));
+      next.addEventListener('click', () => go(1));
+      track.addEventListener('scroll', sync, { passive: true });
+      window.addEventListener('resize', sync);
+      sync();
+    })();
+  </script>
+</body>
+</html>

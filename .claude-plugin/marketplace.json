@@ -1,0 +1,12 @@
+{
+  "name": "anyoneanderson-landing-humanizer",
+  "description": "Japanese and English landing page & brand site skill with 5-axis hashtag taxonomy, measured token sets, art-directed photo/video recipes, interactive blocks, and a static anti-slop checker",
+  "owner": { "name": "T. Anderson" },
+  "plugins": [
+    {
+      "name": "landing-humanizer",
+      "source": "./",
+      "description": "Build human-crafted landing pages and brand sites without AI slop"
+    }
+  ]
+}

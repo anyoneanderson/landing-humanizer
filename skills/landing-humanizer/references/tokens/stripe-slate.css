@@ -1,0 +1,88 @@
+/*
+ * stripe-slate — Cool slate light with an indigo accent for payments and platforms
+ * Measured from Stripe Japan (#061B31 ink, #F8FAFD alternate ground).
+ * Values the measurement did not cover follow the jp-saas-crisp baseline or are derived
+ * from this set's own ink and accent (scrim, glass, hairline, focus ring).
+ * To apply: replace everything from TOKENS:BEGIN through TOKENS:END in a page with the block below.
+ */
+/* TOKENS:BEGIN stripe-slate */
+:root {
+  /* Typefaces */
+  --lp-font-display: "Inter", "Noto Sans JP", sans-serif;
+  --lp-font-sans: "Inter", "Noto Sans JP", sans-serif;
+  --lp-font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Type scale */
+  --lp-text-xs: 12px;
+  --lp-text-sm: 14px;
+  --lp-text-base: 16px;
+  --lp-text-lg: 18px;
+  --lp-text-xl: 22px;
+  --lp-text-2xl: clamp(24px, 2.6vw, 32px);
+  --lp-text-3xl: clamp(30px, 3.8vw, 44px);
+  --lp-text-hero: clamp(36px, 4.5vw, 52px);
+
+  /* Leading, tracking and display weight */
+  --lp-leading-display: 1.18;
+  --lp-leading-heading: 1.32;
+  --lp-leading-body: 1.82;
+  --lp-tracking-display: -0.02em;
+  --lp-tracking-body: 0.02em;
+  --lp-weight-display: 600;
+
+  /* Surfaces */
+  --lp-bg: #FFFFFF;
+  --lp-bg-alt: #F8FAFD;
+  --lp-surface: #FFFFFF;
+  --lp-surface-elevated: #F1F5F9;
+  --lp-hero-scrim: linear-gradient(90deg, rgb(6 27 49 / 0.82) 0%, rgb(6 27 49 / 0.42) 55%, rgb(6 27 49 / 0.12) 100%);
+  --lp-glass-bg: rgb(255 255 255 / 0.86);
+
+  /* Ink */
+  --lp-ink: #061B31;
+  --lp-ink-secondary: #425466;
+  --lp-ink-muted: #64748D;
+  --lp-ink-on-accent: #FFFFFF;
+  --lp-ink-on-media: #F8FAFD;
+
+  /* Lines */
+  --lp-border: #E3E8EE;
+  --lp-border-strong: #CBD5E1;
+  --lp-hairline: rgb(6 27 49 / 0.08);
+
+  /* Brand knobs (override these first for a client brand) */
+  --brand-accent: #4F46E5;
+  --brand-accent-hover: #4338CA;
+  --brand-accent-subtle: #EEF2FF;
+  --brand-secondary: #0A2540;
+
+  /* States, badges and focus */
+  --lp-ok: #15803D;
+  --lp-ok-subtle: #DCFCE7;
+  --lp-warn: #B45309;
+  --lp-warn-subtle: #FEF3C7;
+  --lp-badge-bg: #EEF2FF;
+  --lp-focus-ring: rgb(79 70 229 / 0.28);
+
+  /* Layout */
+  --lp-container: 1200px;
+  --lp-section-py: clamp(72px, 8vw, 112px);
+  --lp-grid-gap: clamp(20px, 2.4vw, 32px);
+
+  /* Corners */
+  --lp-radius-sm: 4px;
+  --lp-radius-md: 8px;
+  --lp-radius-lg: 14px;
+  --lp-radius-pill: 9999px;
+
+  /* Depth */
+  --lp-shadow-sm: 0 1px 3px rgb(6 27 49 / 0.06);
+  --lp-shadow-elevated: 0 16px 40px rgb(6 27 49 / 0.08);
+
+  /* Motion */
+  --lp-ease-ui: cubic-bezier(0.33, 1, 0.68, 1);
+  --lp-ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  --lp-dur-ui: 220ms;
+  --lp-dur-reveal: 560ms;
+}
+/* TOKENS:END */

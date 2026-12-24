@@ -1,0 +1,1256 @@
+<!doctype html>
+<html lang="__LANG__" data-rev="__REV__" data-status="__STATUS__" data-stage="__STAGE__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="generator" content="landing-humanizer build-brief-review.mjs">
+<title>__TITLE__</title>
+<style>
+:root {
+  --paper: #eceef1;
+  --surface: #ffffff;
+  --surface-alt: #f5f6f8;
+  --ink: #1c2220;
+  --ink-2: #39413c;
+  --muted: #59615c;
+  --line: #d5d9e0;
+  --line-strong: #b2b8c4;
+  --accent: #1f5546;
+  --accent-2: #2d6f5d;
+  --accent-ink: #ffffff;
+  --accent-soft: #e3eee8;
+  --before: #6d5b4b;
+  --before-soft: #f1ebe3;
+  --pen: #a3271a;
+  --pen-soft: #fbeae6;
+  --focus: #c46a12;
+  --k-confirmed: #1b5e44; --k-confirmed-bg: #e1efe6;
+  --k-proposed: #24478a; --k-proposed-bg: #e5ebf6;
+  --k-synthetic: #6b4700; --k-synthetic-bg: #f5e9cf;
+  --k-open: #9a2416; --k-open-bg: #f8e1dc;
+  --k-none: #4a4a47; --k-none-bg: #ebe8e1;
+  --radius: 12px;
+  --serif: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", "Source Han Serif JP", serif;
+  --sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", "Yu Gothic", system-ui, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.75 var(--sans); letter-spacing: 0.01em; overflow-wrap: anywhere; }
+h1, h2, h3, h4, p, dl, dd, ol, ul, figure { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+button, textarea, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; touch-action: manipulation; }
+a { color: var(--accent); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.skip { position: absolute; left: 12px; top: -60px; background: var(--ink); color: #fff; padding: 8px 14px; border-radius: 6px; z-index: 30; }
+.skip:focus { top: 12px; }
+.wrap { width: min(1240px, 100% - 32px); margin-inline: auto; }
+.icon { width: 18px; height: 18px; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.small { font-size: 13px; color: var(--muted); }
+.empty { color: var(--muted); }
+
+/* Masthead */
+.masthead { background: var(--surface); border-bottom: 1px solid var(--line); }
+.masthead__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding-top: 20px; }
+.doc-kind { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: 0.04em; }
+.status { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; padding: 4px 12px; border-radius: 999px; border: 1px solid currentColor; }
+.status[data-state="pending_review"] { color: var(--k-open); background: var(--k-open-bg); }
+.status[data-state="approved"] { color: var(--k-confirmed); background: var(--k-confirmed-bg); }
+.masthead h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(22px, 2.4vw, 34px); line-height: 1.45; margin-top: 12px; text-wrap: balance; word-break: auto-phrase; }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 12px 0 18px; font-size: 13px; color: var(--muted); }
+.meta div { display: flex; gap: 6px; min-width: 0; }
+.meta dt { font-weight: 700; white-space: nowrap; }
+.mono { font-family: var(--mono); font-size: 0.92em; }
+.alert { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--k-open); background: var(--k-open-bg); color: var(--k-open); border-radius: 8px; padding: 10px 14px; font-size: 14px; margin-bottom: 16px; }
+.alert--ok { border-color: var(--k-confirmed); background: var(--k-confirmed-bg); color: var(--k-confirmed); }
+
+/* Stepper */
+.stepbar { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--paper) 94%, transparent); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+.stepper { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; counter-reset: st; }
+.step { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; align-items: center; padding: 12px 10px 11px; text-align: left; border-bottom: 3px solid transparent; color: var(--muted); min-width: 0; }
+.step + .step::before { content: ""; position: absolute; left: -6px; top: 50%; width: 12px; height: 12px; border-top: 1.5px solid var(--line-strong); border-right: 1.5px solid var(--line-strong); transform: translateY(-50%) rotate(45deg); }
+.step__n { grid-row: span 2; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid var(--line-strong); font-family: var(--mono); font-weight: 700; font-size: 13px; background: var(--surface); }
+.step__name { font-weight: 700; font-size: 14px; line-height: 1.35; color: var(--ink-2); }
+.step__state { font-size: 12px; line-height: 1.3; }
+.step:hover .step__name { color: var(--ink); }
+.step[aria-selected="true"] { border-bottom-color: var(--accent); }
+.step[aria-selected="true"] .step__name { color: var(--accent); }
+.step[data-state="done"] .step__n { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.step[data-state="current"] .step__n { background: var(--accent); border-color: var(--accent); color: #fff; }
+.step[data-state="current"] .step__state { color: var(--accent); font-weight: 700; }
+.step[data-state="locked"] .step__n { border-style: dashed; color: var(--line-strong); }
+.step[data-state="locked"] .step__name { color: var(--muted); }
+
+.reviewbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 14px 0; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 8px 16px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); font-weight: 700; font-size: 14px; line-height: 1.4; text-align: left; transition: background-color 180ms ease, border-color 180ms ease; }
+.btn:hover { background: var(--surface-alt); border-color: var(--ink-2); }
+.btn--pen { color: var(--pen); border-color: var(--pen); }
+.btn--pen:hover { background: var(--pen-soft); border-color: var(--pen); }
+.btn--approve { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn--approve:hover { background: #163f34; border-color: #163f34; }
+.btn[disabled] { opacity: 0.45; cursor: default; }
+.count { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--pen); color: #fff; font-size: 12px; font-weight: 700; }
+.count[data-zero="true"] { background: var(--k-none-bg); color: var(--k-none); }
+
+main { padding: 24px 0 56px; }
+[role="tabpanel"] { display: grid; gap: 20px; }
+.view-title { font-family: var(--serif); font-size: clamp(20px, 2vw, 26px); font-weight: 600; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.view-title small { font-family: var(--sans); font-size: 13px; color: var(--muted); font-weight: 400; }
+
+/* Blocks */
+.block { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(16px, 2.2vw, 28px); display: grid; gap: 16px; min-width: 0; align-content: start; }
+.block__head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 16px; }
+.block__title { font-family: var(--serif); font-weight: 600; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.5; text-wrap: balance; word-break: auto-phrase; }
+.block__sub { color: var(--muted); font-size: 13px; margin-top: 2px; }
+.note-btn { display: inline-flex; align-items: center; gap: 6px; color: var(--pen); font-weight: 700; font-size: 13px; padding: 6px 10px; border-radius: 8px; border: 1px dashed var(--pen); background: var(--surface); white-space: nowrap; }
+.note-btn:hover { background: var(--pen-soft); }
+.note { border-left: 3px solid var(--pen); background: var(--pen-soft); padding: 10px 14px; border-radius: 0 8px 8px 0; display: grid; gap: 4px; }
+.note__label { color: var(--pen); font-size: 12px; font-weight: 700; }
+.note__text { white-space: pre-wrap; }
+.prev { border: 1px solid var(--line); border-radius: 8px; background: var(--surface-alt); }
+.prev summary { cursor: pointer; padding: 8px 12px; font-size: 13px; font-weight: 700; color: var(--ink-2); }
+.prev ul { padding: 0 12px 12px; display: grid; gap: 8px; }
+.prev li { white-space: pre-wrap; font-size: 14px; border-left: 3px solid var(--line-strong); padding-left: 10px; }
+.raw-ref { font-size: 13px; color: var(--muted); }
+.raw-ref summary { cursor: pointer; font-weight: 700; width: fit-content; }
+.raw-ref p { white-space: pre-line; margin-top: 6px; padding: 8px 12px; background: var(--surface-alt); border-radius: 6px; color: var(--ink-2); }
+.chip { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; line-height: 1.5; padding: 1px 9px; border-radius: 999px; white-space: nowrap; vertical-align: 1px; }
+.chip--confirmed { color: var(--k-confirmed); background: var(--k-confirmed-bg); }
+.chip--proposed { color: var(--k-proposed); background: var(--k-proposed-bg); }
+.chip--synthetic { color: var(--k-synthetic); background: var(--k-synthetic-bg); }
+.chip--open { color: var(--k-open); background: var(--k-open-bg); }
+.chip--none, .chip--plain { color: var(--ink-2); background: var(--k-none-bg); }
+.chip--must { color: var(--accent); background: var(--accent-soft); white-space: normal; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* 01 plan */
+.pitch { background: var(--accent); color: #fff; border-radius: var(--radius); padding: clamp(20px, 3vw, 36px); display: grid; gap: 10px; }
+.pitch__label { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; opacity: 0.8; }
+.pitch__text { font-family: var(--serif); font-size: clamp(19px, 2.2vw, 28px); line-height: 1.6; font-weight: 600; text-wrap: balance; word-break: auto-phrase; }
+.pitch .raw-ref, .pitch .raw-ref summary { color: rgb(255 255 255 / 0.85); }
+.pitch .raw-ref p { background: rgb(255 255 255 / 0.12); color: #fff; }
+.snap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.snap__card { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 6px; align-content: start; background: var(--surface-alt); }
+.snap__label { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.04em; }
+.snap__text { font-weight: 700; line-height: 1.6; }
+.twocol { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.shifts { display: grid; gap: 10px; }
+.shift { display: grid; grid-template-columns: minmax(0, 1fr) 32px minmax(0, 1fr); align-items: stretch; gap: 6px; }
+.shift__before, .shift__after { border-radius: 10px; padding: 12px 14px; display: grid; gap: 2px; align-content: start; font-size: 14px; }
+.shift__before { background: var(--before-soft); color: var(--before); }
+.shift__after { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.shift__tag { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; opacity: 0.8; }
+.shift__arrow { display: grid; place-items: center; color: var(--accent); }
+.versus { display: grid; grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr); gap: 6px; align-items: stretch; }
+.versus__card { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 4px; align-content: start; }
+.versus__card--to { border-color: var(--accent); background: var(--accent-soft); }
+.versus__label { font-size: 12px; font-weight: 700; color: var(--muted); }
+.versus__card--to .versus__label { color: var(--accent); }
+.axes { display: grid; gap: 12px; }
+.axis { display: grid; gap: 4px; }
+.axis__head { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; }
+.axis__name { font-weight: 700; white-space: nowrap; flex-shrink: 0; }
+.axis__poles { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--muted); }
+.axis__track { position: relative; height: 22px; }
+.axis__track::before { content: ""; position: absolute; left: 0; right: 0; top: 10px; height: 2px; background: var(--line); border-radius: 2px; }
+.axis__tick { position: absolute; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: var(--line-strong); transform: translateX(-50%); }
+.axis__dot { position: absolute; top: 2px; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); border: 3px solid var(--surface); box-shadow: 0 0 0 1.5px var(--accent); transform: translateX(-50%); }
+.tone { border-left: 3px solid var(--accent); padding: 4px 0 4px 12px; }
+.avoid .chip { color: var(--k-open); background: var(--k-open-bg); white-space: normal; }
+.refs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+.ref { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: grid; align-content: start; background: var(--surface); }
+.ref__shot { display: block; aspect-ratio: 16 / 10; background: var(--surface-alt); border-bottom: 1px solid var(--line); overflow: hidden; }
+.ref__shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: transform 300ms ease; }
+.ref__shot:hover img { transform: scale(1.03); }
+.ref__noshot { display: grid; place-items: center; height: 100%; color: var(--muted); font-size: 13px; padding: 12px; text-align: center; }
+.ref__body { padding: 12px 14px 14px; display: grid; gap: 8px; }
+.ref__name { font-weight: 700; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; }
+.ref__row { display: grid; grid-template-columns: auto 1fr; gap: 8px; align-items: baseline; font-size: 14px; }
+.decisions { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 12px; }
+.decision { border: 1px solid var(--k-open); border-radius: 10px; padding: 14px 16px; display: grid; gap: 10px; align-content: start; background: var(--surface); }
+.decision__topic { font-weight: 700; line-height: 1.6; }
+.decision__where { font-size: 12px; color: var(--muted); }
+.pills { display: grid; gap: 6px; }
+.pill { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--line-strong); border-radius: 8px; padding: 8px 12px; font-size: 14px; cursor: pointer; }
+.pill input { margin-top: 5px; accent-color: var(--accent); }
+.pill:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+.fold { border: 1px solid var(--line); border-radius: 10px; background: var(--surface-alt); }
+.fold > summary { cursor: pointer; padding: 12px 14px; font-weight: 700; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.fold__list { padding: 0 14px 14px; display: grid; gap: 8px; }
+.fold__list li { display: grid; grid-template-columns: minmax(0, 12em) minmax(0, 1fr); gap: 4px 14px; font-size: 14px; border-top: 1px solid var(--line); padding-top: 8px; }
+.fold__label { color: var(--ink-2); font-weight: 700; font-size: 13px; }
+.badge { display: inline-grid; place-items: center; min-width: 24px; height: 22px; padding: 0 7px; border-radius: 999px; font-family: var(--mono); font-size: 12px; font-weight: 700; background: var(--ink); color: #fff; }
+
+/* 02 story */
+.flowstrip { display: flex; flex-wrap: wrap; gap: 6px; align-items: stretch; }
+.flowstrip__node { flex: 1 1 180px; min-width: 0; border: 1px solid var(--line-strong); border-radius: 10px; padding: 10px 14px; display: grid; gap: 2px; align-content: start; background: var(--surface); }
+.flowstrip__node--page { border: 2px solid var(--accent); background: var(--accent-soft); }
+.flowstrip__label { font-size: 12px; font-weight: 700; color: var(--accent); }
+.flowstrip__arrow { display: grid; place-items: center; color: var(--accent); flex: 0 0 auto; }
+.sitemap { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 10px; }
+.page-card { border: 1px solid var(--line-strong); border-radius: 10px; padding: 12px 14px; display: grid; gap: 6px; background: var(--surface); }
+.page-card h4 { font-family: var(--serif); font-size: 16px; }
+.page-card p { font-size: 13px; }
+.page-card b { color: var(--accent); }
+.intro { font-family: var(--serif); font-size: 16px; line-height: 1.9; max-width: 70ch; }
+.storymap { display: grid; gap: 0; }
+.sm-node { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 14px; }
+.sm-rail { display: grid; justify-items: center; grid-template-rows: auto 1fr; }
+.sm-num { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: #fff; font-family: var(--mono); font-weight: 700; font-size: 15px; }
+.sm-num--edge { background: var(--surface); color: var(--accent); border: 2px solid var(--accent); font-family: var(--sans); font-size: 11px; line-height: 1.2; text-align: center; }
+.sm-conn { display: grid; grid-template-rows: 1fr auto; justify-items: center; width: 20px; min-height: 26px; height: 100%; color: var(--accent); padding-top: 4px; }
+.sm-conn__line { width: 0; border-left: 2px dashed currentColor; }
+.sm-conn svg { width: 14px; height: 10px; }
+.sm-conn path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sm-card { margin-bottom: 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 14px 16px; display: grid; gap: 10px; min-width: 0; }
+.sm-card--edge { background: var(--accent-soft); border-color: var(--accent); }
+.sm-role { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.04em; }
+.sm-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.bubble { position: relative; justify-self: start; max-width: 100%; background: var(--surface-alt); border: 1px solid var(--line-strong); border-radius: 14px 14px 14px 4px; padding: 8px 14px; font-weight: 700; }
+.bubble::before { content: attr(data-q); display: block; font-size: 11px; color: var(--muted); font-weight: 700; }
+.answer { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: baseline; }
+.answer__mark { color: var(--accent); }
+.answer__text { font-family: var(--serif); font-size: 17px; font-weight: 600; line-height: 1.6; }
+.draft { font-size: 13px; color: var(--k-proposed); }
+
+/* 03 design and 04 final */
+.shared { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--accent); border-radius: 10px; padding: 12px 14px; font-weight: 700; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 9px; overflow: hidden; background: var(--surface); }
+.seg button { padding: 8px 14px; font-size: 13px; font-weight: 700; min-height: 40px; color: var(--ink-2); }
+.seg button + button { border-left: 1px solid var(--line-strong); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.seg__label { font-size: 12px; font-weight: 700; color: var(--muted); margin-right: 6px; }
+.optabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.optab { display: grid; gap: 0; text-align: left; border: 1px solid var(--line-strong); border-radius: 10px; padding: 8px 14px; background: var(--surface); min-width: 0; max-width: 100%; }
+.optab b { font-family: var(--mono); color: var(--accent); }
+.optab span { font-size: 13px; font-weight: 700; }
+.optab[aria-selected="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: var(--accent-soft); }
+.options { display: grid; gap: 16px; }
+.options[data-mode="side"] { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.option { display: grid; gap: 10px; min-width: 0; align-content: start; }
+.option__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; align-items: flex-start; }
+.option__id { font-family: var(--mono); font-weight: 700; color: var(--accent); }
+.option__title { font-weight: 700; }
+.option__intent { font-size: 13px; color: var(--ink-2); }
+.option__refs { display: grid; gap: 2px; font-size: 12px; color: var(--muted); }
+.option__refs li::before { content: "参照 "; font-weight: 700; }
+html[lang="en"] .option__refs li::before { content: "Ref. "; }
+.optab__rec { font-size: 11px; font-weight: 700; color: var(--accent-ink); background: var(--accent); border-radius: 999px; padding: 1px 8px; }
+.recommend { display: grid; gap: 4px; border-left: 4px solid var(--accent); background: var(--surface-alt); border-radius: 0 10px 10px 0; padding: 12px 16px; }
+.recommend__head { font-weight: 700; }
+.errata, .videoplan { display: grid; gap: 6px; border: 1px solid var(--line); border-left: 4px solid var(--k-open); background: var(--surface-alt); border-radius: 0 10px 10px 0; padding: 12px 16px; margin-bottom: 16px; }
+.videoplan { border-left-color: var(--accent); }
+.errata__head, .videoplan__head { font-weight: 700; }
+.errata ul, .videoplan ol { display: grid; gap: 4px; margin: 0; padding-left: 1.2em; font-size: 14px; }
+.errata__at { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-right: 6px; }
+.option__links { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; }
+.viewport { position: relative; width: 100%; overflow: hidden; border: 1px solid var(--line-strong); border-radius: 10px; background: #fff; }
+.viewport[data-device="sp"] { margin-inline: auto; }
+.viewport iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; background: #fff; }
+.viewport__missing { display: grid; place-items: center; height: 100%; min-height: 200px; padding: 18px; color: var(--muted); text-align: center; }
+.choice { display: grid; gap: 14px; }
+.choice fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; }
+.choice legend { font-weight: 700; margin-bottom: 6px; }
+.choice__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 8px; }
+.choice textarea, .dlg textarea { width: 100%; min-height: 96px; resize: vertical; border: 1px solid var(--line-strong); border-radius: 8px; padding: 10px 12px; line-height: 1.7; background: var(--surface); }
+.choice label.field { display: grid; gap: 6px; font-weight: 700; font-size: 14px; }
+.lockcard { display: grid; gap: 10px; justify-items: start; border: 1px dashed var(--line-strong); border-radius: var(--radius); padding: clamp(20px, 3vw, 36px); background: var(--surface-alt); }
+.lockcard h3 { font-family: var(--serif); font-size: 20px; }
+.lockcard ol { list-style: decimal; padding-left: 1.4em; display: grid; gap: 4px; }
+
+/* Dialogs */
+dialog { width: min(680px, 100% - 24px); max-height: min(88vh, 900px); border: 1px solid var(--line-strong); border-radius: 12px; padding: 0; color: var(--ink); background: var(--surface); }
+dialog::backdrop { background: rgb(20 24 22 / 0.45); }
+.dlg { display: grid; gap: 14px; padding: 22px; }
+.dlg h2 { font-family: var(--serif); font-size: 21px; line-height: 1.5; }
+.dlg textarea { min-height: 140px; }
+.dlg label { font-weight: 700; font-size: 14px; }
+.dlg__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.dlg__list { display: grid; gap: 10px; }
+.dlg__list li { border-left: 3px solid var(--pen); padding: 4px 0 4px 12px; display: grid; gap: 2px; }
+.dlg__list b { font-size: 13px; }
+.dlg__list p { white-space: pre-wrap; font-size: 14px; }
+.dlg__explain { font-size: 14px; color: var(--ink-2); }
+.toast { min-height: 1.5em; font-size: 13px; color: var(--accent); font-weight: 700; }
+.handoff { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; color: var(--ink-2); border: 1px dashed var(--accent); border-radius: 8px; padding: 8px 12px; background: var(--accent-soft); }
+.footer { border-top: 1px solid var(--line); padding: 18px 0 40px; }
+
+@media (width <= 900px) {
+  .twocol { grid-template-columns: 1fr; }
+  .snap { grid-template-columns: 1fr; }
+}
+@media (width <= 760px) {
+  .stepper { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .step + .step::before { display: none; }
+  .step { padding: 10px 6px 9px; gap: 0 8px; }
+  .step__n { width: 30px; height: 30px; font-size: 12px; }
+  .step__name { font-size: 13px; }
+  .shift { grid-template-columns: 1fr; }
+  .shift__arrow { transform: rotate(90deg); height: 22px; }
+  .versus { grid-template-columns: 1fr; }
+  .versus .shift__arrow { transform: rotate(90deg); height: 22px; }
+  .fold__list li { grid-template-columns: 1fr; }
+  .flowstrip { flex-direction: column; }
+  .flowstrip__node { flex-basis: auto; }
+  .flowstrip__arrow { transform: rotate(90deg); }
+  .sm-node { grid-template-columns: 40px minmax(0, 1fr); gap: 10px; }
+  .sm-num { width: 36px; height: 36px; font-size: 13px; }
+  .sm-num--edge { font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+@media print {
+  body { background: #fff; font-size: 12px; }
+  .stepbar, .reviewbar, .note-btn, dialog, .skip, .toolbar, .optabs { display: none !important; }
+  [role="tabpanel"][hidden] { display: grid !important; margin-top: 24px; }
+  .block, .sm-card { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip"></a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.5h.01"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-open" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8"/><path d="M18 14v5H5V6h5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+</svg>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="masthead__top">
+      <p class="doc-kind" data-i18n="doc_kind"></p>
+      <p class="status" id="status" role="status"></p>
+    </div>
+    <h1 id="doc-title"></h1>
+    <dl class="meta" id="doc-meta"></dl>
+    <div id="doc-alerts"></div>
+  </div>
+</header>
+
+<nav class="stepbar" aria-label="steps">
+  <div class="wrap">
+    <div class="stepper" role="tablist" id="stepper">
+      <button class="step" role="tab" id="step-plan" aria-controls="view-plan" aria-selected="false" tabindex="-1"><span class="step__n">01</span><span class="step__name" data-i18n="step_plan"></span><span class="step__state" data-state-for="plan"></span></button>
+      <button class="step" role="tab" id="step-story" aria-controls="view-story" aria-selected="false" tabindex="-1"><span class="step__n">02</span><span class="step__name" data-i18n="step_story"></span><span class="step__state" data-state-for="story"></span></button>
+      <button class="step" role="tab" id="step-design" aria-controls="view-design" aria-selected="false" tabindex="-1"><span class="step__n">03</span><span class="step__name" data-i18n="step_design"></span><span class="step__state" data-state-for="design"></span></button>
+      <button class="step" role="tab" id="step-final" aria-controls="view-final" aria-selected="false" tabindex="-1"><span class="step__n">04</span><span class="step__name" data-i18n="step_final"></span><span class="step__state" data-state-for="final"></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap reviewbar" data-reviewbar></div>
+
+<main id="main" class="wrap" tabindex="-1">
+  <section role="tabpanel" id="view-plan" aria-labelledby="step-plan" tabindex="0" hidden></section>
+  <section role="tabpanel" id="view-story" aria-labelledby="step-story" tabindex="0" hidden></section>
+  <section role="tabpanel" id="view-design" aria-labelledby="step-design" tabindex="0" hidden></section>
+  <section role="tabpanel" id="view-final" aria-labelledby="step-final" tabindex="0" hidden></section>
+</main>
+
+<footer class="footer">
+  <div class="wrap"><p class="small" id="footer-meta"></p></div>
+</footer>
+
+<dialog id="note-dialog" aria-labelledby="note-title">
+  <form method="dialog" class="dlg" id="note-form">
+    <h2 id="note-title"></h2>
+    <div id="note-prev"></div>
+    <label for="note-text" data-i18n="note_label"></label>
+    <textarea id="note-text" name="note"></textarea>
+    <div class="dlg__actions">
+      <button class="btn" type="button" id="note-delete" data-i18n="note_delete"></button>
+      <button class="btn" type="button" id="note-cancel" data-i18n="close"></button>
+      <button class="btn btn--pen" type="submit" id="note-save" data-i18n="note_save"></button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="review-dialog" aria-labelledby="review-title">
+  <form method="dialog" class="dlg" id="review-form">
+    <h2 id="review-title"></h2>
+    <p class="dlg__explain" id="review-explain"></p>
+    <div id="review-summary"></div>
+    <div id="review-list"></div>
+    <label for="overall-note" data-i18n="overall_label"></label>
+    <textarea id="overall-note"></textarea>
+    <div id="review-orphans"></div>
+    <p class="handoff" id="review-handoff" data-i18n="handoff"></p>
+    <p class="toast" id="review-toast" role="status" aria-live="polite"></p>
+    <div class="dlg__actions" id="review-actions"></div>
+  </form>
+</dialog>
+
+<script type="application/json" id="brief-review-data">__BRIEF_REVIEW_DATA__</script>
+<script>
+(() => {
+  'use strict';
+  const DATA = JSON.parse(document.getElementById('brief-review-data').textContent);
+  const B = DATA.board;
+
+  const I18N = {
+    ja: {
+      skip: '本文へ移動', doc_kind: '制作進行ボード（企画からデザイン選択、最終確認まで）',
+      status_first: '未承認（確認待ち）', status_revised: '未承認（改訂版・確認待ち）', status_changes_same: '修正依頼済み（未改訂）',
+      status_approved: 'この段階は承認済み', status_local: 'この端末で承認を記録済み', status_local_changes: 'この端末で修正依頼を書き出し済み',
+      meta_rev: '版', meta_stage: '確認する段階', meta_sources: '正本', meta_prev: '前回の版', meta_plan: '企画とストーリー',
+      stage_plan: '01 企画・戦略／02 ストーリー', stage_design: '03 デザイン選択', stage_final: '04 最終確認',
+      plan_approved: (rev, at) => `承認済み（${rev}${at ? `、${at.slice(0, 10)}` : ''}）`,
+      plan_changed: '企画とストーリーが承認後に変わった。01 と 02 を見直してから先へ進む。',
+      choice_carried: (o) => `採用案: ${o}案`,
+      step_plan: '企画・戦略', step_story: 'ストーリー', step_design: 'デザイン選択', step_final: '最終確認',
+      st_done: '承認済み', st_current: 'いま確認する', st_locked: 'まだ先', st_review: '見返せる',
+      review_list: '赤入れ一覧', request_changes: '修正依頼として書き出す',
+      approve_plan: '企画とストーリーを承認して3案試作へ進む', export_choice: '選んだ案を書き出す', approve_final: '最終承認として書き出す',
+      note_add: 'この項目に赤入れする', note_edit: '赤入れを直す', note_label: 'この項目への赤入れ', note_save: '保存する', note_delete: '赤入れを消す', close: '閉じる',
+      note_current: 'あなたの赤入れ', prev_title: (rev) => `前回の赤入れ（旧版 ${rev}）`,
+      raw: '正本の記述・根拠を見る', missing: '台本に記載なし',
+      v_plan: '01 企画・戦略', v_plan_sub: '誰に何を届け、どんな変化を約束し、どう見せたいか',
+      pitch_label: 'このページで届けるもの', pitch_title: 'コアバリューと要点',
+      shifts_title: '顧客の変化', before: 'これまで', after: 'これから',
+      brand_title: '目指す立ち位置と三つの軸', brand_now: 'いまの認知と流入', brand_target: '目指す立ち位置', tone: '語り口', avoid: '避けること',
+      axis_density: '密度', axis_lead: '主役', axis_energy: '勢い',
+      pole_density: ['余白と世界観', '比較と数字'], pole_lead: ['人と体温', '製品・建物・仕組み'], pole_energy: ['大胆で勢いがある', '落ち着きと重み'],
+      axis_unknown: '位置は未記入',
+      refs_title: '参考サイト', refs_none: '参考サイトは台本に未記入。', ref_noshot: '画面写真はまだない', ref_open: 'サイトを開く', ref_enlarge: '画像を拡大して見る',
+      borrow: '借りる点', adapt: '真似しない点',
+      dec_title: '決めるべき未決事項', dec_sub: '確定するまで、ページに断定で書かない', dec_none: '未決事項はない。',
+      dec_noopt: '構成への影響は赤入れで指示する。', dec_where: (w) => `記載箇所: ${w}`,
+      prem_title: '確定済みの前提と補完案', prem_confirmed: (n) => `確定済みの前提（${n}件）を開く`, prem_proposed: (n) => `ディレクターの補完案（${n}件）を開く`, prem_synthetic: (n) => `仮置きの数字や名前（${n}件）を開く`,
+      prem_note: '補完案と仮置きは、確定するまで事実として扱わない。',
+      product_title: '恒久資料から読んだ前提', product_open: '恒久資料（PRODUCT.md）の要点を開く',
+      v_story: '02 ストーリー', v_story_sub: '来訪から行動まで、読み手の疑問に章で一つずつ答える順番',
+      flow_title: '導線と心理の流れ', flow_single: '単一ページ', flow_multi: '複数ページ', node_in: '流入', node_role: 'このページの役割', node_next: '次の行き先',
+      flow_derived: '台本に導線の記述がないため、第1節から補った', page_role: '役割', page_in: '流入', page_next: '次',
+      sm_start: '来訪', sm_end: '行動', sm_start_label: '来訪時の状態', sm_end_label: '納得後の行動', q: '読者の疑問', ch_n: (n) => `第${n}章`,
+      must: '外せない条件', open_item: '要確認', hes: '解くためらい', draft: (x) => `見出し仮案（コピー担当が書き直してよい）: ${x}`,
+      no_story: '第5節に章立てがない。',
+      v_design: '03 デザイン選択', v_design_sub: '同じ原稿のまま、見せ方と世界観だけが違う試作を見比べる',
+      shared_default: '全案とも同じ承認済み原稿を使う。比べるのは言葉ではなく、見せ方と世界観。',
+      v_design_sub_concept: '各案で冒頭の場面と仮コピーを分け、下層の事実と条件は共通にしています',
+      shared_default_concept: '比べるのは、冒頭の場面と言葉の切り口。第3章以降の原稿は、選んだ案に合わせて仕上げる。',
+      lock_steps_design_concept: ['01 と 02 を承認として書き出す', 'ディレクターが、案ごとに場面と仮コピーを分けた3案（ヒーローと第2章）を作る', 'このボードを作り直すと、ここで3案を見比べられる'],
+      rec_head: (o) => `ディレクターの推し: ${o}案`, rec_head_none: 'ディレクターの推し', rec_badge: '推し',
+      errata_head: '承認後に直した事実', videoplan_head: (d) => `本番映像の撮り方メモ${d ? `（${d}）` : ''}`, videoplan_note: '画面には載せない制作用のメモ', videoplan_storyboard: '動く絵コンテを別タブで開く',
+      chosen_now: (o) => `採用済みの案: ${o}案`, refs_label: '採用した参照',
+      handoff: 'コピーした内容をそのままチャットへ貼るか、保存したファイルを添付してください。',
+      width: '表示幅', w_pc: 'PC 1440px', w_sp: 'スマホ 390px', mode: '表示', m_single: '1案ずつ同じ位置で切り替え', m_side: '3案を横に並べて見る',
+      open_tab: '別タブで実寸表示', opt: (id) => `${id}案`, missing_mock: 'この案の試作 HTML がまだない。',
+      sync_note: '同じ位置への切り替えは、試作とこのボードを同じローカル HTTP サーバーで開いたときに働く。',
+      choose_title: '採用する案と赤入れ', choose_legend: 'どの案で全章を組むか', choose_none: 'どの案も違う（方針から再提案）',
+      choose_opt: (id, title) => `${id}案を採用${title ? `：${title}` : ''}`,
+      keep_label: '残したい要素（他案の良い点など）', changes_label: '修正してほしい点',
+      no_options: '3案の試作はまだない。', no_options_hint: 'ディレクターが3案の試作を作ったあと、--option か BRIEF.board.json の design.options で渡して作り直す。',
+      lock_design: '企画とストーリーの承認後に、3案の試作を作る', lock_final: '採用案で全章を組んだあとに、完成ページを確認する',
+      lock_steps_design: ['01 と 02 を承認として書き出す', 'ディレクターが、同じ原稿で見せ方の違う3案（ヒーローと第2章）を作る', 'このボードを作り直すと、ここで3案を見比べられる'],
+      lock_steps_final: ['03 で採用する案を書き出す', '採用案を作ったデザイナーが残りの章を組む', 'このボードを作り直すと、ここで完成ページを確認できる'],
+      v_final: '04 最終確認', v_final_sub: '採用案から全章へ展開した完成ページを実寸で確かめる',
+      final_choice: (o) => `採用した案: ${o}案`, final_keep: '残したい要素として伝えたこと', final_summary: '反映メモ', final_missing: '完成ページの HTML がまだない。',
+      final_frame: '完成ページ',
+      review_changes_title: '修正依頼として書き出す', review_list_title: '赤入れ一覧',
+      review_plan_title: '企画とストーリーを承認する', review_design_title: '選んだ案を書き出す', review_final_title: '最終承認として書き出す',
+      review_changes_explain: '赤入れと全体へのコメントを書き出す。ディレクターが正本に反映し、前回の書き出しを付けてボードを作り直す。',
+      review_plan_explain: (rev) => `企画とストーリー（${rev}）を承認として書き出す。承認は一度だけ。ディレクターはこのあと同じ原稿で3案の試作を作る。正本が変わると版が変わり、この承認は引き継がれない。`,
+      review_design_explain: '選んだ案、残したい要素、修正してほしい点を書き出す。ディレクターは採用案を作ったデザイナーに全章を組ませる。',
+      review_final_explain: (rev) => `完成ページ（${rev}）を最終承認として書き出す。`,
+      review_list_explain: '入力した赤入れと選択はこの端末のブラウザに保存している。ディレクターに渡すときは書き出す。',
+      need_choice: '先に 03 で採用する案を選ぶ。',
+      sum_choice: (o) => `採用する案: ${o}`, sum_none: 'どの案も違う（方針から再提案）', sum_keep: '残したい要素', sum_decisions: '未決事項の選択',
+      overall_label: '全体へのコメント', orphans_title: 'その他の旧版コメント（対応する項目が今回の版にない）',
+      export_json: 'JSON を保存', export_md: 'Markdown を保存', copy_md: 'Markdown をコピー',
+      saved: (f) => `${f} を保存しました。保存したファイルをチャットに添付してください。`, copied: 'クリップボードにコピーしました。コピーした内容をそのままチャットへ貼ってください。', copy_failed: 'コピーできませんでした。Markdown を保存し、保存したファイルを添付してください。',
+      no_notes: 'まだ赤入れはない。', decision_changes: '修正依頼', decision_approved: '承認',
+      md_title: (t) => `# 制作レビュー: ${t}`, md_rev: '版', md_stage: '段階', md_decision: '判定', md_at: '記入日時', md_prev: '前回の版',
+      md_option: '採用案', md_keep: '残したい要素', md_choices: '未決事項の選択', md_overall: '全体へのコメント', md_notes: '項目ごとの赤入れ', md_none: '（なし）',
+      k_confirmed: '確定', k_proposed: '補完案', k_synthetic: '仮置き', k_open: '要確認', k_none: '印なし',
+    },
+    en: {
+      skip: 'Skip to content', doc_kind: 'Production review board (plan, design choice and final check)',
+      status_first: 'Not approved (awaiting review)', status_revised: 'Not approved (revised, awaiting review)', status_changes_same: 'Changes requested (not yet revised)',
+      status_approved: 'This step is approved', status_local: 'Approval recorded on this device', status_local_changes: 'Change request exported on this device',
+      meta_rev: 'Revision', meta_stage: 'Step to review', meta_sources: 'Sources', meta_prev: 'Previous revision', meta_plan: 'Plan and story',
+      stage_plan: '01 Plan / 02 Story', stage_design: '03 Design choice', stage_final: '04 Final check',
+      plan_approved: (rev, at) => `approved (${rev}${at ? `, ${at.slice(0, 10)}` : ''})`,
+      plan_changed: 'The plan or story changed after approval. Review 01 and 02 again before moving on.',
+      choice_carried: (o) => `Chosen option: ${o}`,
+      step_plan: 'Plan', step_story: 'Story', step_design: 'Design choice', step_final: 'Final check',
+      st_done: 'Approved', st_current: 'Review now', st_locked: 'Later', st_review: 'Look back',
+      review_list: 'Review notes', request_changes: 'Export as change request',
+      approve_plan: 'Approve plan and story, then build three options', export_choice: 'Export the chosen option', approve_final: 'Export final approval',
+      note_add: 'Add a note to this block', note_edit: 'Edit your note', note_label: 'Your note on this block', note_save: 'Save', note_delete: 'Delete note', close: 'Close',
+      note_current: 'Your note', prev_title: (rev) => `Notes on the previous revision (${rev})`,
+      raw: 'Show the source text', missing: 'Not in the script',
+      v_plan: '01 Plan', v_plan_sub: 'Who it is for, what changes for them and how the brand should stand',
+      pitch_label: 'What this page delivers', pitch_title: 'Core value and key points',
+      shifts_title: 'The change for the customer', before: 'Until now', after: 'From now on',
+      brand_title: 'Brand position and the three axes', brand_now: 'Recognition and arrival today', brand_target: 'Position to reach', tone: 'Voice', avoid: 'Avoid',
+      axis_density: 'Density', axis_lead: 'Lead', axis_energy: 'Energy',
+      pole_density: ['Space and atmosphere', 'Comparison and figures'], pole_lead: ['People and warmth', 'Product, building, mechanism'], pole_energy: ['Bold, high energy', 'Calm and weight'],
+      axis_unknown: 'Position not stated',
+      refs_title: 'Reference sites', refs_none: 'No reference sites in the script.', ref_noshot: 'No screenshot yet', ref_open: 'Open the site', ref_enlarge: 'Open the image',
+      borrow: 'Borrow', adapt: 'Do not copy',
+      dec_title: 'Decisions needed', dec_sub: 'Not stated as fact on the page until decided', dec_none: 'No open items.',
+      dec_noopt: 'Write the effect on the structure as a note.', dec_where: (w) => `Written in: ${w}`,
+      prem_title: 'Confirmed premises and proposals', prem_confirmed: (n) => `Open the confirmed premises (${n})`, prem_proposed: (n) => `Open the director's proposals (${n})`, prem_synthetic: (n) => `Open the synthetic figures and names (${n})`,
+      prem_note: 'Proposals and synthetic items are not facts until confirmed.',
+      product_title: 'Standing premises from PRODUCT.md', product_open: 'Open the PRODUCT.md summary',
+      v_story: '02 Story', v_story_sub: 'From arrival to action, one reader question answered per chapter',
+      flow_title: 'Site flow and reader story', flow_single: 'Single page', flow_multi: 'Several pages', node_in: 'Arrival', node_role: 'Role of this page', node_next: 'Next step',
+      flow_derived: 'The script has no flow block; summarized from section 1', page_role: 'Role', page_in: 'Arrival', page_next: 'Next',
+      sm_start: 'Arrive', sm_end: 'Act', sm_start_label: 'State on arrival', sm_end_label: 'Action once convinced', q: 'Reader question', ch_n: (n) => `Chapter ${n}`,
+      must: 'Must keep', open_item: 'To confirm', hes: 'Hesitation answered', draft: (x) => `Draft heading (the copywriter may rewrite): ${x}`,
+      no_story: 'Section 5 has no chapters.',
+      v_design: '03 Design choice', v_design_sub: 'Same copy in every option; only the presentation and the world differ',
+      shared_default: 'Every option uses the same approved copy. Compare the presentation, not the words.',
+      v_design_sub_concept: 'Each option has its own opening scene and draft copy; the facts and conditions further down are shared',
+      shared_default_concept: 'Compare the opening scene and the angle of the words. The copy from chapter 3 on is finished for the option you choose.',
+      lock_steps_design_concept: ['Export 01 and 02 as approved', 'The director builds three options (hero and chapter 2), each with its own scene and draft copy', 'Rebuild this board to compare them here'],
+      rec_head: (o) => `Director's pick: option ${o}`, rec_head_none: "Director's pick", rec_badge: 'Pick',
+      errata_head: 'Facts corrected after approval', videoplan_head: (d) => `Production video cut plan${d ? ` (${d})` : ''}`, videoplan_note: 'A production note; never shown on the page', videoplan_storyboard: 'Open moving storyboard in a new tab',
+      chosen_now: (o) => `Chosen option: ${o}`, refs_label: 'References adopted',
+      handoff: 'Paste the copied text straight into the chat, or attach the saved file.',
+      width: 'Width', w_pc: 'Desktop 1440px', w_sp: 'Phone 390px', mode: 'View', m_single: 'One at a time, same position', m_side: 'Three side by side',
+      open_tab: 'Open at full size in a new tab', opt: (id) => `Option ${id}`, missing_mock: 'This option has no mock HTML yet.',
+      sync_note: 'Switching at the same position works when the mocks and this board are served by the same local HTTP server.',
+      choose_title: 'Your choice and notes', choose_legend: 'Which option should the full page use', choose_none: 'None of them (propose new directions)',
+      choose_opt: (id, title) => `Use option ${id}${title ? `: ${title}` : ''}`,
+      keep_label: 'Elements to keep (good points of the other options)', changes_label: 'What to change',
+      no_options: 'No options yet.', no_options_hint: 'After the director builds the three mocks, rebuild this board with --option or design.options in BRIEF.board.json.',
+      lock_design: 'The three options are built after the plan and story are approved', lock_final: 'The finished page is checked after the chosen option is built out',
+      lock_steps_design: ['Export 01 and 02 as approved', 'The director builds three options (hero and chapter 2) from the same copy', 'Rebuild this board to compare them here'],
+      lock_steps_final: ['Export the chosen option in 03', 'The designer of that option builds the remaining chapters', 'Rebuild this board to check the finished page here'],
+      v_final: '04 Final check', v_final_sub: 'The chosen option built out to every chapter, at real size',
+      final_choice: (o) => `Chosen option: ${o}`, final_keep: 'Elements you asked to keep', final_summary: 'Notes on what changed', final_missing: 'The finished page has no HTML yet.',
+      final_frame: 'Finished page',
+      review_changes_title: 'Export as change request', review_list_title: 'Review notes',
+      review_plan_title: 'Approve the plan and story', review_design_title: 'Export the chosen option', review_final_title: 'Export final approval',
+      review_changes_explain: 'Exports your notes and overall comment. The director applies them to the sources and rebuilds this board with the export attached.',
+      review_plan_explain: (rev) => `Exports an approval of the plan and story (${rev}). You approve once; the director then builds three options from the same copy. When a source changes, the revision changes and this approval does not carry over.`,
+      review_design_explain: 'Exports the chosen option, the elements to keep and the changes. The designer of that option builds out every chapter.',
+      review_final_explain: (rev) => `Exports the final approval of the finished page (${rev}).`,
+      review_list_explain: 'Your notes and choices are stored in this browser. Export them to hand them to the director.',
+      need_choice: 'Choose an option in 03 first.',
+      sum_choice: (o) => `Chosen option: ${o}`, sum_none: 'None of them (propose new directions)', sum_keep: 'Elements to keep', sum_decisions: 'Choices on open items',
+      overall_label: 'Overall comment', orphans_title: 'Other notes on the previous revision (no matching block in this revision)',
+      export_json: 'Save JSON', export_md: 'Save Markdown', copy_md: 'Copy Markdown',
+      saved: (f) => `Saved ${f}. Attach the saved file in the chat.`, copied: 'Copied to the clipboard. Paste the copied text straight into the chat.', copy_failed: 'Could not copy. Save the Markdown and attach the saved file.',
+      no_notes: 'No notes yet.', decision_changes: 'Changes requested', decision_approved: 'Approved',
+      md_title: (t) => `# Production review: ${t}`, md_rev: 'Revision', md_stage: 'Stage', md_decision: 'Decision', md_at: 'Reviewed at', md_prev: 'Previous revision',
+      md_option: 'Selected option', md_keep: 'Elements to keep', md_choices: 'Choices on open items', md_overall: 'Overall comment', md_notes: 'Notes per block', md_none: '(none)',
+      k_confirmed: 'Confirmed', k_proposed: 'Proposed', k_synthetic: 'Synthetic', k_open: 'To confirm', k_none: 'Unmarked',
+    },
+  };
+  const LANG = I18N[DATA.lang] ? DATA.lang : 'ja';
+  const t = (key, ...args) => {
+    const value = I18N[LANG][key] ?? I18N.ja[key] ?? key;
+    return typeof value === 'function' ? value(...args) : value;
+  };
+
+  // ---------- storage (per brief and revision)
+  const STORE_KEY = `lh-brief-review:${DATA.slug}:${DATA.rev}`;
+  const loadState = () => {
+    try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch { return {}; }
+  };
+  const prevChoices = Object.fromEntries(((DATA.prev && DATA.prev.decisionChoices) || []).map((c) => [c.id, c.choice]));
+  const stored = loadState();
+  const state = Object.assign({ comments: {}, overallNote: '', decision: '', decidedAt: '', decisionChoices: {}, selectedOption: '', keepElements: '' }, stored);
+  state.decisionChoices = Object.assign({}, prevChoices, stored.decisionChoices || {});
+  const saveState = () => {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch { /* storage unavailable */ }
+  };
+
+  // ---------- DOM helpers
+  function h(tag, attrs, ...kids) {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v === null || v === undefined || v === false) continue;
+      if (k === 'class') el.className = v;
+      else if (k === 'text') el.textContent = v;
+      else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v === true ? '' : v);
+    }
+    for (const kid of kids.flat(Infinity)) {
+      if (kid === null || kid === undefined || kid === false) continue;
+      el.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+    }
+    return el;
+  }
+  const NS = 'http://www.w3.org/2000/svg';
+  function svg(tag, attrs, ...kids) {
+    const el = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) el.setAttribute(k, v);
+    el.append(...kids);
+    return el;
+  }
+  function icon(name) {
+    return svg('svg', { class: 'icon', 'aria-hidden': 'true', focusable: 'false' }, svg('use', { href: `#i-${name}` }));
+  }
+  const KIND_LABEL = { confirmed: 'k_confirmed', proposed: 'k_proposed', synthetic: 'k_synthetic', open: 'k_open', none: 'k_none' };
+  const chip = (kind, text) => h('span', { class: `chip chip--${kind}` }, text || t(KIND_LABEL[kind] || 'k_none'));
+  const kindChips = (kinds) => ((kinds || []).filter((k) => k && k !== 'none').length ? h('span', { class: 'chips' }, kinds.filter((k) => k && k !== 'none').map((k) => chip(k))) : null);
+  const raw = (value) => (value ? h('details', { class: 'raw-ref' }, h('summary', {}, t('raw')), h('p', {}, value)) : null);
+  const missing = () => h('p', { class: 'empty' }, t('missing'));
+  const cardText = (c, cls = '') => (c && c.text ? [h('p', { class: cls }, c.text), raw(c.raw)] : [missing()]);
+
+  const targetTitle = (id) => (DATA.targets.find((x) => x.id === id) || {}).title || id;
+  const prevComments = (id) => (DATA.prev ? DATA.prev.comments.filter((c) => c.targetId === id) : []);
+  const prevBox = (id) => {
+    const prev = prevComments(id);
+    return prev.length ? h('details', { class: 'prev', open: true }, h('summary', {}, t('prev_title', DATA.prev.rev || '')), h('ul', {}, prev.map((c) => h('li', {}, c.comment)))) : null;
+  };
+  const noteBtn = (id) => h('button', { class: 'note-btn', type: 'button', 'aria-haspopup': 'dialog', 'data-note-btn': id, onclick: () => openNote(id) }, icon('pen'), h('span', {}, t('note_add')));
+
+  function block(id, title, sub, ...body) {
+    return h('section', { class: 'block', id: `block-${id}`, 'data-target': id },
+      h('div', { class: 'block__head' },
+        h('div', {}, h('h3', { class: 'block__title' }, title), sub ? h('p', { class: 'block__sub' }, sub) : null),
+        noteBtn(id)),
+      ...body,
+      prevBox(id),
+      h('div', { 'data-note-for': id }));
+  }
+
+  function refreshNotes() {
+    for (const holder of document.querySelectorAll('[data-note-for]')) {
+      const id = holder.getAttribute('data-note-for');
+      const text = state.comments[id];
+      holder.replaceChildren();
+      if (text) holder.append(h('div', { class: 'note' }, h('p', { class: 'note__label' }, t('note_current')), h('p', { class: 'note__text' }, text)));
+    }
+    for (const btn of document.querySelectorAll('[data-note-btn]')) {
+      const id = btn.getAttribute('data-note-btn');
+      btn.querySelector('span').textContent = state.comments[id] ? t('note_edit') : t('note_add');
+    }
+    const n = Object.values(state.comments).filter(Boolean).length;
+    for (const c of document.querySelectorAll('[data-note-count]')) { c.textContent = String(n); c.dataset.zero = String(n === 0); }
+    renderStatus();
+  }
+
+  // ---------- header
+  const STAGE_ORDER = { plan: 0, design: 1, final: 2 };
+  const stageIndex = STAGE_ORDER[DATA.stage] ?? 0;
+  function renderStatus() {
+    const el = document.getElementById('status');
+    const localApproved = state.decision === 'approved';
+    const localChanges = state.decision === 'changes_requested';
+    const approved = DATA.status === 'approved' || localApproved;
+    el.dataset.state = approved ? 'approved' : 'pending_review';
+    el.replaceChildren(icon(approved ? 'check' : 'alert'), h('span', {},
+      DATA.status === 'approved' ? t('status_approved')
+        : localApproved ? t('status_local')
+        : localChanges ? t('status_local_changes')
+        : DATA.statusKind === 'revised' ? t('status_revised')
+        : DATA.statusKind === 'changes-same' ? t('status_changes_same')
+        : t('status_first')));
+  }
+
+  function renderHeader() {
+    document.getElementById('doc-title').textContent = DATA.title;
+    const meta = document.getElementById('doc-meta');
+    const row = (k, v, mono) => (v ? h('div', {}, h('dt', {}, `${t(k)}:`), h('dd', { class: mono ? 'mono' : '' }, v)) : null);
+    const sources = [DATA.briefName, DATA.productName, DATA.digestName].filter(Boolean).join(' + ');
+    meta.append(...[
+      row('meta_stage', t(`stage_${DATA.stage}`)),
+      row('meta_rev', DATA.rev, true),
+      DATA.planApproval && DATA.stage !== 'plan' ? row('meta_plan', t('plan_approved', DATA.planApproval.rev || DATA.planApproval.planRev, DATA.planApproval.at)) : null,
+      row('meta_sources', sources),
+      row('meta_prev', DATA.prev && DATA.prev.rev && DATA.prev.rev !== DATA.rev ? DATA.prev.rev : '', true)].filter(Boolean));
+    const alerts = document.getElementById('doc-alerts');
+    if (DATA.planChanged) alerts.append(h('p', { class: 'alert' }, icon('alert'), h('span', {}, t('plan_changed'))));
+    const bar = document.querySelector('[data-reviewbar]');
+    bar.append(h('button', { class: 'btn', type: 'button', 'aria-haspopup': 'dialog', onclick: () => openReview('list') }, icon('list'), t('review_list'), h('span', { class: 'count', 'data-note-count': '' }, '0')));
+    if (DATA.stage === 'design') {
+      bar.append(h('button', { class: 'btn btn--approve', type: 'button', 'aria-haspopup': 'dialog', id: 'export-choice', onclick: () => openReview('design') }, icon('check'), t('export_choice')));
+    } else {
+      bar.append(h('button', { class: 'btn btn--pen', type: 'button', 'aria-haspopup': 'dialog', onclick: () => openReview('changes_requested') }, icon('pen'), t('request_changes')),
+        h('button', { class: 'btn btn--approve', type: 'button', 'aria-haspopup': 'dialog', id: 'approve', onclick: () => openReview('approved') }, icon('check'), DATA.stage === 'final' ? t('approve_final') : t('approve_plan')));
+    }
+    document.getElementById('footer-meta').textContent = `${t('meta_rev')}: ${DATA.rev} / ${sources}`;
+    for (const el of document.querySelectorAll('[data-i18n]')) el.textContent = t(el.getAttribute('data-i18n'));
+  }
+
+  const viewHead = (title, sub) => h('h2', { class: 'view-title' }, title, h('small', {}, sub));
+
+  // ---------- 01 plan
+  function axisRow(key) {
+    const axis = (B.brand.axes || {})[key] || {};
+    const poles = t(`pole_${key}`);
+    const pos = typeof axis.pos === 'number' ? axis.pos : null;
+    return h('div', { class: 'axis' },
+      h('div', { class: 'axis__head' }, h('span', { class: 'axis__name' }, t(`axis_${key}`)), h('span', { class: 'small' }, pos === null ? t('axis_unknown') : (axis.text || ''))),
+      h('div', { class: 'axis__track', role: 'img', 'aria-label': pos === null ? t('axis_unknown') : `${poles[0]} — ${poles[1]}: ${pos + 1} / 5` },
+        [0, 1, 2, 3, 4].map((i) => h('span', { class: 'axis__tick', style: `left:${i * 25}%` })),
+        pos === null ? null : h('span', { class: 'axis__dot', style: `left:${pos * 25}%` })),
+      h('div', { class: 'axis__poles' }, h('span', {}, poles[0]), h('span', {}, poles[1])));
+  }
+
+  // Errata (facts clarified after an approval) and the production video cut plan: shown only when the digest has them.
+  function errataBox() {
+    const list = Array.isArray(B.errata) ? B.errata.filter((e) => e && e.text) : [];
+    if (!list.length) return null;
+    return h('div', { class: 'errata', 'data-errata': String(list.length) },
+      h('p', { class: 'errata__head' }, t('errata_head')),
+      h('ul', {}, list.map((e) => h('li', {}, e.at ? h('span', { class: 'errata__at' }, e.at) : null, e.text))));
+  }
+  function videoPlanBox() {
+    const v = B.videoPlan;
+    if (!v || (!v.summary && !(v.cuts || []).length && !v.storyboardSrc)) return null;
+    return h('div', { class: 'videoplan', 'data-video-plan': '' },
+      h('p', { class: 'videoplan__head' }, t('videoplan_head', v.duration || '')),
+      v.summary ? h('p', {}, v.summary) : null,
+      (v.cuts || []).length ? h('ol', {}, v.cuts.map((c) => h('li', {}, c))) : null,
+      v.storyboardSrc ? h('p', { class: 'option__links' }, h('a', { href: v.storyboardSrc, target: '_blank', rel: 'noopener', 'data-storyboard-link': '' }, icon('open'), t('videoplan_storyboard'))) : null,
+      h('p', { class: 'small' }, t('videoplan_note')));
+  }
+
+  function renderPlan(panel) {
+    panel.append(viewHead(t('v_plan'), t('v_plan_sub')));
+    const errata = errataBox();
+    if (errata) panel.append(errata);
+    panel.append(block('pitch', t('pitch_title'), null,
+      h('div', { class: 'pitch' }, h('p', { class: 'pitch__label' }, t('pitch_label')),
+        B.pitch && B.pitch.text ? [h('p', { class: 'pitch__text' }, B.pitch.text), raw(B.pitch.raw)] : h('p', { class: 'pitch__text' }, DATA.title)),
+      B.snapshot.length ? h('div', { class: 'snap' }, B.snapshot.map((c) => h('div', { class: 'snap__card' },
+        h('p', { class: 'snap__label' }, c.label), h('p', { class: 'snap__text' }, c.text), kindChips(c.kinds), raw(c.raw)))) : null));
+
+    const shifts = B.shifts.length
+      ? h('ol', { class: 'shifts' }, B.shifts.map((s) => h('li', { class: 'shift' },
+        h('div', { class: 'shift__before' }, h('span', { class: 'shift__tag' }, t('before')), s.before),
+        h('div', { class: 'shift__arrow', 'aria-hidden': 'true' }, icon('arrow')),
+        h('div', { class: 'shift__after' }, h('span', { class: 'shift__tag' }, t('after')), s.after))))
+      : missing();
+    const br = B.brand;
+    const brand = block('brand', t('brand_title'), null,
+      h('div', { class: 'versus' },
+        h('div', { class: 'versus__card' }, h('p', { class: 'versus__label' }, t('brand_now')), ...cardText(br.current)),
+        h('div', { class: 'shift__arrow', 'aria-hidden': 'true' }, icon('arrow')),
+        h('div', { class: 'versus__card versus__card--to' }, h('p', { class: 'versus__label' }, t('brand_target')), ...cardText(br.target))),
+      h('div', { class: 'axes' }, axisRow('density'), axisRow('lead'), axisRow('energy')),
+      br.tone && br.tone.text ? h('div', { class: 'tone' }, h('p', { class: 'small' }, t('tone')), h('p', {}, br.tone.text), raw(br.tone.raw)) : null,
+      br.avoid && br.avoid.length ? h('div', { class: 'avoid' }, h('p', { class: 'small' }, t('avoid')), h('div', { class: 'chips' }, br.avoid.map((x) => h('span', { class: 'chip' }, x)))) : null);
+    panel.append(h('div', { class: 'twocol' }, block('shifts', t('shifts_title'), null, shifts), brand));
+
+    const refs = br.references || [];
+    panel.append(block('references', t('refs_title'), null, refs.length ? h('div', { class: 'refs' }, refs.map((r) => h('article', { class: 'ref' },
+      r.image
+        ? h('a', { class: 'ref__shot', href: r.image, target: '_blank', rel: 'noopener', title: t('ref_enlarge') }, h('img', { src: r.image, alt: r.name, width: '640', height: '400' }))
+        : h('div', { class: 'ref__shot' }, h('p', { class: 'ref__noshot' }, t('ref_noshot'))),
+      h('div', { class: 'ref__body' },
+        h('p', { class: 'ref__name' }, h('span', {}, r.name), r.url ? h('a', { href: r.url, target: '_blank', rel: 'noopener noreferrer' }, t('ref_open')) : null),
+        r.borrow ? h('p', { class: 'ref__row' }, chip('confirmed', t('borrow')), h('span', {}, r.borrow)) : null,
+        r.adapt ? h('p', { class: 'ref__row' }, chip('open', t('adapt')), h('span', {}, r.adapt)) : null)))) : h('p', { class: 'empty' }, t('refs_none'))));
+
+    const decisions = B.decisions || [];
+    panel.append(block('decisions', t('dec_title'), t('dec_sub'), decisions.length ? h('div', { class: 'decisions' }, decisions.map((d) => h('article', { class: 'decision', 'data-decision': d.id },
+      h('div', { class: 'chips' }, chip('open')),
+      h('p', { class: 'decision__topic' }, d.topic),
+      d.where ? h('p', { class: 'decision__where' }, t('dec_where', d.where)) : null,
+      d.impactOptions && d.impactOptions.length
+        ? h('div', { class: 'pills', role: 'radiogroup', 'aria-label': d.topic }, d.impactOptions.map((opt, i) => {
+          const input = h('input', { type: 'radio', name: `dec-${d.id}`, value: opt, 'data-choice-for': d.id });
+          input.checked = state.decisionChoices[d.id] === opt;
+          input.addEventListener('change', () => { state.decisionChoices[d.id] = opt; saveState(); });
+          return h('label', { class: 'pill' }, input, h('span', {}, opt));
+        }))
+        : h('p', { class: 'small' }, t('dec_noopt')),
+      raw(d.raw && d.raw !== d.topic ? d.raw : '')))) : h('p', { class: 'empty' }, t('dec_none'))));
+
+    const P = B.premises || { confirmed: [], proposed: [], synthetic: [] };
+    const fold = (list, label, kind) => (list.length ? h('details', { class: 'fold', 'data-fold': kind },
+      h('summary', {}, chip(kind), label(list.length)),
+      h('ul', { class: 'fold__list' }, list.map((p) => h('li', {},
+        h('span', { class: 'fold__label' }, [p.label, p.where].filter(Boolean).join(' / ')),
+        h('span', {}, p.text, p.source ? h('span', { class: 'small' }, ` (${p.source})`) : null, raw(p.raw)))))) : null);
+    panel.append(block('premises', t('prem_title'), t('prem_note'),
+      fold(P.confirmed, (n) => t('prem_confirmed', n), 'confirmed'),
+      fold(P.proposed, (n) => t('prem_proposed', n), 'proposed'),
+      fold(P.synthetic, (n) => t('prem_synthetic', n), 'synthetic')));
+
+    if (B.product) {
+      panel.append(block('product-premises', t('product_title'), null, h('details', { class: 'fold' },
+        h('summary', {}, t('product_open')),
+        h('ul', { class: 'fold__list' },
+          B.product.intro.map((x) => h('li', {}, h('span', { class: 'fold__label' }, 'PRODUCT.md'), h('span', {}, x))),
+          B.product.sections.flatMap((sec) => sec.items.map((it) => h('li', {}, h('span', { class: 'fold__label' }, it.label ? `${sec.title} / ${it.label}` : sec.title), h('span', {}, it.text))))))));
+    }
+  }
+
+  // ---------- 02 story
+  function connector() {
+    return h('span', { class: 'sm-conn', 'aria-hidden': 'true' }, h('span', { class: 'sm-conn__line' }),
+      svg('svg', { viewBox: '0 0 14 10', focusable: 'false' }, svg('path', { d: 'M2 2l5 6 5-6' })));
+  }
+  function renderStory(panel) {
+    panel.append(viewHead(t('v_story'), t('v_story_sub')));
+    const f = B.flow;
+    let diagram;
+    if (f.mode === 'multi') {
+      diagram = h('div', { class: 'sitemap', role: 'list' }, f.pages.map((p) => h('article', { class: 'page-card', role: 'listitem' },
+        h('h4', {}, p.name),
+        p.role ? h('p', {}, h('b', {}, `${t('page_role')}: `), p.role) : null,
+        p.inflow ? h('p', {}, h('b', {}, `${t('page_in')}: `), p.inflow) : null,
+        p.next ? h('p', {}, h('b', {}, `${t('page_next')}: `), p.next) : null)));
+    } else {
+      const n = f.nodes.length;
+      const parts = [];
+      f.nodes.forEach((node, i) => {
+        const label = i === 0 ? t('node_in') : i === n - 1 ? t('node_next') : t('node_role');
+        parts.push(h('div', { class: `flowstrip__node${i > 0 && i < n - 1 ? ' flowstrip__node--page' : ''}`, role: 'listitem' }, h('p', { class: 'flowstrip__label' }, label), h('p', {}, node || t('missing'))));
+        if (i < n - 1) parts.push(h('div', { class: 'flowstrip__arrow', 'aria-hidden': 'true' }, icon('arrow')));
+      });
+      diagram = h('div', { class: 'flowstrip', role: 'list' }, parts);
+    }
+
+    const items = [];
+    items.push(h('li', { class: 'sm-node' },
+      h('div', { class: 'sm-rail' }, h('span', { class: 'sm-num sm-num--edge' }, t('sm_start')), connector()),
+      h('div', { class: 'sm-card sm-card--edge' }, h('p', { class: 'sm-role' }, t('sm_start_label')), h('p', {}, B.arrival || t('missing')))));
+    for (const c of B.story) {
+      items.push(h('li', { class: 'sm-node', id: `block-${c.id}`, 'data-target': c.id },
+        h('div', { class: 'sm-rail' }, h('span', { class: 'sm-num' }, String(c.n)), connector()),
+        h('article', { class: 'sm-card' },
+          h('div', { class: 'sm-head' }, h('p', { class: 'sm-role' }, `${t('ch_n', c.n)}　${c.role || ''}`), noteBtn(c.id)),
+          c.question ? h('p', { class: 'bubble', 'data-q': t('q') }, c.question) : null,
+          h('p', { class: 'answer' }, h('span', { class: 'answer__mark', 'aria-hidden': 'true' }, icon('arrow')), h('span', { class: 'answer__text' }, c.answer || t('missing'))),
+          c.draftHeading ? h('p', { class: 'draft' }, t('draft', c.draftHeading)) : null,
+          (c.must.length || c.open.length || c.hesitations.length || (c.kinds || []).length) ? h('div', { class: 'chips' },
+            c.hesitations.map((x) => chip('plain', `${t('hes')}: ${x}`)),
+            c.must.map((x) => chip('must', `${t('must')}: ${x}`)),
+            c.open.map((x) => chip('open', `${t('open_item')}: ${x}`)),
+            (c.kinds || []).filter((k) => k !== 'open' && k !== 'confirmed').map((k) => chip(k))) : null,
+          raw(c.raw),
+          prevBox(c.id),
+          h('div', { 'data-note-for': c.id }))));
+    }
+    items.push(h('li', { class: 'sm-node' },
+      h('div', { class: 'sm-rail' }, h('span', { class: 'sm-num sm-num--edge' }, t('sm_end'))),
+      h('div', { class: 'sm-card sm-card--edge' }, h('p', { class: 'sm-role' }, t('sm_end_label')), h('p', {}, B.action || t('missing')))));
+
+    panel.append(block('flow-story', t('flow_title'), f.mode === 'multi' ? t('flow_multi') : t('flow_single'),
+      f.derived ? h('p', { class: 'small' }, t('flow_derived')) : null,
+      diagram,
+      B.storyIntro && B.storyIntro.text ? h('div', {}, h('p', { class: 'intro' }, B.storyIntro.text), raw(B.storyIntro.raw)) : null,
+      B.story.length ? h('ol', { class: 'storymap' }, items) : h('p', { class: 'empty' }, t('no_story'))));
+  }
+
+  // ---------- 03 design and 04 final: real mocks in scaled frames
+  const view = { device: 'pc', mode: 'single', active: '' };
+  const DEVICE_WIDTH = { pc: 1440, sp: 390 };
+  function lockCard(title, steps) {
+    return h('div', { class: 'lockcard' }, icon('lock'), h('h3', {}, title), h('ol', {}, steps.map((s) => h('li', {}, s))));
+  }
+  function frameFor(src, title, id) {
+    const port = h('div', { class: 'viewport', 'data-viewport': id || 'final' });
+    if (!src) { port.append(h('p', { class: 'viewport__missing' }, t(id ? 'missing_mock' : 'final_missing'))); return port; }
+    const frame = h('iframe', { src, title, loading: 'eager', 'data-frame': id || 'final' });
+    frame.addEventListener('load', () => {
+      try {
+        const doc = frame.contentDocument;
+        if (!doc || !doc.head) return;
+        const st = doc.createElement('style');
+        st.textContent = '.reveal, [data-reveal] { opacity: 1 !important; transform: none !important; }';
+        doc.head.append(st);
+      } catch { /* cross-origin or file:// */ }
+    });
+    port.append(frame);
+    return port;
+  }
+  function layoutFrames() {
+    const dw = DEVICE_WIDTH[view.device];
+    for (const port of document.querySelectorAll('[data-viewport]')) {
+      port.dataset.device = view.device;
+      const side = port.closest('.options') && port.closest('.options').dataset.mode === 'side';
+      const parent = port.parentElement;
+      const cs = getComputedStyle(parent);
+      const outer = Math.max(240, (parent.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)) || 320);
+      const cw = view.device === 'sp' ? Math.min(outer, side ? outer : 430) : outer;
+      port.style.width = `${cw}px`;
+      const scale = Math.min(1, cw / dw);
+      const vh = side ? Math.min(620, Math.max(420, window.innerHeight * 0.62)) : Math.min(900, Math.max(460, window.innerHeight * 0.74));
+      port.style.height = `${Math.round(vh)}px`;
+      for (const frame of port.querySelectorAll('iframe')) {
+        frame.style.width = `${dw}px`;
+        frame.style.height = `${Math.round(vh / scale)}px`;
+        frame.style.transform = `scale(${scale})`;
+      }
+    }
+  }
+  // Position inside the mock: index of the top-level section at the top of the view and the
+  // progress through it, so option B opens at the same chapter as option A.
+  function readPosition(frame) {
+    try {
+      const w = frame.contentWindow;
+      const doc = w.document;
+      const y = w.scrollY;
+      const secs = [...doc.querySelectorAll('[data-chapter], section, header')].filter((el) => !el.parentElement.closest('section, [data-chapter]'));
+      let idx = -1;
+      secs.forEach((el, i) => { if (el.getBoundingClientRect().top + y <= y + 2) idx = i; });
+      if (idx >= 0) {
+        const el = secs[idx];
+        const top = el.getBoundingClientRect().top + y;
+        return { idx, progress: (y - top) / Math.max(1, el.offsetHeight), ratio: y / Math.max(1, doc.documentElement.scrollHeight - w.innerHeight) };
+      }
+      return { idx: -1, progress: 0, ratio: y / Math.max(1, doc.documentElement.scrollHeight - w.innerHeight) };
+    } catch { return null; }
+  }
+  function applyPosition(frame, pos) {
+    if (!pos) return false;
+    try {
+      const w = frame.contentWindow;
+      const doc = w.document;
+      const secs = [...doc.querySelectorAll('[data-chapter], section, header')].filter((el) => !el.parentElement.closest('section, [data-chapter]'));
+      const el = pos.idx >= 0 ? secs[pos.idx] : null;
+      const y = el ? el.getBoundingClientRect().top + w.scrollY + pos.progress * el.offsetHeight : pos.ratio * (doc.documentElement.scrollHeight - w.innerHeight);
+      w.scrollTo(0, Math.max(0, y));
+      return true;
+    } catch { return false; }
+  }
+  function showOption(id) {
+    const prevFrame = view.active ? document.querySelector(`iframe[data-frame="${view.active}"]`) : null;
+    const pos = prevFrame && view.mode === 'single' ? readPosition(prevFrame) : null;
+    view.active = id;
+    for (const tab of document.querySelectorAll('[data-optab]')) tab.setAttribute('aria-selected', String(tab.dataset.optab === id));
+    for (const el of document.querySelectorAll('[data-option]')) el.hidden = view.mode === 'single' && el.dataset.option !== id;
+    layoutFrames();
+    const next = document.querySelector(`iframe[data-frame="${id}"]`);
+    if (next && pos) requestAnimationFrame(() => applyPosition(next, pos));
+  }
+  function setDevice(device) {
+    view.device = device;
+    for (const b of document.querySelectorAll('[data-device-btn]')) b.setAttribute('aria-pressed', String(b.dataset.deviceBtn === device));
+    layoutFrames();
+  }
+  function setMode(mode) {
+    view.mode = mode;
+    for (const b of document.querySelectorAll('[data-mode-btn]')) b.setAttribute('aria-pressed', String(b.dataset.modeBtn === mode));
+    const opts = document.querySelector('.options');
+    if (opts) opts.dataset.mode = mode;
+    const tabs = document.querySelector('.optabs');
+    if (tabs) tabs.hidden = mode !== 'single';
+    for (const el of document.querySelectorAll('[data-option]')) el.hidden = mode === 'single' && el.dataset.option !== view.active;
+    layoutFrames();
+  }
+  function toolbar(withMode) {
+    const seg = (label, items) => h('div', {}, h('span', { class: 'seg__label' }, label), h('div', { class: 'seg', role: 'group', 'aria-label': label }, items));
+    return h('div', { class: 'toolbar' },
+      seg(t('width'), [
+        h('button', { type: 'button', 'data-device-btn': 'pc', 'aria-pressed': 'true', onclick: () => setDevice('pc') }, t('w_pc')),
+        h('button', { type: 'button', 'data-device-btn': 'sp', 'aria-pressed': 'false', onclick: () => setDevice('sp') }, t('w_sp'))]),
+      withMode ? seg(t('mode'), [
+        h('button', { type: 'button', 'data-mode-btn': 'single', 'aria-pressed': 'true', onclick: () => setMode('single') }, t('m_single')),
+        h('button', { type: 'button', 'data-mode-btn': 'side', 'aria-pressed': 'false', onclick: () => setMode('side') }, t('m_side'))]) : null);
+  }
+
+  function renderDesign(panel) {
+    // Concept comparison: each option has its own opening scene and draft copy; design comparison
+    // (the default) shares one approved copy. Keys ending in _concept replace their plain versions.
+    const concept = (B.design && B.design.comparisonMode) === 'concept';
+    const tm = (key, ...args) => t(concept ? `${key}_concept` : key, ...args);
+    const rec = (B.design && B.design.recommendation) || null;
+    panel.dataset.comparisonMode = concept ? 'concept' : 'design';
+    panel.append(viewHead(t('v_design'), tm('v_design_sub')));
+    if (stageIndex < 1) { panel.append(lockCard(t('lock_design'), tm('lock_steps_design'))); return; }
+    const opts = B.design.options || [];
+    if (!opts.length) { panel.append(h('div', { class: 'lockcard' }, h('h3', {}, t('no_options')), h('p', {}, t('no_options_hint')))); return; }
+    view.active = opts[0].id;
+    if (!state.selectedOption && DATA.designChoice && DATA.designChoice.option) state.selectedOption = DATA.designChoice.option;
+    panel.append(h('p', { class: 'shared', 'data-comparison-note': '' }, icon('check'), h('span', {}, B.design.sharedCopySummary || tm('shared_default'))));
+    if (rec && (rec.option || rec.reason)) {
+      panel.append(h('div', { class: 'recommend', 'data-recommendation': rec.option || '' },
+        h('p', { class: 'recommend__head' }, rec.option ? t('rec_head', rec.option) : t('rec_head_none')),
+        rec.reason ? h('p', {}, rec.reason) : null));
+    }
+    const video = videoPlanBox();
+    if (video) panel.append(video);
+    if (DATA.designChoice && DATA.designChoice.option) panel.append(h('p', { class: 'small', 'data-design-choice': DATA.designChoice.option }, t('chosen_now', DATA.designChoice.option)));
+    panel.append(toolbar(true));
+    panel.append(h('div', { class: 'optabs', role: 'tablist', 'aria-label': t('v_design') }, opts.map((o) => h('button', {
+      class: 'optab', type: 'button', role: 'tab', 'data-optab': o.id, 'aria-selected': String(o.id === view.active), onclick: () => showOption(o.id),
+    }, h('b', {}, t('opt', o.id)), h('span', {}, o.title), rec && rec.option === o.id ? h('span', { class: 'optab__rec' }, t('rec_badge')) : null))));
+    panel.append(h('p', { class: 'small' }, t('sync_note')));
+    panel.append(h('div', { class: 'options', 'data-mode': 'single' }, opts.map((o) => h('section', { class: 'option block', 'data-option': o.id, id: `block-option-${o.id}`, 'data-target': `option-${o.id}`, hidden: o.id !== view.active },
+      h('div', { class: 'option__head' },
+        h('div', {}, h('p', {}, h('span', { class: 'option__id' }, t('opt', o.id)), ' ', h('span', { class: 'option__title' }, o.title)), o.intent ? h('p', { class: 'option__intent' }, o.intent) : null,
+          (o.adoptedReferences || []).length ? h('ul', { class: 'option__refs', 'aria-label': t('refs_label'), 'data-adopted-refs': o.id }, o.adoptedReferences.map((r) => h('li', {},
+            r.url ? h('a', { href: r.url, target: '_blank', rel: 'noopener' }, r.text) : r.text, r.depth ? ` (${r.depth})` : ''))) : null),
+        h('div', { class: 'option__links' }, o.src ? h('a', { href: o.src, target: '_blank', rel: 'noopener' }, icon('open'), t('open_tab')) : null, noteBtn(`option-${o.id}`))),
+      frameFor(o.src, `${t('opt', o.id)} ${o.title}`, o.id),
+      prevBox(`option-${o.id}`),
+      h('div', { 'data-note-for': `option-${o.id}` })))));
+
+    const radios = [...opts.map((o) => ({ value: o.id, label: t('choose_opt', o.id, o.title) })), { value: 'none', label: t('choose_none') }];
+    const keep = h('textarea', { id: 'keep-elements' });
+    keep.value = state.keepElements || '';
+    keep.addEventListener('input', () => { state.keepElements = keep.value; saveState(); });
+    const changes = h('textarea', { id: 'design-changes' });
+    changes.value = state.comments['design-choice'] || '';
+    changes.addEventListener('input', () => { if (changes.value.trim()) state.comments['design-choice'] = changes.value; else delete state.comments['design-choice']; saveState(); refreshNotes(); });
+    panel.append(block('design-choice', t('choose_title'), null, h('div', { class: 'choice' },
+      h('fieldset', {}, h('legend', {}, t('choose_legend')), h('div', { class: 'choice__grid' }, radios.map((r) => {
+        const input = h('input', { type: 'radio', name: 'selected-option', value: r.value, 'data-select-option': r.value });
+        input.checked = state.selectedOption === r.value;
+        input.addEventListener('change', () => { state.selectedOption = r.value; saveState(); });
+        return h('label', { class: 'pill' }, input, h('span', {}, r.label));
+      }))),
+      h('label', { class: 'field', for: 'keep-elements' }, t('keep_label')), keep,
+      h('label', { class: 'field', for: 'design-changes' }, t('changes_label')), changes)));
+  }
+
+  function renderFinal(panel) {
+    panel.append(viewHead(t('v_final'), t('v_final_sub')));
+    if (stageIndex < 2) { panel.append(lockCard(t('lock_final'), t('lock_steps_final'))); return; }
+    const F = B.final;
+    const choice = F.selectedOption || (DATA.designChoice && DATA.designChoice.option) || '';
+    const opt = (B.design.options || []).find((o) => o.id === choice);
+    panel.append(block('final', t('final_frame'), null,
+      choice ? h('p', { class: 'alert alert--ok' }, icon('check'), h('span', {}, t('final_choice', `${choice}${opt ? ` ${opt.title}` : ''}`))) : null,
+      DATA.designChoice && DATA.designChoice.keepElements ? h('div', {}, h('p', { class: 'small' }, t('final_keep')), h('p', {}, DATA.designChoice.keepElements)) : null,
+      F.summary ? h('div', {}, h('p', { class: 'small' }, t('final_summary')), h('p', {}, F.summary)) : null,
+      videoPlanBox(),
+      toolbar(false),
+      F.src ? h('p', { class: 'option__links' }, h('a', { href: F.src, target: '_blank', rel: 'noopener' }, icon('open'), t('open_tab'))) : null,
+      frameFor(F.src, t('final_frame'), '')));
+  }
+
+  // ---------- stepper
+  const VIEWS = ['plan', 'story', 'design', 'final'];
+  const stepState = (v) => {
+    const order = { plan: 0, story: 0, design: 1, final: 2 }[v];
+    if (order < stageIndex) return 'done';
+    if (order === stageIndex) return 'current';
+    return 'locked';
+  };
+  function selectView(name, focus) {
+    for (const id of VIEWS) {
+      const tab = document.getElementById(`step-${id}`);
+      const panel = document.getElementById(`view-${id}`);
+      const on = id === name;
+      tab.setAttribute('aria-selected', String(on));
+      tab.tabIndex = on ? 0 : -1;
+      panel.hidden = !on;
+      if (on && focus) tab.focus();
+    }
+    document.documentElement.dataset.view = name;
+    layoutFrames();
+  }
+  function setupStepper() {
+    for (const id of VIEWS) {
+      const tab = document.getElementById(`step-${id}`);
+      const s = stepState(id);
+      tab.dataset.state = s;
+      tab.querySelector('[data-state-for]').textContent = s === 'done' ? ((id === 'plan' || id === 'story') && DATA.planChanged ? t('st_review') : t('st_done')) : s === 'current' ? t('st_current') : t('st_locked');
+      tab.addEventListener('click', () => selectView(id));
+    }
+    document.getElementById('stepper').addEventListener('keydown', (e) => {
+      const current = VIEWS.findIndex((id) => document.getElementById(`step-${id}`).getAttribute('aria-selected') === 'true');
+      let next = null;
+      if (e.key === 'ArrowRight') next = (current + 1) % VIEWS.length;
+      if (e.key === 'ArrowLeft') next = (current - 1 + VIEWS.length) % VIEWS.length;
+      if (e.key === 'Home') next = 0;
+      if (e.key === 'End') next = VIEWS.length - 1;
+      if (next !== null) { e.preventDefault(); selectView(VIEWS[next], true); }
+    });
+  }
+
+  // ---------- note dialog
+  let noteTarget = '';
+  function openNote(id) {
+    noteTarget = id;
+    const dlg = document.getElementById('note-dialog');
+    document.getElementById('note-title').textContent = targetTitle(id);
+    document.getElementById('note-prev').replaceChildren(prevBox(id) || '');
+    const area = document.getElementById('note-text');
+    area.value = state.comments[id] || '';
+    document.getElementById('note-delete').hidden = !state.comments[id];
+    dlg.showModal();
+    area.focus();
+  }
+  function setupNoteDialog() {
+    const dlg = document.getElementById('note-dialog');
+    document.getElementById('note-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const value = document.getElementById('note-text').value.trim();
+      if (value) state.comments[noteTarget] = value; else delete state.comments[noteTarget];
+      saveState();
+      refreshNotes();
+      const changes = document.getElementById('design-changes');
+      if (changes && noteTarget === 'design-choice') changes.value = state.comments['design-choice'] || '';
+      dlg.close();
+    });
+    document.getElementById('note-delete').addEventListener('click', () => {
+      delete state.comments[noteTarget];
+      saveState();
+      refreshNotes();
+      dlg.close();
+    });
+    document.getElementById('note-cancel').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('close', () => {
+      const btn = document.querySelector(`[data-note-btn="${CSS.escape(noteTarget)}"]`);
+      if (btn) btn.focus();
+    });
+  }
+
+  // ---------- review dialog and export
+  function decisionChoices() {
+    return (B.decisions || []).filter((d) => state.decisionChoices[d.id]).map((d) => ({ id: d.id, topic: d.topic, choice: state.decisionChoices[d.id] }));
+  }
+  function payload(decision) {
+    const now = new Date().toISOString();
+    const selected = DATA.stage === 'design' ? (state.selectedOption || '') : '';
+    const p = {
+      format: DATA.format,
+      rev: DATA.rev,
+      planRev: DATA.planRev,
+      stage: DATA.stage,
+      decision,
+      reviewedAt: now,
+      overallNote: state.overallNote || '',
+      previousRev: DATA.prev && DATA.prev.rev ? DATA.prev.rev : null,
+      selectedOption: selected || null,
+      keepElements: DATA.stage === 'design' ? (state.keepElements || '') : '',
+      decisionChoices: decisionChoices(),
+      planApproval: DATA.stage === 'plan' && decision === 'approved' ? { rev: DATA.rev, planRev: DATA.planRev, at: now } : (DATA.planApproval || null),
+      designChoice: DATA.stage === 'design' && decision === 'approved' && /^[A-Z]$/.test(selected) ? { option: selected, keepElements: state.keepElements || '', at: now, rev: DATA.rev } : (DATA.designChoice || null),
+      comments: DATA.targets.filter((x) => state.comments[x.id]).map((x) => ({ targetId: x.id, sectionTitle: x.title, comment: state.comments[x.id] })),
+    };
+    return p;
+  }
+  function toMarkdown(p) {
+    const out = [t('md_title', DATA.title), '',
+      `- ${t('md_rev')}: ${p.rev}`,
+      `- ${t('md_stage')}: ${p.stage}`,
+      `- ${t('md_decision')}: ${p.decision === 'approved' ? t('decision_approved') : t('decision_changes')} (${p.decision})`,
+      `- ${t('md_at')}: ${p.reviewedAt}`];
+    if (p.previousRev) out.push(`- ${t('md_prev')}: ${p.previousRev}`);
+    if (p.selectedOption) out.push(`- ${t('md_option')}: ${p.selectedOption}`);
+    if (p.keepElements) out.push('', `## ${t('md_keep')}`, '', p.keepElements);
+    if (p.decisionChoices.length) out.push('', `## ${t('md_choices')}`, '', ...p.decisionChoices.map((c) => `- ${c.topic}: ${c.choice}`));
+    out.push('', `## ${t('md_overall')}`, '', p.overallNote || t('md_none'), '', `## ${t('md_notes')}`, '');
+    if (!p.comments.length) out.push(t('md_none'), '');
+    for (const c of p.comments) out.push(`### ${c.sectionTitle} (\`${c.targetId}\`)`, '', c.comment, '');
+    out.push('<!-- brief-review-data', JSON.stringify(p, null, 2).replace(/--/g, '-\\u002d'), '-->', '');
+    return out.join('\n');
+  }
+  function download(name, text, type) {
+    const blob = new Blob([text], { type: `${type};charset=utf-8` });
+    const url = URL.createObjectURL(blob);
+    const a = h('a', { href: url, download: name });
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  async function copyText(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      const area = h('textarea', { style: 'position:fixed;left:-9999px;top:0' });
+      area.value = text;
+      document.body.append(area);
+      area.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch { ok = false; }
+      area.remove();
+      return ok;
+    }
+  }
+  function recordDecision(decision) {
+    state.decision = decision;
+    state.decidedAt = new Date().toISOString();
+    saveState();
+    renderStatus();
+  }
+  function openReview(mode) {
+    const dlg = document.getElementById('review-dialog');
+    let decision = mode === 'list' ? '' : mode;
+    let title = t('review_list_title');
+    let explain = t('review_list_explain');
+    let blocked = '';
+    if (mode === 'changes_requested') { title = t('review_changes_title'); explain = t('review_changes_explain'); }
+    if (mode === 'approved') {
+      title = DATA.stage === 'final' ? t('review_final_title') : t('review_plan_title');
+      explain = DATA.stage === 'final' ? t('review_final_explain', DATA.rev) : t('review_plan_explain', DATA.rev);
+    }
+    if (mode === 'design') {
+      title = t('review_design_title');
+      explain = t('review_design_explain');
+      decision = state.selectedOption === 'none' ? 'changes_requested' : 'approved';
+      if (!state.selectedOption) blocked = t('need_choice');
+    }
+    document.getElementById('review-title').textContent = title;
+    document.getElementById('review-explain').textContent = explain;
+    const summary = [];
+    if (DATA.stage === 'design' && mode !== 'list') {
+      summary.push(state.selectedOption ? (state.selectedOption === 'none' ? t('sum_none') : t('sum_choice', state.selectedOption)) : t('need_choice'));
+      if (state.keepElements) summary.push(`${t('sum_keep')}: ${state.keepElements}`);
+    }
+    const choices = decisionChoices();
+    if (choices.length) summary.push(`${t('sum_decisions')}: ${choices.map((c) => `${c.topic} → ${c.choice}`).join(' / ')}`);
+    document.getElementById('review-summary').replaceChildren(summary.length ? h('ul', { class: 'dlg__list' }, summary.map((s) => h('li', {}, h('p', {}, s)))) : '');
+    const notes = DATA.targets.filter((x) => state.comments[x.id]);
+    document.getElementById('review-list').replaceChildren(notes.length
+      ? h('ul', { class: 'dlg__list' }, notes.map((x) => h('li', {}, h('b', {}, x.title), h('p', {}, state.comments[x.id]))))
+      : h('p', { class: 'empty' }, t('no_notes')));
+    const overall = document.getElementById('overall-note');
+    overall.value = state.overallNote || '';
+    const known = new Set(DATA.targets.map((x) => x.id));
+    const orphans = DATA.prev ? DATA.prev.comments.filter((c) => !known.has(c.targetId)) : [];
+    const prevOverall = DATA.prev && DATA.prev.overallNote ? [{ sectionTitle: t('overall_label'), comment: DATA.prev.overallNote }] : [];
+    const old = [...prevOverall, ...orphans];
+    document.getElementById('review-orphans').replaceChildren(old.length
+      ? h('details', { class: 'prev' }, h('summary', {}, t('orphans_title')), h('ul', {}, old.map((c) => h('li', {}, `${c.sectionTitle}: ${c.comment}`))))
+      : '');
+    const toast = document.getElementById('review-toast');
+    toast.textContent = blocked;
+    const actions = document.getElementById('review-actions');
+    actions.replaceChildren();
+    if (mode === 'list') {
+      actions.append(h('button', { class: 'btn', type: 'button', onclick: () => dlg.close() }, t('close')));
+    } else {
+      const exportAs = (kind) => async () => {
+        state.overallNote = overall.value.trim();
+        saveState();
+        const p = payload(decision);
+        if (kind === 'json') { const name = `${DATA.slug}.review.json`; download(name, `${JSON.stringify(p, null, 2)}\n`, 'application/json'); toast.textContent = t('saved', name); }
+        if (kind === 'md') { const name = `${DATA.slug}.review.md`; download(name, toMarkdown(p), 'text/markdown'); toast.textContent = t('saved', name); }
+        if (kind === 'copy') toast.textContent = (await copyText(toMarkdown(p))) ? t('copied') : t('copy_failed');
+        recordDecision(decision);
+      };
+      // Copying is the shortest hand-off, so the copy button carries the primary style.
+      const cls = decision === 'approved' ? 'btn btn--approve' : 'btn btn--pen';
+      const btns = [
+        h('button', { class: 'btn', type: 'button', onclick: exportAs('md'), 'data-export': 'md' }, t('export_md')),
+        h('button', { class: 'btn', type: 'button', onclick: exportAs('json'), 'data-export': 'json' }, t('export_json')),
+        h('button', { class: cls, type: 'button', onclick: exportAs('copy'), 'data-export': 'copy' }, icon('copy'), t('copy_md'))];
+      for (const b of btns) b.disabled = Boolean(blocked);
+      actions.append(h('button', { class: 'btn', type: 'button', onclick: () => dlg.close() }, t('close')), ...btns);
+    }
+    overall.oninput = () => { state.overallNote = overall.value; saveState(); };
+    dlg.showModal();
+  }
+
+  // ---------- boot
+  renderHeader();
+  renderPlan(document.getElementById('view-plan'));
+  renderStory(document.getElementById('view-story'));
+  renderDesign(document.getElementById('view-design'));
+  renderFinal(document.getElementById('view-final'));
+  setupStepper();
+  setupNoteDialog();
+  refreshNotes();
+  selectView(DATA.stage === 'final' ? 'final' : DATA.stage === 'design' ? 'design' : 'plan');
+  window.addEventListener('resize', layoutFrames);
+})();
+</script>
+</body>
+</html>
