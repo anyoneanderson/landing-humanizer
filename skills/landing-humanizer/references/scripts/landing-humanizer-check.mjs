@@ -3598,6 +3598,14 @@ function expandTargets(rawTargets, { followImports = false } = {}) {
     } else {
       const ext = extname(abs).toLowerCase();
       pushFileTarget(classifyTargetExt(ext), abs);
+      if (followImports && /^page\.(?:tsx|jsx)$/i.test(basename(abs))) {
+        for (const sibName of ['layout.tsx', 'layout.jsx']) {
+          const sibPath = join(dirname(abs), sibName);
+          if (existsSync(sibPath) && statSync(sibPath).isFile()) {
+            pushFileTarget('component', sibPath);
+          }
+        }
+      }
     }
   }
 

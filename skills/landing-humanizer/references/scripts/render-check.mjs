@@ -173,7 +173,20 @@ async function activateScrollReveals(page) {
       await delay(40);
     }
     window.scrollTo({ top: 0, behavior: 'instant' });
-    await delay(60);
+    await delay(300);
+    if (typeof document.getAnimations === 'function') {
+      const shortTransitions = document.getAnimations().filter((a) => {
+        if (a.playState !== 'running') return false;
+        const dur = Number(a.effect?.getComputedTiming?.().duration);
+        return Number.isFinite(dur) && dur > 0 && dur <= 1500;
+      });
+      if (shortTransitions.length > 0) {
+        await Promise.race([
+          Promise.allSettled(shortTransitions.map((a) => a.finished)),
+          delay(200),
+        ]);
+      }
+    }
   });
 }
 
@@ -261,7 +274,8 @@ async function inspectViewportDom(page, viewportLabel) {
       }
     }
 
-    // Color & luminance helpers for rule 4
+    // Color & luminance helpers for rule 4 (with 1x1 canvas fallback for oklab/oklch/color())
+    let colorProbeCtx = null;
     const parseRgba = (str) => {
       if (!str || str === 'transparent') return [0, 0, 0, 0];
       const m = /rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)(?:[\s,/]+([\d.]+))?\s*\)/i.exec(str);
@@ -274,6 +288,24 @@ async function inspectViewportDom(page, viewportLabel) {
           Number(srgb[3]) * 255,
           srgb[4] === undefined ? 1 : Number(srgb[4]),
         ];
+      }
+      try {
+        if (!colorProbeCtx) {
+          const cv = document.createElement('canvas');
+          cv.width = 1;
+          cv.height = 1;
+          colorProbeCtx = cv.getContext('2d', { willReadFrequently: true });
+        }
+        if (colorProbeCtx) {
+          colorProbeCtx.clearRect(0, 0, 1, 1);
+          colorProbeCtx.fillStyle = 'rgba(0, 0, 0, 0)';
+          colorProbeCtx.fillStyle = str;
+          colorProbeCtx.fillRect(0, 0, 1, 1);
+          const d = colorProbeCtx.getImageData(0, 0, 1, 1).data;
+          return [d[0], d[1], d[2], d[3] / 255];
+        }
+      } catch {
+        // Ignore unsupported color strings
       }
       return [0, 0, 0, 0];
     };
