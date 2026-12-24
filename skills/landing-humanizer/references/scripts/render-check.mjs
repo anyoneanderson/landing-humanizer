@@ -167,13 +167,14 @@ async function activateScrollReveals(page) {
   await page.evaluate(async () => {
     const delay = (ms) => new Promise((r) => setTimeout(r, ms));
     const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    if (maxScroll <= 0) return;
     const steps = Math.min(8, Math.ceil(maxScroll / Math.max(1, window.innerHeight)));
     for (let i = 1; i <= steps; i++) {
       window.scrollTo({ top: Math.round((maxScroll * i) / steps), behavior: 'instant' });
       await delay(40);
     }
     window.scrollTo({ top: 0, behavior: 'instant' });
-    await delay(300);
+    await delay(60);
     if (typeof document.getAnimations === 'function') {
       const shortTransitions = document.getAnimations().filter((a) => {
         if (a.playState !== 'running') return false;
@@ -183,7 +184,7 @@ async function activateScrollReveals(page) {
       if (shortTransitions.length > 0) {
         await Promise.race([
           Promise.allSettled(shortTransitions.map((a) => a.finished)),
-          delay(200),
+          delay(300),
         ]);
       }
     }
