@@ -81,8 +81,8 @@
 | `T07` | `knockout-highlight-statement` | キーフレーズだけに色座布団を敷く抜き文字見出しブロック | 見出しの要の語句にだけ色の座布団を敷く | #typography-led #high-jump | — |
 | `T08` | `airy-three-numerals` | 余白に大きく置く最大3個の数値ハイライト | 2〜3個の大きな数字を単位と同じ行で余白に置き、枠も下の説明も付けない | #typography-led #event-campaign | — |
 | `T09` | `centered-english-chapter-head` | 説明文を置かない中央配置の英語1語〜2語章見出し | 十分な上下の余白の中央に、`Services`、`Open Source`、`Works` のような1〜2語の英語 `<h2>` だけを単独で置き、肩見出しも説明の `<p>` も付けずに直下の実物へつなぐ | #brand-site #corporate #typography-led #clean-gothic | — |
-| `T10` | `ruled-split-chapter-head` | 上端1px細線と左大判英語見出し・右一覧リンクの章頭 | 横幅いっぱいの 1px の上罫線の下に、左に大判の英語 `<h2>`、右端に控えめな一覧リンク1つだけを同じベースラインで並べ、説明の `<p>` は置かない | #brand-site #corporate #typography-led #sharp-grid | — |
-| `T11` | `hairline-noun-chapter-head` | 短い横細線と抑制した名詞見出しの章頭 | 28px の短い横細線の隣に、`Open Source` や `Principal` のような抑制した名詞の `<h2>` だけを置き、肩見出しも説明の `<p>` も付けない | #brand-site #corporate #consulting-firm #typography-led | — |
+| `T10` | `ruled-split-chapter-head` | 上端1px細線と左大判英語見出し・右一覧リンクの章頭 | ページ中盤の章頭として横幅いっぱいの 1px 上罫線の下に左の大判英語 `<h2>` と任意の控えめな別ルート遷移リンク1つを同じベースラインで並べ、説明の `<p>` は置かない（下層ページの冒頭 `<h1>` ページ内 `#anchor` 目次には使わず、適切な遷移先がないときは右上リンクを埋め草で足さずに省略する） | #brand-site #corporate #typography-led #sharp-grid | — |
+| `T11` | `hairline-noun-chapter-head` | 短い横細線と抑制した名詞見出しの章頭 | 28px の短い横細線の隣に、`Open Source` や `Principal` のような抑制した名詞の `<h2>` だけを置き、肩見出しも説明の `<p>` も付けない（直下の順序性のない並列項目に `01 / 02 / 03` の連番を振らない） | #brand-site #corporate #consulting-firm #typography-led | — |
 
 ### 3.3 製品の見せ方と実績（`04-product-and-proof.html`、`U01`–`U15`）
 
@@ -120,7 +120,7 @@
 | `S06` | `clean-faq-accordion` | アコーディオン FAQ | 問いは1行、文は開いた答えの中にだけ書く | #subtle-motion #clean-gothic | — |
 | `S07` | `personal-agenda-ics-builder` | マイ時間割の選択と .ics カレンダー書き出し | 1行タイムテーブルから聞きたい講演を選び、選択中リストの確認と .ics 予定表の保存まで行う | #event-campaign #interactive-ui #sharp-grid | — |
 | `S08` | `role-handover-accordion` | 1行募集職種一覧から面談モーダルへの選択引き継ぎ | 説明文や折り畳みのない1行の職種一覧で『話を聞く』を押すと、職種を引き継いだ状態で面談相談が開く | #recruit #interactive-ui #clean-gothic | — |
-| `S09` | `principal-monochrome-profile` | 余白と細線事実行で格を見せる静謐な代表・人物プロフィール | 見出しと名前・役職を両列にまたがる1行目に置き、その下で 3:4 の白黒の肖像と、設計・実装歴、特許、執筆、公開ソフトウェアを罫線で区切った1行ずつの事実を、写真の上端と罫線の上端をそろえて並べる。下に著作一覧への控えめなリンクを置き、売り文句や経歴の長文は書かない。代表本人が設計から実装まで担う事務所や、代表の経歴が依頼の決め手になるページに向く。確かめられる事実が4行に満たないときは使わない | #corporate #brand-site #consulting-firm #photo-heavy #clean-gothic | `principal.jpg` |
+| `S09` | `principal-monochrome-profile` | 余白と細線事実行で格を見せる静謐な代表・人物プロフィール | 見出しと名前・役職を両列にまたがる1行目に置き、その下で 3:4 の白黒の肖像と、設計・実装歴、特許、執筆、公開ソフトウェアを罫線で区切った1行ずつの事実を、写真の上端と罫線の上端をそろえて並べる。下に著作一覧への控えめなリンクを置き、売り文句や経歴の長文は書かず、順序性のない行に `01 / 02 / 03` の番号を振らず、`S09` の `<dl>` 台帳は1ページ最大1箇所にとどめる。代表本人が設計から実装まで担う事務所や、代表の経歴が依頼の決め手になるページに向く。確かめられる事実が4行に満たないときは使わない | #corporate #brand-site #consulting-firm #photo-heavy #clean-gothic | `principal.jpg` |
 
 ### 3.5 申込み・購入とページの枠（`06-conversion-and-shell.html`、`C01`–`C11`）
 

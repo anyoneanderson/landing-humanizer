@@ -5,7 +5,7 @@
 各規則の末尾に、`references/scripts/landing-humanizer-check.mjs` が検出する規則 ID を書く。ID がない規則は機械では検出しないので、提示前に自分で読み返して確かめる。
 写真の選び方、画像の生成、動画の演出は `art-direction.ja.md` に書く。
 
-## 文字の予算: 短い依頼を言葉で水増ししない
+## 文字の予算と短い依頼の水増し禁止
 
 この節は最初の規則であり、ほかのすべての節より優先する。
 
@@ -48,7 +48,7 @@
 
 ヒーローの見出しの下には、1 行を置かない形をまず考える。置くときは、`。` のない 30 字以内の名詞句で、業種や頼める相手を補う自然な表現を一つだけ書く。人物の肩書きや属性を詰め込んだ句（「経営者でありコードも書く代表・氏名」のように二つの顔を 1 行で説明する句）は書かない。人の多面性は、次の章からの仕事と根拠で見せる。
 
-検出: `ai-poem-headline`
+検出規則は `ai-poem-headline`。
 
 ### 1.2 会社名と人名は、業種に合う架空の名前にする
 
@@ -56,7 +56,7 @@
 
 `Lorem ipsum`、`サンプル株式会社`、`株式会社サンプル`、`山田太郎`、`鈴木花子`、`〇〇株式会社`、`テキストが入ります`、`ここに説明文` は書かない。
 
-検出: `cliche-dummy-copy`
+検出規則は `cliche-dummy-copy`。
 
 ### 1.3 実測の数値は注記なしで 1 行に書く
 
@@ -70,13 +70,13 @@
 
 `99.9%`、`99%`、`No.1`、`ナンバーワン`、`圧倒的No.1`、`国内最大級`、`日本最大級`、`業界最大級`、`満足度98%`、`10,000社以上` は、横に注記があってもなくても FAIL になる。小さく具体的な実測の数値に置き換えるか、削る。`世界初`、`日本初`、`国内初`、`業界初` は WARN にとどめる。公開済みの沿革のような客観的な事実と出典があるときだけ残し、宣伝文句なら削る。`[data-ui-preview]` の中の製品のデータは宣伝文句ではないので検査しない。
 
-検出: `ungrounded-hype-statistic`
+検出規則は `ungrounded-hype-statistic`。
 
 ### 1.5 一つの場面では、同じことを一度だけ言う
 
 同じ場面、同じ判断の中で、一つの事実を言い換えて重ねない。予約の枠に「空きあり」「残席あり」「ご予約可能」を並べたり、社名を出したヘッダーの直下にもう一度社名を書いたりしない。役割のある再掲は残す。料金の近くに置く必須の条件や、スクロールした先で読み手が押す離れた申し込みボタンがその例である。ヘッダーのロゴとは別に、ヒーローの映像や写真の中央にブランドのロゴを据える演出も、空間の意図による再掲であり、重複に数えない。この再掲が成り立つのは、輪郭の鮮明なベクターか高解像度の紋章を意図して中央に据えるとき、またはヒーローの上ではヘッダーのロゴを隠してスクロールで出すときに限る。公式のロゴが解像度の低い横長の PNG なら、ヘッダーの左上に1回だけ置き、ヒーローに重ねて粗く見せない。
 
-### 1.6 見出しの形をそろえすぎない
+### 1.6 見出しの形の変化
 
 すべての見出しを、読点で二拍に割る形（「〜を、〜。」「〜から、〜」「〜でも、〜」）にしない。同じ字数の予算のまま、一息で言い切る見出しや体言で止める見出しを混ぜる。「川の音で目覚める四棟だけの森」「作る前に業務の形を図にする」のように書く。
 
@@ -86,7 +86,7 @@
 
 3 等分のカードのセクションが続くページは、生成されたページの典型である。3 列のカードグリッドは、隣り合うセクションで続けて使わない。次のセクションも項目を並べるなら、マガジン風のモザイク（`V06`）、重なるカード（`U04`）、大きな番号と写真（`T02`）のように系統の違うパーツに切り替える。
 
-検出: `stacked-three-card-grids`（隣り合う最上位の `<section>` が、どちらも `repeat(3,` か、`grid-3`、`cols-3`、`three-col`、`cards-3` のクラス名を使っている）
+検出規則は `stacked-three-card-grids`（隣り合う最上位の `<section>` が、どちらも `repeat(3,` か、`grid-3`、`cols-3`、`three-col`、`cards-3` のクラス名を使っている）。
 
 ### 2.2 セクションごとに形を変える
 
@@ -105,13 +105,13 @@
 
 パーツ集は、ページを埋めるための型の一覧ではなく、凡庸な形に崩れやすい区画の下敷きである。パーツは「1章につき1パーツ固定」の縦割りではなく、空間の骨組み（`H18`、`V16`、`U14`）、文字とスクロールの演出（`X01`〜`X09`。`H18` の映像ヒーローに `X03` の枠破り演出を重ねるときにマーカーの手書き文字をそのまま写さず、明朝イタリックと `1px` の光学照準枠へ置き換えるように、筆致と書体はブランドの調子に合わせる）、4種の視覚メディア（実写写真、構造 SVG 図解、イラストやスタジオ造形、動く組版 UI）の3面を掛け合わせて組む。また、空間の骨組みと見本の中身を切り離して扱う。`V16` は「吹き出しパーツ」ではなく外側背表紙つきの約 180px 段違い2列の非対称な骨組みであり、`V13` や `U11` と同じくカードの中身は領域に合う写真、構造 SVG 図解、動く UI 窓、仕様へ差し替える。ヒーローと中盤で判断を決める章は、参考サイトや商材に固有の造形で組む `Custom` を最初から候補に入れる。料金、FAQ、比較、職種一覧、写真の見開き、面積差の区画のような実務の区画はパーツの骨格から組み、比率や要素は案件に合わせて変えてよい。大きく作り替えた区画は `data-part` を外して `Custom` として扱う。見出しだけで成り立つパーツに文を足す改造では、必ず外す。
 
-ヒーローより下で、視覚素材（`<img>`、`<picture>`、`<video>`、`<canvas>`、`[data-ui-preview]`、幅 120 以上の図の `<svg>`）も `<form>`、`<table>`、`<details>` も持たず、上下の罫線で区切った行の一覧だけで組んだ区画を 3 つ以上続けない。面積差の区画（`U11`）、動く実物の窓（`U12`）、面積の対比（`U13`）、写真、図解、明暗の転換のどれかで流れを変える。チェッカーは、この続き方を `repeated-hairline-row-sections` として FAIL にする。
+ヒーローより下で、視覚素材（`<img>`、`<picture>`、`<video>`、`<canvas>`、`[data-ui-preview]`、幅 120 以上の図の `<svg>`）も `<form>`、`<table>`、`<details>` も持たず、上下の罫線で区切った行の一覧だけで組んだ区画を 3 つ以上続けない。`.tsx` / `.astro` のルートでも同様に、`T10`・`T11`・`S09`・`<dl>` の横罫線行セクションを連続させる構成や全セクションの 40% 超を `<dl>`・`<table>`・`<details>` の台帳で埋める構成は FAIL となり（`repeated-hairline-row-sections`、`table-heavy-page-ratio`）、`<ul>`・`<dl>`・カード並びの順序性のない並列項目へ装飾の `01 / 02 / 03` ゼロ埋め連番を振る記述も FAIL になる（`repeated-hairline-row-sections`。連番は `<ol>` の手順か切替操作に限定する）。非対称2列見開き（`V13`・`V16`）、面積差の区画（`U11`・`U14`）、動く実物の窓（`U12`）、面積の対比（`U13`）、写真、図解、明暗の転換のどれかで流れを変える。
 
 ### 2.3 ヒーローに実物の視覚素材を置く
 
 見出しとぼかしたグラデーションとボタン 2 つだけのヒーローは、製品について何も伝えない。最初の `<section>`（または `[data-hero]`）には、`<img>`、`<picture>`、`<video>`、図の `<svg>`（`data-diagram` 付き、または `viewBox` の幅が 120 以上）、`data-ui-preview` を付けた HTML の製品画面のどれかを一つ以上置く。`#typography-led` のページは対象外で、文字組とグリッドでヒーローを作る。
 
-検出: `abstract-hero-no-visual`
+検出規則は `abstract-hero-no-visual`。
 
 ### 2.4 比較表は正直に書く
 
@@ -122,7 +122,7 @@
 | 従来の方法: × × × | 従来の方法: 「紙で記入し、翌日に事務所で転記」 |
 | 他社: × | 他社: 「CSV 出力のみ。API は上位プランで提供」 |
 
-検出: `dishonest-comparison-table`（`[data-comparison]`、または `他社` か `従来` を含む表で、一つの行か列に `×`/`✕` だけのセルが 3 つ以上ある）
+検出規則は `dishonest-comparison-table`（`[data-comparison]`、または `他社` か `従来` を含む表で、一つの行か列に `×`/`✕` だけのセルが 3 つ以上ある）。
 
 ### 2.5 申し込みボタンは動作で書き、道を 2 つ用意する
 
@@ -130,7 +130,7 @@
 - 決めている訪問者向けの主な道（申し込み、購入、予約）と、まだ迷っている訪問者向けの軽い道（資料請求、相談、見学）を用意する。軽い道のボタンは、2 色目の塗りではなく 1px の枠線にする。
 - ヒーローと締めの帯（`C05`）で、主なボタンに同じ文言を使う。
 
-検出: `arrow-glyph-in-cta`
+検出規則は `arrow-glyph-in-cta`。
 
 ### 2.6 主導線の造形は1ページに1種だけ選ぶ
 
@@ -152,7 +152,7 @@
 - 硬いオフセット影（`box-shadow: 5px 5px 0 ...`）を複数のボタンや枠に使い回さない。通常のボタン、フォーム送信（`C04`）、2色ブロックの導線（`H13`）は影なし（`box-shadow: none`）のフラットな塗りや細枠ピルで端正に組む。
 - 文字の矢印だけでなく、右向きの矢印 `<svg>` や「カプセル右端の白丸矢印」「細線＋丸囲み矢印」も乱用しない。動詞で言い切るラベルやアイコン＋ピル、反転する仕様札（`募集要項を見る`、`話を聞く`、`PDF を開く`）を使う。
 
-### 2.7 切り抜きや傾きはヒーローに絞り、下層は単調にしない
+### 2.7 ヒーローへの造形集約と下層の単調さ回避
 
 1ページに置く目立つ造形は1つで、置き場所はヒーローにする。アーチ形に抜いた写真（`H15`）、傾けた札（`H16`）、モアレの線と巨大な文字（`H17`）など、輪郭が独自のヒーローの構図を使う。
 
@@ -164,11 +164,11 @@
 - 写真と題材が噛み合わない組み合わせ（API 設計の見出しの横にオーク長机の室内写真を置く、ブラウザ3点枠の中に生身の人物写真を入れる等）を絶対にしない。ブラウザ・端末枠には HTML/CSS で組んだ製品画面だけを入れ、合う実写がない題材は `#ui-diagram-led` や `#typography-led` で組む。
 - 下層の実務パーツは次の形を守る。導入前後はトグルで片方を隠さず同時比較バー（`U03`）で見せる。募集職種は `<details>` で折り畳まず説明文なしの1行リスト（`S03`・`S08`）にする。比較表（`U08`）の `●`・`ー` は中央揃えにする。購入枠（`C02`）とフォーム（`C04`）の主ボタンは金額・入力欄から十分な余白を空けて横幅 100% で置く。フッター（`C06`、`C08`〜`C10`）には `<address>` や番地・郵便番号の住所、社名の下のキャッチコピーや説明文、重複する相談リンクを置かず、余白のまま残すか大判のワードマークで締める（`footer-address-or-tagline-slop`）。
 
-### 2.8 アイコンは描き、絵文字を使わない
+### 2.8 絵文字の禁止と線幅をそろえたアイコン
 
 見出し、ナビゲーション、ボタン、特長カードに `✨`、`🚀`、`💡`、`🔥`、`⚡`、`🎯`、`💎`、`👋`、`🎉`、`🌟` を使わない。Lucide のアイコンか、ページ全体で線幅をそろえたインラインの `<svg>` を使う。
 
-検出: `emoji-as-feature-icon`
+検出規則は `emoji-as-feature-icon`。
 
 ### 2.9 丸い印や日付の飾りは、商材に意味があるときだけ使う
 
@@ -178,7 +178,7 @@
 
 `blockquote` 以外の要素で `2px`〜`8px` の実線 `border-left` / `border-inline-start` と背景塗り（`background` / `background-color` または Tailwind の `border-l-*` + `bg-*`）を組み合わせた箱は、角丸が `0px` でも AI 特有の要約囲み枠として FAIL になる。背景塗りがなく角丸の箱に1辺だけ 3px 以上の実線を引く形（`border-radius: 12px` と `border-left: 4px solid`）は WARN になる。要約囲み枠ごと削るか、本物の引用（`<blockquote>`）、背景塗りのない区切り線、四辺の `1px` 細線枠、平易な文字ラベルに替える。引用（`<blockquote>`）、選択中のタブ（`[role="tab"]`、`aria-selected="true"`）、箱余白を持たない現在地ナビリンク（`aria-current`）は対象外である。
 
-検出: `rounded-single-side-accent-border`（背景塗り併用は FAIL、角丸＋1辺太線のみは WARN）
+検出規則は `rounded-single-side-accent-border`（背景塗り併用は FAIL、角丸＋1辺太線のみは WARN）。
 
 ## 3. 日本語の組版
 
@@ -197,7 +197,7 @@ h1, h2, .hero__lead { word-break: auto-phrase; text-wrap: balance; }
 
 この指定が要るのは、日本語の文字が 8 字以上ある `h1` か `h2` を持つページである。`h1` がロゴの画像だけのページや、「Products」「代表者紹介」のような短い案内見出しだけのページには、`.ib` の分割を足さない。
 
-検出: `missing-japanese-heading-wrap`
+検出規則は `missing-japanese-heading-wrap`。
 
 ### 3.2 本文は読みやすく、見出しはジャンプ率で差を付ける
 
@@ -215,7 +215,7 @@ h1, h2, .hero__lead { word-break: auto-phrase; text-wrap: balance; }
 
 ボタン、ナビ、`<legend>`、場所のラベル、短い説明を含め、横書きの日本語の字間は 0.02〜0.08em にする。7文字以上の文を 0.12em（または 2.5px）より広く空けると、語のまとまりが崩れて読みにくくなる。広い字間は、縦書きの明朝（`writing-mode: vertical-rl`）と短い欧文のロゴにだけ使う。
 
-検出: `wide-japanese-letter-spacing`（WARN）
+検出規則は `wide-japanese-letter-spacing`（WARN）。
 
 ## 4. 色とトークン
 
@@ -224,7 +224,7 @@ h1, h2, .hero__lead { word-break: auto-phrase; text-wrap: balance; }
 色は `var(--lp-*)` か `var(--brand-*)` で書く。16 進数の色をそのまま書いてよいのは、`/* TOKENS:BEGIN <id> */` と `/* TOKENS:END */` に挟んだトークンの中、`<svg data-brand-logo>` の中、完成ページの `<style>` に書く CSS 変数の宣言（`--ink-sepia: #3B2A1E;` のように `:root` や区画に置く専用の配色）だけである。通常の CSS の値（`.btn { background: #0B5FFF; }`）、`style` 属性、ロゴの外の SVG の色の属性、`<script>` の中に色を直接書かない。パーツ集の見本（`--catalog-part`）は、トークンの中だけに置く。淡い色は、変数を元にした `color-mix()` か、`rgb(r g b / 透明度)` で作る。
 `<svg data-brand-logo>` に描いた社章を新しく作ってよいのは、公式のロゴがない架空のモックだけである。公式のロゴがあるときの扱いは 6.4 節に書く。
 
-検出: `hardcoded-hex-outside-tokens`
+検出規則は `hardcoded-hex-outside-tokens`。
 
 ### 4.2 ブランドに合わせるときは 4 つの値だけを変える
 
@@ -239,11 +239,11 @@ h1, h2, .hero__lead { word-break: auto-phrase; text-wrap: balance; }
 
 `--brand-accent` の上に置いた `--lp-ink-on-accent` のコントラスト比が 4.5:1 以上あることを確かめる。`/* TOKENS:END */` の後ろで `--lp-bg` や `--lp-ink` を上書きせず、`body` の背景を `var(--lp-bg)` 以外の独自パレット変数に差し替えず、`:root` の外で `var(--lp-font-*)` を通さない生の `font-family` を書かず、完成ページ全体で少なくとも 2 か所（`--partial-preview` では 1 か所）はカタログの `[data-part]` を採用する。
 
-### 4.3 ネオンのグラデーションと文字のグラデーションを使わない
+### 4.3 ネオン調と文字グラデーションの禁止
 
 `background-clip: text` で見出しをグラデーションにしない。紫からピンク、シアンのネオン調のグラデーション（`#7c3aed`、`#8b5cf6`、`#a855f7`、`#ec4899`、`#d946ef`）も使わない。見出しは単色の `--lp-ink` にし、奥行きは `--lp-bg`、`--lp-bg-alt` と写真で出す。
 
-検出: `neon-purple-gradient-slop`
+検出規則は `neon-purple-gradient-slop`。
 
 ## 5. 動き
 
@@ -254,7 +254,7 @@ h1, h2, .hero__lead { word-break: auto-phrase; text-wrap: balance; }
 - `translateY(28px)` 以上の移動、0.8 からの拡大、ぼかしで表示しない。
 - この移動の上限は、スクロールでの表示（`.reveal`、`[data-reveal]`、始点と終点だけの登場の `@keyframes`、JavaScript の `.animate` での登場）に当てる。カードをかざす、判を押すのような、3段以上で往復する UI の実演（`[data-ui-preview]` やメガメニューの中の `@keyframes`）は対象外にする。
 
-検出: `excessive-reveal-motion`（スクロールでの表示の `translateY` が 28px 以上）
+検出規則は `excessive-reveal-motion`（スクロールでの表示の `translateY` が 28px 以上）。
 
 ### 5.2 動きを減らす設定への対応を必ず書く
 
@@ -267,13 +267,13 @@ h1, h2, .hero__lead { word-break: auto-phrase; text-wrap: balance; }
 }
 ```
 
-検出: `excessive-reveal-motion`（メディアクエリのない `@keyframes` や `.reveal`）
+検出規則は `excessive-reveal-motion`（メディアクエリのない `@keyframes` や `.reveal`）。
 
-### 5.3 申し込みボタンを動かし続けない
+### 5.3 申し込みボタンの常時アニメーション禁止
 
 `.btn`、`.cta`、`button` に、`infinite` の `pulse`、`bounce`、`ping`、`wiggle`、`shake`、`glow` を付けない。ボタンには、置き場所、コントラスト、文言で目を向けさせる。
 
-検出: `infinite-cta-pulse`
+検出規則は `infinite-cta-pulse`。
 
 ### 5.4 ロゴの横流しと動画のヒーロー
 
@@ -281,7 +281,7 @@ h1, h2, .hero__lead { word-break: auto-phrase; text-wrap: balance; }
 - 動画のヒーロー（`H04`）には `muted`、`loop`、`playsinline`、`poster` を付ける。`data-video-toggle` と `aria-label` を付けた一時停止ボタンを見える位置に置く。動きを減らす設定では、スクリプトが動画を止めてポスター画像を残す。
 - 動画の刷新や世界観づくりのヒーローで動画ファイルがないときは、暗い背景に幾何学の線、軌道、波線、透視のグリッドだけを `<canvas>` や `<svg>` で描いて映像の代わりにしない。案ごとの場面を写した静止画を中心に置き、必要なら仮映像の舞台（`H18`）として組み、一時停止の操作（`data-video-toggle` など）を置き、動きを減らす設定では止める。ポインタに連動する `<canvas>` は、商材の仕組みや実物の操作を見せるときだけに使う（`art-direction.ja.md` の 7 節）。
 
-検出: `video-missing-poster-or-attrs`
+検出規則は `video-missing-poster-or-attrs`。
 
 ### 5.5 対話型 SVG 図解の二系統クロックとモーション検収
 
@@ -295,7 +295,7 @@ h1, h2, .hero__lead { word-break: auto-phrase; text-wrap: balance; }
 
 すべての `<img>` に `width`、`height`、`alt` を付ける。`alt` は日本語で、写っているものを書く（「朝の光の中で、美濃焼のドリッパーに湯を注ぐ手元」）。「画像」や `hero` とは書かない。飾りの画像は `alt=""` にし、`width` と `height` は残す。
 
-検出: `image-missing-dimensions-or-alt`
+検出規則は `image-missing-dimensions-or-alt`。
 
 ### 6.2 全面の写真や動画に文字を載せるときは幕を敷く
 
@@ -303,7 +303,7 @@ h1, h2, .hero__lead { word-break: auto-phrase; text-wrap: balance; }
 
 文字のコピーを置かず、ブランドのロゴ（`[data-brand-logo]`）と動画の一時停止の操作（`[data-video-toggle]`）だけを重ねるヒーローには、映像や写真の色を濁らせる全面の幕を敷かなくてよい。その場合も、ロゴと操作が背景との明るさの差を保って読めるかを実画面で確かめる。
 
-検出: `hero-media-without-scrim`
+検出規則は `hero-media-without-scrim`。
 
 ### 6.3 視覚のタグと実際の素材をそろえる
 
@@ -312,15 +312,15 @@ h1, h2, .hero__lead { word-break: auto-phrase; text-wrap: balance; }
 
 合う写真がないときは、タグを宣言したまま放置せず、視覚のタグを変える（`art-direction.ja.md` の 6.4 節）。
 
-検出: `photo-tag-without-media`
+検出規則は `photo-tag-without-media`。
 
-### 6.4 仮画像の配信元や自動生成の顔写真を使わない
+### 6.4 仮画像の配信元と自動生成顔写真の禁止
 
 `via.placeholder.com`、`placehold.co`、`picsum.photos`、`dummyimage.com` から画像を読み込まない。`src=""` のまま残さない。利用者の声に `pravatar.cc`、`randomuser.me`、`ui-avatars.com`、`unsplash.com` の顔写真を使わない。利用者の声は、顔写真なしで氏名、役職、会社名を書くか、`<svg data-brand-logo>` で描いた会社のロゴを添える。
 
 旧サイトや支給資料に公式のロゴ画像（SVG、PNG、WebP）や指定の人物写真、製品写真があるときは、そのファイルを使う。幾何学的なマークを `<svg data-brand-logo>` で新しく描いたり、別の素材に替えたりしない。公式のロゴは、ヘッダーとフッターに `<img data-brand-logo>` か公式の `<svg>` のまま置き、暗い背景と明るい背景での見え方、大きさ、まわりの余白を整える。
 
-検出: `placeholder-image-service`、`fake-avatar-testimonial`
+検出規則は `placeholder-image-service`、`fake-avatar-testimonial`。
 
 ## 7. ハッシュタグの宣言
 
@@ -340,7 +340,7 @@ h1, h2, .hero__lead { word-break: auto-phrase; text-wrap: balance; }
 
 タグはほかの検査の条件にもなる。`#typography-led` はヒーローの視覚素材の規則を外し、`#photo-heavy`、`#sizzle-mood`、`#video-loop` は素材を必須にする。
 
-検出: `missing-hashtag-meta`
+検出規則は `missing-hashtag-meta`。
 
 ## 8. モック操作をページから隔離する
 
@@ -360,7 +360,7 @@ h1, h2, .hero__lead { word-break: auto-phrase; text-wrap: balance; }
 
 次の 6 規則は、文字の予算を検査に落としたものである。`#demo-controls` の中は対象外。`[data-ui-preview]` の中も、ヒーロー（9.3）を除いて対象外。
 
-### 9.1 ブロックの下に注記を置かない
+### 9.1 ブロック下の注記の排除
 
 ブロックの下の小さな注記は言い訳に見える。`[data-metric-note]`、`.metric-note`、`.table-foot`、`.tickets-note`、`.plan-notes`、`.form-legal`、`.field__hint` を使わない。`[data-ui-preview]` の外の `<figcaption>` は、28 字以内で `。` が 1 つまでの名札だけにし、`※` や `注:` で始めない。欠けると誤解を生む料金や適用の条件は、料金枠の開いた1行の項目や単位の表示のように金額と同じ表示範囲に残し、閉じた FAQ の回答には補足の説明だけを移す。
 
@@ -368,7 +368,7 @@ h1, h2, .hero__lead { word-break: auto-phrase; text-wrap: balance; }
 
 ページが模型であることを断る文は書かない。「この画面だけで動くデモ」「作例です」「デモ用の宛先」「架空のイベント」「実際の応募はできません」「実際の申込はできません」「画像はイメージです」がこれに当たる。また、追加読み込み等のボタンやリンク文言の中に `さらに表示（残り 64 件）`、`さらに表示（残り {remaining} 件）`、`もっと見る (残り12件)`、`Load more ({count} remaining)` のように括弧書きの残件数を詰め込まない。ボタンは動作のみの `さらに表示` とし、件数は一覧ヘッダー側の1か所にだけ出す。
 
-検出: `section-footnote-disclaimer`
+検出規則は `section-footnote-disclaimer`。
 
 ### 9.2 見出しから直接中身に入る
 
@@ -381,26 +381,27 @@ h1, h2, .hero__lead { word-break: auto-phrase; text-wrap: balance; }
 - 見出しだけで成り立つパーツ（`T01`〜`T11`、`A01`〜`A05`、`C04`、`C05`、`C07`〜`C11`、`V12`〜`V16`、`U14`、`U15`、`S09`、`X01`〜`X09`）を使うときは、カタログの原本にない `<p>` を足さない。例外は、フォームの結果を知らせる行（`role="status"`、`role="alert"`、`aria-live`）、状態が変わるまで `hidden` で隠す文、`<figcaption>`、`<details>`、`<blockquote>`、`<footer>` の中の `<p>` だけである。
 - `<dl>` や数値帯のすぐ上に導入の `<p>` や要約の `<div>` を置き、直下に並ぶ数値や比率（`1/3`、`1/2`、`−62%`、`24件` 等）を2つ以上そのまま繰り返さない。重複する要約枠を消し、数値帯または `<dl>` の1か所だけで見せる。
 
-検出: `eyebrow-heading-caption-sandwich`
+検出規則は `eyebrow-heading-caption-sandwich`。
 
 ### 9.3 ヒーローは見出し、1 行、ボタンだけにする
 
 ページではタグを問わず最初の `[data-hero]`（`[data-hero]` がひとつもなければ最初の `<section>`）、パーツ集では各 `[data-hero]` で、`[data-ui-preview]` の中の製品画面の文字も数えて次を守る。数えないのは `<script>`、`<style>`、SVG の `<title>` と `<desc>`、`.sr-only`、`aria-hidden="true"` の部分、`#demo-controls`、ヒーローの中に重ねたサイトの `<header>` と `<nav>` だけである。
 
 - `.hero__assure`、`.hero__deadline`、チェックアイコンや `✓` の並びを置かない。
+- 冒頭 `<h1>` セクションの中にページ内 `#anchor` の目次や索引リスト（`<nav>`・`<ul>`・`<ol>` 内の3件以上の `#id` リンク）を置かず、主たる章の中身や視覚素材へ直接入る。
 - ヒーローに `<table>` と `<dl>` を置かない。データの表や要約の枠（募集中の職種、選考期間の目安）は最初の画面より下に置く。
 - ボタンは 2 つまでにする。
 - `<p>` は 45 字まで、`。` は 1 つまでにする。
 - `#sizzle-mood` か `#video-loop` のヒーローは 50 字以内にし、`.btn` や CTA のリンクを置かない。動画の一時停止ボタンは CTA に数えない。
 - それ以外のヒーローは、模型の文字も含めて 120 字以内にする。
 
-検出: `hero-copy-and-assure-clutter`
+検出規則は `hero-copy-and-assure-clutter`。
 
-### 9.4 本文の画面に散文の段落を置かない
+### 9.4 本文画面における散文段落の制限
 
 見出し、`<figcaption>`、`<details>`、`[data-ui-preview]`、`<blockquote>`、`<footer>` の外では、`<p>` を `。` 2 つまで、80 字までにし、`<li>`、`<dd>`、`<td>` の `。` は 1 つまでにする。`<blockquote>` は 75 字以内の 1 文だけを引用する。ページ全体の `。` は 8 つまでを目安にし、ヒーロー以外の最上位の区画が5つ以上あるページでは、区画の数の2倍（14 まで）を目安にする。目安を超えた `<p>` の 3 文や 81〜160 字、`<li>` などの 2 文、`<blockquote>` の 2 文や 76〜120 字、ページの目安を超えて 20 までの文は WARN にとどまる。`<p>` の 4 文以上か 160 字超、`<li>` などの 3 文以上、ページの 20 文超は FAIL になる。句点を消して体言止めに逃げず、必要な文は残す。
 
-検出: `prose-paragraph-overbudget`
+検出規則は `prose-paragraph-overbudget`。
 
 ### 9.5 数値は 1 行で書く
 
@@ -412,7 +413,7 @@ h1, h2, .hero__lead { word-break: auto-phrase; text-wrap: balance; }
 
 `.metric__label`、`.scale__label`、2 つ目の `<p>`、数値の横に並ぶ子の `<small>`、項目の中の `<br>` は FAIL になる。
 
-検出: `metric-bottom-caption`
+検出規則は `metric-bottom-caption`。
 
 ### 9.6 セル、タブ、行は 1 行で書く
 
@@ -420,29 +421,29 @@ h1, h2, .hero__lead { word-break: auto-phrase; text-wrap: balance; }
 - `[role="tab"]` のボタンは `点検表` のような名札 1 つにする。`製造<small>14社</small>` のような件数は置いてよいが、説明文は置かない。
 - タイムテーブルや予定の行では、登壇者（`.tt__who`）を題名（`.tt__title`）の中に入れない。`S01` と同じく別の列に分ける。
 
-検出: `stacked-two-line-row-cell`
+検出規則は `stacked-two-line-row-cell`。
 
 ## 10. 空間の変化
 
 次の 3 規則は、文字を削ったあとも生成のページが似て見える原因を検査する。短い文字を並べた帯、ヒーロー直下の罫線付きの数値帯、表ばかりのページの 3 つである。
 
-### 10.1 短い文字だけの横帯を作らない
+### 10.1 短い文字だけの横帯の排除
 
 短い文字だけのセルを 4 つ以上横に並べた帯（`OpenAPI 3.1 | gRPC | GraphQL | AsyncAPI`、`01 権限設計 | 02 技術負債 | ...`）は埋め草である。`display: flex` の横並びか 4 列以上の `display: grid` で、どのセルも 24 字以内で、写真、幅 16px 以上の SVG、フォームの部品、28px 以上の数字のどれも持たないと FAIL になる。社名は SVG の社章と組み（`U07`、`T06`）、手順は大きな番号と写真で見せる（`T02`）。そうでなければ帯ごと消す。`nav`、`header`、`footer`、フォーム、表の中の並び、タブの並び、縦に並ぶ一覧の 1 行（`S01` の時間割の行、`S03` の職種の行）は帯に数えない。
 
-検出: `plain-text-ticker-strip`
+検出規則は `plain-text-ticker-strip`。
 
-### 10.2 ヒーローの直下に数値の判子を押さない
+### 10.2 ヒーロー直下の数値スタンプの排除
 
 ページでは、ヒーローのすぐ次のセクションに、罫線で区切った 4 つ以上の数値のセル（`[定員 1,200名 | 全34講演 | 展示16社 | 2トラック]`）を置かない。フォームの部品を持つ空室検索（`C01`）は対象外。数字を見せるなら、ページの下のほうで `T08` のように 3 つまでを余白に置く。
 
-検出: `under-hero-kpi-stamp`
+検出規則は `under-hero-kpi-stamp`。
 
 ### 10.3 表と一覧を少数派にとどめる
 
 最上位のセクションが 4 つ以上あるページで、文字の大半が `<table>`、`<dl>`、`<details>` の中にあるセクションを実務のセクションとみなす。実務のセクションはセクション全体の 40% 以下にし、構成表では 3 分の 1 を目安にする。残りは写真、文字組、図のパーツ（`H`、`V`、`T`、`U01`〜`U07`）が担う。
 
-検出: `table-heavy-page-ratio`
+検出規則は `table-heavy-page-ratio`。
 
 ## 11. 新しい HTML、CSS、JavaScript の書き方
 
@@ -462,7 +463,7 @@ h1, h2, .hero__lead { word-break: auto-phrase; text-wrap: balance; }
 - `aria-labelledby`、`aria-describedby`、`<label for>` は、ページ内に実在する id を指す。
 - ランドマークの名前に役割の語を入れない。`<nav aria-label="メインナビゲーション">` は、ナビゲーションと二重に読み上げられる。`<nav>` が一つなら名前を付けず、複数あるときは中身を表す名前（「主要なページ」「サービス」）にする。
 
-検出: `misused-aria-or-custom-modal`（実在しない id への参照は FAIL、`<nav>` の名前の役割語と自作のモーダルは WARN）
+検出規則は `misused-aria-or-custom-modal`（実在しない id への参照は FAIL、`<nav>` の名前の役割語と自作のモーダルは WARN）。
 
 ### 11.3 レイアウトとモバイル実装の崩れ防止
 
@@ -471,7 +472,7 @@ h1, h2, .hero__lead { word-break: auto-phrase; text-wrap: balance; }
 - `U14` に `1px` の外枠線を付けるときは、`.u14__shelf` に四辺の余白と `align-items: center` を与え、`width <= 640px` では `4:3` の視覚枠の下に全幅の棚と全幅ボタン（`min-height: 48px`）を縦積みする。
 - 事例詳細を開く `<dialog>` モーダル（`Case Dossier`）は、散文2行だけの薄い箱にせず、上部のビジュアル帯、ハイライト数値、`1px` 細線の4行表（課題・再設計・手法・成果）、導線ボタンで構成する。
 - `C09` のフッターは、ページ内 `#anchor` と `/route` の日英併記で同じ行き先を重複させず、日本語の実在する下層ページや外部リンクを並べ、SNS や外部プロフィールはアイコンのみのボタン（モバイルで `44px` 以上）にする。
-- `S09` などの `<dl>` で経歴や沿革の年表を組むときは、各 `<dd>` を1文または体言止め1句に圧縮し、行数が増えても `<dd>` 単位およびページ全体の `。` の上限を超えないようにする。
+- `S09` などの `<dl>` で経歴や沿革の年表を組むときは、各 `<dd>` を1文または体言止め1句に圧縮して `<dd>` 単位およびページ全体の `。` の上限を超えないようにし、`S09` / `<dl>` 台帳は1ページ最大1箇所にとどめ、下層ページではトップページの見出し言語規則（トップが `Service`・`Works`・`Principal`・`Contact` の英語単独見出しなら下層も `Overview`・`Career`・`Practice`・`Contact` に統一）とアイコン単独の外部・SNSボタン部品（文字リンクではなく `aria-label` つきの `<LinkedInIcon />` / `<GitHubIcon />`）をそのまま揃える。
 - 全画面ヒーローは `min-height: max(620px, 100svh); min-height: max(620px, 100dvh);` で組み、`820px`〜`900px` の上限キャップを掛けない。`width <= 640px` ではカード、各章、Contact の CTA を `width: 100%; min-height: 48px`（アイコンボタンは `44px` 以上）へ広げる。
 
 ## 12. 検査規則の一覧

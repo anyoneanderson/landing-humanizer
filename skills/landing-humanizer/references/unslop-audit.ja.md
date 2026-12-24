@@ -15,19 +15,19 @@
 
 `subpage` モードで下層ページを作成・再構築するときは、次の3段階を順番どおりに実行する。
 
-1. **トップページ向けの企画儀式を省略し、既存のトークンと共通シェルへ直結する。** 4問のブランドヒアリング、A/B/C 3案比較ボード、動画絵コンテは省略し、トップページが確定させた `globals.css` の `:root` `--lp-*` / `--brand-*` 変数、共通 `<SiteHeader>`（`C08` / `C11`、下層用の通常 `sticky` フロー）、共通 `<SiteFooter>`（`C09` / `C10`）をそのまま継承する。既存の下層ルートを置き換える場合は、編集前に `wiring-check.mjs extract` で現行リンク・フォーム項目・テスト属性を記録する。
+1. **トップページ向けの企画儀式を省略し、先にトップページの実装を確認してサイト共通の不変条件を固定する。** 4問のブランドヒアリング、A/B/C 3案比較ボード、動画絵コンテは省略し、章設計に入る前に旗艦となるトップページを確認して共通基盤を揃える。`:root` `--lp-*` / `--brand-*` 変数と明暗の面切り替えリズム、共通 `<SiteHeader>`（`C08` / `C11`、下層用の通常 `sticky` フロー）と共通 `<SiteFooter>`（`C09` / `C10`）、章見出しの言語と無言規約（トップページが `Service`、`Works`、`Open Source`、`Principal`、`Contact` のような導入 `<p>` なしの英語単独見出しで統一されているなら、下層ページも `会社概要`・`経歴`・`専門分野` の日本語見出しや右上埋め草リンクへ戻さず `Overview`、`Career`、`Practice`、`Focus`、`Criteria`、`Contact` の英語単独見出しに揃え、逆にトップが日本語見出しなら日本語で統一する）、外部・SNSリンク部品の流儀（トップページが `aria-label` つき単色正方形アイコンボタン `<LinkedInIcon />` / `<GitHubIcon />` を使っているなら、文字ボタンの `LinkedIn`・`GitHub` を別造りせず同じ部品を再利用する）をそのまま継承する。既存の下層ルートを置き換える場合は、編集前に `wiring-check.mjs extract` で現行リンク・フォーム項目・テスト属性を記録する。
 2. **`references/landing-rules.ja.md`・`references/parts-index.ja.md`・対象の `references/parts/*.html` を先に読み、JSX や CSS を書く前にカタログパーツ対応表を必ず出力する。** 採用候補パーツの実 HTML と CSS を確認したうえで、1画面で把握できる章別の対応表を提示してから実装に入る。
 
    | 章 | 採用カタログパーツ ID | 空間骨格 | 視覚メディア |
    | --- | --- | --- | --- |
-   | ページ導入見出し | `T10` | 細線区切りの分割見出し（直下の説明 `<p>` なし） | 見出しタイポグラフィ |
-   | 主要な支援事例 | `U14` | L字切り欠きベントーとアイコン単独の `.u14__go`（`aria-label` 指定） | 製品 UI / 実写写真 |
-   | 事業領域と構成 | `V13` / `V16` | 外側縦英字の断ち切り配置 / 外側背表紙つき段違い2列 | 構造 SVG 図解 |
-   | 会社経歴・年表 | `S09` | 細線 `<dl>` 台帳（各 `<dd>` は1句に絞り、直上に要約枠を置かない） | 組版と単色肖像写真 |
-   | 末尾の相談導線 | `C07` | 斜め冊子プレートまたは直接の相談見開き | 冊子ビジュアルと導線リンク |
+   | 直接の導入見開き | `H02` / `V13` | 50:50 断ち切り分割または外側縦英字の断ち切り（ページ内 `#anchor` 目次なし） | 実写写真 / 製品プレート |
+   | 主要な支援事例 | `U14` / `U11` | L字切り欠きまたは面積差ベントーとアイコン単独の `.u14__go`（`aria-label` 指定） | 製品 UI / 実写写真 |
+   | 事業領域と構成 | `V16` | 外側背表紙つき段違い2列の非対称ペア | 構造 SVG 図解 |
+   | 会社経歴・年表 | `S09` | 細線 `<dl>` 台帳（1ページ最大1箇所、各 `<dd>` は1句に絞り直上に要約枠を置かない） | 組版と単色肖像写真 |
+   | 末尾の相談導線 | `C05` / `C07` | 最小クロージング帯または斜め冊子プレートの相談見開き | 冊子ビジュアルと導線リンク |
 
-   移植する各 `<section>` には `data-part="<ID>"` を残し、採寸済みの構造 CSS を同階層の CSS Modules（`*.module.css`）または Astro のスコープ付き `<style>` に `var(--lp-*)` で収める。自己流の左線つき要約囲み枠（`border-left` と背景塗りの組み合わせ）、3列カードの連打、テキスト付きボタンへの `<ArrowUpRight />` / `<ArrowRight />` 添付、装飾だけのアイコン帯は禁止する。
-3. **コンポーネント・CSS Modules・配線・実画面描画を一括検証する。** `landing-humanizer-check.mjs --follow-imports <route-dir>`（`.tsx` と読み込まれる `.module.css` / `.css` の双方を検査）、既存ルート置換時の `wiring-check.mjs compare`、および `1440×900` と `390×844` での `render-check.mjs --contact-sheet` をすべて `FAIL 0` で通す。
+   移植する各 `<section>` には `data-part="<ID>"` を残し、採寸済みの構造 CSS を同階層の CSS Modules（`*.module.css`）または Astro のスコープ付き `<style>` に `var(--lp-*)` で収める。ここでカタログ見本装飾の引き算ゲートを必ず通す。`full` モードが成功して HTML 試作を省いた `.tsx` 直書きの `subpage` が崩れる主因は、カタログパーツの見本スロットを無批判に `.tsx` へ丸写しして引き算を省く点にあるため、カルーセル操作のない `01 — 06` / `01 / 04` 等の範囲カウンタ（`hero-copy-and-assure-clutter`、`render-duplicate-adjacent-copy`）、`<h1>` や `<h2>` 横の求められていない右上補助リンク、直後の章の `<h2>` と同じ題名を繰り返す写真下端キャプション帯（`eyebrow-heading-caption-sandwich`、`render-duplicate-adjacent-copy`）、主要根拠の数字に基づかない定型3枠の KPI 帯（`1/3 · 1/2 · ...`）をすべて削ぎ落とす。さらに下層ページでの安易な単調化を防ぐ禁止事項として、（1）冒頭 `<h1>` セクション内へのページ内 `#anchor` 目次・索引リストの設置禁止（`hero-copy-and-assure-clutter`）、（2）3列カードを避けるために `T10` + `S09` / `T11` の横罫線行セクションばかりを並べる単調構成の禁止（`table-heavy-page-ratio`、`repeated-hairline-row-sections`、`<dl>` / `S09` 台帳は1ページ最大1箇所にとどめ、会社概要に「サービスを見る」のような埋め草リンクを足さず不要なら `T10` の右上補助リンクを省略する）、（3）順序性のない並列項目へ `01 / 02 / 03` のゼロ埋め連番を機械的に振る装飾の禁止（`repeated-hairline-row-sections`）、（4）`border-left` と背景塗りの要約囲み枠、3列カードの連打、文字付きボタンへの `<ArrowUpRight />` / `<ArrowRight />` 添付、装飾アイコン帯の禁止を徹底する。複数章の下層ページでは、`.tsx` を書く前に `:root` `--lp-*` を共有する単一ファイル `.lh-work/subpage-mock.html` を素早く組んで `1440×900` で引き算検収を行うか、後述する等倍スライス画像に対して引き算ゲートを直接適用してから検収に進む。
+3. **コンポーネント・CSS Modules・配線・実画面等倍スライスを一括検証する。** `landing-humanizer-check.mjs --follow-imports <route-dir-or-page.tsx>`（`.tsx`、同階層の `layout.tsx`、読み込まれる `.module.css` / `.css` を検査）、既存ルート置換時の `wiring-check.mjs compare`、および `render-check.mjs --contact-sheet .lh-work/after-sheet.png --slices-dir .lh-work/slices` をすべて `FAIL 0` で通す。縮小サムネイルの `--contact-sheet` だけで合否を判定することは禁止し、必ず `--slices-dir` に書き出される等倍スライス（`1440×900` の `desktop-01-fold.png`、`desktop-02.png`… と `390×844` の `mobile-01-fold.png`）を直接確認する。
 
 ### 過剰修正の抑止ガード
 
@@ -62,7 +62,7 @@ JSX や Tailwind の記述上の癖と、ブラウザ計算後のレイアウト
    node <skill-dir>/references/scripts/landing-humanizer-check.mjs --follow-imports <route-dir-or-tsx>
    ```
 
-   親ルート配下に対象外の子ルート（例: `app/cases/` 配下の `cases/[slug]/`）が含まれる場合は、フォルダではなく対象ルートの入口ファイル（`app/cases/page.tsx --follow-imports`）を渡すと、そのページが読み込む部品と `.module.css` だけに検査範囲を絞れる。`--follow-imports` を付ける（またはディレクトリや `.module.css` / `.css` を直接渡す）と、ルート外から読み込まれる共通 CTA や章コンポーネントに加え、同階層の `.module.css` / `.css` も検査対象に入る（`TOKENS:BEGIN...TOKENS:END` の `:root` 領域、`node_modules`、`.next` は除外される）。紫・インディゴ系のネオングラデーション（`to-[#7D4AEA]` のような任意 16 進数の色指定を含む）、`animate-pulse` 付きボタン、`transition-all` と `hover:scale` / `group-hover:scale` の拡大バウンス、`mt-[13px]` のようなグリッド外の端数指定、入れ子角丸の不整合、`uppercase tracking-widest` の肩見出しと `h2` と説明 `p` の三段重ね、連続する `grid-cols-3` の箱並び、絵文字アイコン、ボタン末尾の `→` 記号や文字付きリンク・ボタンに添えた `<ArrowRight />`・`<ArrowUpRight />`・`<MoveRight />`・`lucide-arrow-*`・`data-lucide="arrow-*"`（`arrow-glyph-in-cta`）、`blockquote` 以外で `2px`〜`8px` の実線 `border-left` / `border-inline-start` と背景塗りを組み合わせた AI 特有の要約囲み枠（`.module.css`・`<style>`・Tailwind の `border-l-*` + `bg-*`、`rounded-single-side-accent-border`）、直下の数値帯や `<dl>` と同じ数値・比率（`1/3`、`1/2`、`−62%` 等）を2つ以上繰り返す重複要約枠（`eyebrow-heading-caption-sandwich`）、`さらに表示（残り {remaining} 件）` や `もっと見る (残り64件)` のようにボタン文言へ括弧書きの残件数を詰め込む記述（`section-footnote-disclaimer`）、根拠のない誇張統計、フッターの住所表記をソース行番号つきで検出する。
+   親ルート配下に対象外の子ルート（例: `app/services/` や `app/cases/` 配下の `cases/[slug]/`）が含まれる場合は、フォルダではなく対象ルートの入口ファイル（`app/services/page.tsx --follow-imports`）を渡すと、同じフォルダ内の `layout.tsx` / `layout.jsx` と読み込まれる部品・`.module.css` / `.css` を自動で含めつつ、子ルートを除外して検査範囲を絞れる（`TOKENS:BEGIN...TOKENS:END` の `:root` 領域、`node_modules`、`.next` は除外される）。紫・インディゴ系のネオングラデーション（`to-[#7D4AEA]` のような任意 16 進数の色指定を含む）、`animate-pulse` 付きボタン、`transition-all` と `hover:scale` / `group-hover:scale` の拡大バウンス、`mt-[13px]` のようなグリッド外の端数指定、入れ子角丸の不整合、`uppercase tracking-widest` の肩見出しと `h2` と説明 `p` の三段重ね、連続する `grid-cols-3` の箱並び、冒頭 `<h1>` セクション内のページ内 `#anchor` 目次リスト（`hero-copy-and-assure-clutter`）、順序性のない並列項目への `01 / 02 / 03` ゼロ埋め連番や複数セクションにわたる `<dl>` / `S09` / `T11` の横罫線行の連続（`repeated-hairline-row-sections`、`table-heavy-page-ratio`）、絵文字アイコン、ボタン末尾の `→` 記号や文字付きリンク・ボタンに添えた `<ArrowRight />`・`<ArrowUpRight />`・`<MoveRight />`・`lucide-arrow-*`・`data-lucide="arrow-*"`（`arrow-glyph-in-cta`）、`blockquote` 以外で `2px`〜`8px` の実線 `border-left` / `border-inline-start` と背景塗りを組み合わせた AI 特有の要約囲み枠（`.module.css`・`<style>`・Tailwind の `border-l-*` + `bg-*`、`rounded-single-side-accent-border`）、直下の数値帯や `<dl>` と同じ数値・比率（`1/3`、`1/2`、`−62%` 等）を2つ以上繰り返す重複要約枠（`eyebrow-heading-caption-sandwich`）、`さらに表示（残り {remaining} 件）` や `もっと見る (残り64件)` のようにボタン文言へ括弧書きの残件数を詰め込む記述（`section-footnote-disclaimer`）、根拠のない誇張統計、フッターの住所表記をソース行番号つきで検出する。
 2. **スナップショット HTML・CSS の全体検査を実行する。**
 
    ```bash
@@ -70,15 +70,16 @@ JSX や Tailwind の記述上の癖と、ブラウザ計算後のレイアウト
    ```
 
    複数コンポーネントを結合したページ全体に対して、散文の文字数超過、表・一覧セクションの比率過多、日本語見出しの文節改行漏れ、ヒーローの情報詰め込み、罫線行ばかりの連続セクションを検査する。
-3. **ヘッドレスブラウザによる実画面描画検査（`1440×900`・`390×844`）を実行する。**
+3. **ヘッドレスブラウザによる実画面描画検査と等倍スライス出力（`1440×900`・`390×844`）を実行する。**
 
    ```bash
    node <skill-dir>/references/scripts/render-check.mjs <url-or-html> \
      [--settle-ms 2800] \
-     --contact-sheet .lh-work/before-sheet.png
+     --contact-sheet .lh-work/before-sheet.png \
+     --slices-dir .lh-work/before-slices
    ```
 
-   実ブラウザでデスクトップ幅とモバイル幅を描画し（1回再生の動画ヒーロー等でタイトルが遅れて出現する場合は `--settle-ms <ms>` で静止まで待機する）、`404` 等の失敗リソース URL、横スクロールのはみ出し、コード・UI 窓内の右端ボタン欠け、全画面ヒーロー下端への次章の食い込み、白地セクションで消える白塗り SVG ロゴ、`:focus-visible` 枠の欠落、`44×44px` 未満のモバイルタップ領域を洗い出す。
+   実ブラウザでデスクトップ幅とモバイル幅を描画し（1回再生の動画ヒーロー等でタイトルが遅れて出現する場合は `--settle-ms <ms>` で静止まで待機する）、俯瞰シートとあわせて無縮小の等倍スライス画像（`1440×900` の `desktop-01-fold.png`、`desktop-02.png`… と `390×844` の `mobile-01-fold.png`…）を書き出す。縦 8,000px のページを横 400〜600px に縮小した `--contact-sheet` だけでは、`40px` 差で重複する見出し、`01 — 06` の飾りカウンタ、浮いた右上補助リンク、広大な空白地帯が潰れて判読できないため、視覚診断では必ず `--slices-dir` の等倍スライスを読む。機械検査では `404` 等の失敗リソース URL、横スクロールのはみ出し、コード・UI 窓内の右端ボタン欠け、全画面ヒーロー下端への次章の食い込み、白地セクションで消える白塗り SVG ロゴ、直後の `<h2>` / `<h3>` と重複する写真下端キャプションやカルーセルなしの `01 — 06` 冒頭カウンタ（`render-duplicate-adjacent-copy`）、`:focus-visible` 枠の欠落、`44×44px` 未満のモバイルタップ領域を洗い出す。
 
 ## 4. 既存サイトのトークン基盤への固定と複数ページの一貫性
 
@@ -102,7 +103,7 @@ JSX や Tailwind の記述上の癖と、ブラウザ計算後のレイアウト
 `polish` の完了報告や PR 作成の前に、次の 4 工程をすべて通す。
 
 1. **静的検査の再実行を通す。** `node <skill-dir>/references/scripts/landing-humanizer-check.mjs --follow-imports <route-dir>`（単一 HTML 編集時は `.lh-work/polished.html`）を実行し、`FAIL 0` を確認する。
-2. **実画面描画とモーション検査を通す。** `node <skill-dir>/references/scripts/render-check.mjs <dev-url-or-html> [--settle-ms <ms>] --contact-sheet .lh-work/after-sheet.png`（遅延出現する動画ヒーローでは `--settle-ms <ms>`、スクロール・開幕演出 `X01`〜`X09` や対話型 SVG 演出を含む場合は `--motion-strip .lh-work/motion.png` も併用）を実行し、`1440px` と `390px` で `404` リソース失敗、レイアウト崩れ、コントラスト不足、フォーカス枠欠落が 0 件であることを確かめる。
+2. **実画面描画・等倍スライス・モーション検査を通す。** `node <skill-dir>/references/scripts/render-check.mjs <dev-url-or-html> [--settle-ms <ms>] --contact-sheet .lh-work/after-sheet.png --slices-dir .lh-work/slices`（遅延出現する動画ヒーローでは `--settle-ms <ms>`、スクロール・開幕演出 `X01`〜`X09` や対話型 SVG 演出を含む場合は `--motion-strip .lh-work/motion.png` も併用）を実行し、`1440px` と `390px` で `404` リソース失敗、レイアウト崩れ、コントラスト不足、隣接文言重複、フォーカス枠欠落が 0 件であることを確かめたうえで、`desktop-01-fold.png`、`desktop-02.png`…（`1440×900` 等倍）と `mobile-01-fold.png`（`390×844` 等倍）を直接目視する（`--contact-sheet` 単独での承認は禁止する）。
 3. **配線差分検査と修正前後比較ボードを生成する。** 共通シェルとページディレクトリの双方を `--after` に渡し、修正の過程でリンク、フォーム入力欄、`fetch('/api/...')` 送信先、`register()` 名、テスト用属性が 1 件も欠落していないことを機械検証する。
 
    ```bash
@@ -114,4 +115,4 @@ JSX や Tailwind の記述上の癖と、ブラウザ計算後のレイアウト
      --after-shot .lh-work/after-1440.png
    ```
 
-4. **作業経緯を持たない別セッションで視覚検収を行う。** サブエージェントを起動できる環境では、制作側の事情や言い訳を渡さずに `.lh-work/after-sheet.png` を新規の読み取り専用サブエージェントへ渡し、視覚階層、領域との整合、ロゴの可読性、モバイル幅の余白リズムを初見の読み手として 1 往復だけ点検させてから利用者へ提示する。
+4. **作業経緯を持たない別セッションで等倍スライスの視覚検収を行う。** サブエージェントを起動できる環境では、`--contact-sheet` 単独ではなく `.lh-work/slices/` 内の等倍スライス画像群（`1440×900` の `desktop-01-fold.png`、`desktop-02.png`… と `390×844` の `mobile-01-fold.png`）を制作側の事情や言い訳なしで新規の読み取り専用サブエージェントへ渡し、空白の間延び、カタログ見本装飾の消し忘れ、隣接見出しの重複、視覚階層、ロゴの可読性、モバイル幅の余白リズムを初見の読み手として 1 往復だけ点検させてから利用者へ提示する。

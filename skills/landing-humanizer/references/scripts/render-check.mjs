@@ -10,7 +10,7 @@
 //   node render-check.mjs <html-file-or-url> [--contact-sheet <out.png>] [--motion-strip <out.png>] [--json] [--allow <rule-id[,rule-id...]>]
 
 import { createServer } from 'node:http';
-import { existsSync, mkdirSync, readFileSync, realpathSync, statSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, realpathSync, statSync, unlinkSync } from 'node:fs';
 import { basename, dirname, extname, join, relative, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { loadChromium } from './playwright-loader.mjs';
@@ -23,13 +23,15 @@ export const RENDER_RULES = [
   'render-invisible-logo-or-text',
   'render-focus-visible-missing',
   'render-mobile-tap-target',
+  'render-duplicate-adjacent-copy',
 ];
 
-const USAGE = `Usage: node render-check.mjs <html-file-or-url> [--settle-ms <ms>] [--contact-sheet <out.png>] [--motion-strip <out.png>] [--json] [--allow <rule-id[,rule-id...]>]
+const USAGE = `Usage: node render-check.mjs <html-file-or-url> [--settle-ms <ms>] [--contact-sheet <out.png>] [--slices-dir <dir>] [--motion-strip <out.png>] [--json] [--allow <rule-id[,rule-id...]>]
 
 Options:
   --settle-ms <ms>           Wait <ms> (0..15000) after load before screenshots and layout/contrast checks.
   --contact-sheet <out.png>  Render a 2-column desktop/mobile fold + full-page composite sheet.
+  --slices-dir <dir>         Save native 1:1 viewport slices (desktop-01-fold.png..1440x900, mobile-01-fold.png..390x844).
   --motion-strip <out.png>   Render a 4x4 chronophotography strip across 0..900ms and [data-choreo].
   --allow <ids>              Waive listed render rule IDs (comma-separated, repeatable).
   --json                     Print findings as JSON.
@@ -552,6 +554,94 @@ async function inspectViewportDom(page, viewportLabel) {
           });
         }
       }
+
+      // 3b. Third-generation rendered-DOM anti-slop checks at 1440x900:
+      // (i) Adjacent duplicate heading / plate-caption echo within -24..260px above <h2>/<h3>
+      const normCopy = (s) => (s || '').replace(/\s+/g, ' ').trim();
+      const nonSpaceLen = (s) => [...(s || '').replace(/\s+/g, '')].length;
+      const echoCandidates = [
+        ...document.querySelectorAll('a, figcaption, p, span, strong, b'),
+      ].filter((el) => {
+        if (
+          insideDemo(el) ||
+          el.closest('header, nav, footer, aside, dialog, [data-ui-preview], [aria-hidden="true"]')
+        ) {
+          return false;
+        }
+        const r = el.getBoundingClientRect();
+        return isVisible(el, r);
+      });
+
+      const contentHeadings = [...document.querySelectorAll('h2, h3')].filter((h) => {
+        if (
+          insideDemo(h) ||
+          h.closest('header, footer, aside, dialog, [data-ui-preview], [aria-hidden="true"]')
+        ) {
+          return false;
+        }
+        const r = h.getBoundingClientRect();
+        return isVisible(h, r);
+      });
+
+      for (const h of contentHeadings) {
+        const hText = normCopy(h.innerText || h.textContent);
+        if (nonSpaceLen(hText) < 6) continue;
+        const hRect = h.getBoundingClientRect();
+        for (const cand of echoCandidates) {
+          if (cand === h || h.contains(cand) || cand.contains(h)) continue;
+          if (cand.closest('h1, h2, h3, h4, h5, h6')) continue;
+          const cText = normCopy(cand.innerText || cand.textContent);
+          if (cText !== hText) continue;
+          const cRect = cand.getBoundingClientRect();
+          const gapPx = hRect.top - cRect.bottom;
+          if (gapPx >= -24 && gapPx <= 260) {
+            out.push({
+              rule: 'render-duplicate-adjacent-copy',
+              severity: 'FAIL',
+              viewport: vpLabel,
+              message: `Text "${hText}" is repeated ${Math.max(0, Math.round(gapPx))}px above <${h.tagName.toLowerCase()}> (e.g. hero/plate caption echoing the next section's heading); delete the duplicate caption or jump link`,
+            });
+            break;
+          }
+        }
+      }
+
+      // (ii) Opening-fold fake range counter chrome ("01 — 06", "01 / 06") with no interactive carousel
+      const openingSec = [...document.querySelectorAll('section')].find(
+        (sec) =>
+          !insideDemo(sec) &&
+          !sec.hasAttribute('data-ui-preview') &&
+          (sec.hasAttribute('data-hero') || !!sec.querySelector('h1')),
+      );
+      if (openingSec) {
+        const hasInteractiveCarousel =
+          openingSec.matches('[aria-roledescription="carousel"], [data-slide], [data-carousel]') ||
+          !!openingSec.querySelector('[aria-roledescription="carousel"], [data-slide], [data-carousel]') ||
+          openingSec.querySelectorAll('[aria-pressed], [role="tab"], [aria-selected]').length >= 2;
+        if (!hasInteractiveCarousel) {
+          const fakeCounterRe = /^01\s*(?:[—–―-]|\/)\s*0[2-9]$/;
+          for (const node of openingSec.querySelectorAll('*')) {
+            if (
+              insideDemo(node) ||
+              node.closest('header, aside, dialog, [data-ui-preview], [aria-hidden="true"]')
+            ) {
+              continue;
+            }
+            if (node.children.length > 0) continue;
+            const txt = normCopy(node.innerText || node.textContent);
+            if (!fakeCounterRe.test(txt)) continue;
+            const nRect = node.getBoundingClientRect();
+            if (!isVisible(node, nRect)) continue;
+            out.push({
+              rule: 'render-duplicate-adjacent-copy',
+              severity: 'FAIL',
+              viewport: vpLabel,
+              message: `Opening <h1> section displays decorative range counter "${txt}" with no interactive carousel; strip leftover catalog counter chrome`,
+            });
+            break;
+          }
+        }
+      }
     }
 
     // 4. Mobile tap targets at 390x844
@@ -918,9 +1008,49 @@ async function renderMotionStripPng(browser, targetUrl, outPath, targetLabel) {
   }
 }
 
+async function captureViewportSlices(page, absDir, prefix, vh, maxSlices) {
+  const paths = [];
+  const maxScroll = await page.evaluate(() =>
+    Math.max(0, document.documentElement.scrollHeight - window.innerHeight),
+  );
+  const stride = Math.max(1, Math.round(vh * 0.85));
+  const stops = [0];
+  if (maxScroll > 0) {
+    for (let idx = 1; idx < maxSlices; idx++) {
+      const nextY = Math.min(maxScroll, idx * stride);
+      if (nextY > stops[stops.length - 1]) {
+        stops.push(nextY);
+      }
+      if (nextY >= maxScroll) break;
+    }
+    if (stops.length === maxSlices && stops[stops.length - 1] < maxScroll) {
+      stops[stops.length - 1] = maxScroll;
+    }
+  }
+  for (let i = 0; i < stops.length; i++) {
+    const y = stops[i];
+    await page.evaluate((scrollTop) => {
+      window.scrollTo({ top: scrollTop, behavior: 'instant' });
+      window.dispatchEvent(new Event('scroll'));
+    }, y);
+    await page.waitForTimeout(80);
+    const num = String(i + 1).padStart(2, '0');
+    const fileName = i === 0 ? `${prefix}-${num}-fold.png` : `${prefix}-${num}.png`;
+    const outFile = join(absDir, fileName);
+    await page.screenshot({ path: outFile, fullPage: false });
+    paths.push(outFile);
+  }
+  await page.evaluate(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    window.dispatchEvent(new Event('scroll'));
+  });
+  await page.waitForTimeout(40);
+  return paths;
+}
+
 export async function renderCheck(
   target,
-  { contactSheet = null, motionStrip = null, settleMs = 0, allow = [] } = {},
+  { contactSheet = null, motionStrip = null, slicesDir = null, settleMs = 0, allow = [] } = {},
 ) {
   const settledDelayMs = Number.isFinite(Number(settleMs))
     ? Math.min(15000, Math.max(0, Math.round(Number(settleMs))))
@@ -1030,6 +1160,17 @@ export async function renderCheck(
     const focusFindings = await checkFocusVisible(page);
     rawFindings.push(...desktopFindings, ...focusFindings);
 
+    const absSlicesDir = slicesDir ? resolve(slicesDir) : null;
+    const writtenSlicePaths = [];
+    if (absSlicesDir) {
+      mkdirSync(absSlicesDir, { recursive: true });
+      for (const entry of readdirSync(absSlicesDir)) {
+        if (/^(?:desktop|mobile)-\d+(?:-fold)?\.png$/i.test(entry)) {
+          try { unlinkSync(join(absSlicesDir, entry)); } catch {}
+        }
+      }
+    }
+
     const shots = {};
     if (contactSheet) {
       await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
@@ -1045,6 +1186,10 @@ export async function renderCheck(
       } else {
         shots.desktopFull = await page.screenshot({ fullPage: true });
       }
+    }
+    if (absSlicesDir) {
+      const dSlices = await captureViewportSlices(page, absSlicesDir, 'desktop', 900, 12);
+      writtenSlicePaths.push(...dSlices);
     }
 
     // Mobile 390x844 evaluation
@@ -1172,6 +1317,10 @@ export async function renderCheck(
         shots.mobileFull = await page.screenshot({ fullPage: true });
       }
     }
+    if (absSlicesDir) {
+      const mSlices = await captureViewportSlices(page, absSlicesDir, 'mobile', 844, 10);
+      writtenSlicePaths.push(...mSlices);
+    }
 
     await context.close();
 
@@ -1204,6 +1353,7 @@ export async function renderCheck(
       status,
       summary,
       findings,
+      slices: writtenSlicePaths,
     };
   } finally {
     await browser.close();
@@ -1222,6 +1372,7 @@ function parseCliArgs(argv) {
   const opts = {
     target: null,
     contactSheet: null,
+    slicesDir: null,
     motionStrip: null,
     settleMs: 0,
     json: false,
@@ -1248,6 +1399,13 @@ function parseCliArgs(argv) {
       if (!opts.contactSheet || opts.contactSheet.startsWith('-')) throw new Error('--contact-sheet requires a PNG path.');
     } else if (a.startsWith('--contact-sheet=')) {
       opts.contactSheet = a.slice('--contact-sheet='.length);
+      if (!opts.contactSheet) throw new Error('--contact-sheet requires a PNG path.');
+    } else if (a === '--slices-dir') {
+      opts.slicesDir = argv[++i];
+      if (!opts.slicesDir || opts.slicesDir.startsWith('-')) throw new Error('--slices-dir requires a directory path.');
+    } else if (a.startsWith('--slices-dir=')) {
+      opts.slicesDir = a.slice('--slices-dir='.length);
+      if (!opts.slicesDir) throw new Error('--slices-dir requires a directory path.');
     } else if (a === '--motion-strip') {
       opts.motionStrip = argv[++i];
       if (!opts.motionStrip || opts.motionStrip.startsWith('-')) throw new Error('--motion-strip requires a PNG path.');
@@ -1288,6 +1446,7 @@ export async function main(argv = process.argv.slice(2)) {
   try {
     const res = await renderCheck(opts.target, {
       contactSheet: opts.contactSheet,
+      slicesDir: opts.slicesDir,
       motionStrip: opts.motionStrip,
       settleMs: opts.settleMs,
       allow: [...opts.allow],
@@ -1301,6 +1460,9 @@ export async function main(argv = process.argv.slice(2)) {
       }
       const s = res.summary;
       console.log(`\n${res.target}\nFAIL ${s.fail} / WARN ${s.warn}${s.waived ? ` / WAIV ${s.waived}` : ''}`);
+      if (opts.slicesDir) {
+        console.log(`RENDER_SLICES_DIR\t${resolve(opts.slicesDir)}\tcount=${res.slices.length}`);
+      }
       console.log(`RENDER_CHECK_SUMMARY\t${res.status}\tfail=${s.fail}\twarn=${s.warn}`);
     }
     process.exitCode = res.summary.fail > 0 ? 1 : 0;

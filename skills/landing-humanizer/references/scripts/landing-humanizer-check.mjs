@@ -1268,8 +1268,47 @@ function checkSandwich(m) {
     }
   }
   checkCaptionFreeParts(m);
-  if (!m.opts.catalog) checkCenteredSandwiches(m);
+  if (!m.opts.catalog) {
+    checkCenteredSandwiches(m);
+    checkCrossSectionHeadingEchoHtml(m);
+  }
   checkDuplicateMetricSummary(m.all, (line, message, excerpt) => report('eyebrow-heading-caption-sandwich', line, message, excerpt));
+}
+
+function checkCrossSectionHeadingEchoHtml(m) {
+  const secs = topLevelSections(m);
+  for (let i = 0; i + 1 < secs.length; i++) {
+    const secA = secs[i];
+    const secB = secs[i + 1];
+    const tailCaptions = new Set();
+    for (const el of walk(secA)) {
+      if (el.type !== 'element') continue;
+      if (!['a', 'figcaption'].includes(el.tag)) continue;
+      if (
+        insideDemo(el) ||
+        closest(el, (n) => ['header', 'nav', 'footer', 'aside', 'h1', 'h2', 'h3', 'h4'].includes(n.tag) || isUiPreview(n))
+      ) {
+        continue;
+      }
+      const t = squash(textOf(el));
+      if (charCount(t) >= 8) tailCaptions.add(t);
+    }
+    if (!tailCaptions.size) continue;
+    for (const h of walk(secB)) {
+      if (h.type !== 'element' || !['h2', 'h3'].includes(h.tag)) continue;
+      if (insideDemo(h) || closest(h, (n) => ['header', 'footer', 'aside'].includes(n.tag) || isUiPreview(n))) continue;
+      const hText = squash(textOf(h));
+      if (tailCaptions.has(hText)) {
+        report(
+          'eyebrow-heading-caption-sandwich',
+          h.line,
+          `Heading 「${hText}」 repeats the exact caption or link text in the preceding section; delete the duplicate plate caption bar`,
+          hText,
+        );
+        break;
+      }
+    }
+  }
 }
 
 const METRIC_SUMMARY_TOKEN_RE = /(?<![\d/])(?!19\d\d\/|20\d\d\/)\d{1,3}\s*\/\s*\d{1,4}(?![\d/])|[−+-]?(?!19\d\d年|20\d\d年)\d+(?:,\d{3})*(?:\.\d+)?\s*(?:[%％]|件|名|社|か?月|ヶ月|ヵ月|カ月|週間?|年|日|倍|時間|分|秒|拠点|棟|回|本|万円|億円|円|px|ms)/gi;
@@ -1430,12 +1469,78 @@ const HERO_TEXT_LIMIT = 120;
 // A latitude / longitude pair such as 35.64N / 139.75E is corner garnish, not information.
 const HERO_GPS_RE = /\b\d{1,2}\.\d+\s*°?\s*[NS]\s*[/,]\s*\d{2,3}\.\d+\s*°?\s*[EW]\b/i;
 const HERO_P_MAX_CHARS = 45;
+const HASH_ANCHOR_HREF_RE = /^#[A-Za-z0-9][\w-]*$/;
+const FAKE_OPENING_RANGE_RE = /^01\s*(?:[—–―-]|\/)\s*0[2-9]$/;
 const heroHidden = (n) => isAriaHidden(n) || hasClass(n, 'sr-only') || isDemoControls(n)
   || ((n.tag === 'title' || n.tag === 'desc') && !!closest(n.parent, (p) => p.tag === 'svg'));
 const isHeroCta = (el) => !('data-video-toggle' in el.attrs)
   && ((['a', 'button'].includes(el.tag) && CTA_CLASS_RE.test(el.attrs.class || '')) || (el.tag === 'button' && el.attrs.type === 'submit'));
+function openingSectionHasCarousel(sec) {
+  let switchers = 0;
+  for (const n of walk(sec)) {
+    if (n.type !== 'element') continue;
+    if ((n.attrs['aria-roledescription'] || '').trim().toLowerCase() === 'carousel') return true;
+    if ('data-slide' in n.attrs || 'data-carousel' in n.attrs || 'data-scene' in n.attrs || 'data-h19-scene' in n.attrs) {
+      return true;
+    }
+    if ('aria-pressed' in n.attrs || 'aria-selected' in n.attrs || n.attrs.role === 'tab') {
+      switchers++;
+      if (switchers >= 2) return true;
+    }
+  }
+  return false;
+}
+function checkOpeningAnchorToc(m) {
+  if (m.opts.catalog) return;
+  const hero = pageHero(m);
+  const openingSections = topLevelSections(m).filter((sec) =>
+    isHeroSection(sec, hero)
+    || [...walk(sec)].some((n) => n.type === 'element' && n.tag === 'h1' && !insideDemo(n)
+      && !closest(n, (a) => a !== sec && (['header', 'aside'].includes(a.tag) || isUiPreview(a)))));
+  for (const sec of openingSections) {
+    const isExcludedTocAnc = (n) => n !== sec && (['header', 'aside'].includes(n.tag) || isDemoControls(n) || isUiPreview(n));
+    const containers = [...walk(sec)].filter((n) =>
+      n.type === 'element'
+      && ['nav', 'ul', 'ol'].includes(n.tag)
+      && !closest(n, isExcludedTocAnc)
+      && !closest(n.parent, (p) => p !== sec && ['nav', 'ul', 'ol'].includes(p.tag) && !closest(p, isExcludedTocAnc)));
+    for (const c of containers) {
+      const jumpLinks = [...walk(c)].filter((n) =>
+        n.type === 'element'
+        && n.tag === 'a'
+        && !closest(n, isExcludedTocAnc)
+        && HASH_ANCHOR_HREF_RE.test((n.attrs.href || '').trim()));
+      if (jumpLinks.length >= 3) {
+        report(
+          'hero-copy-and-assure-clutter',
+          c.line,
+          `Opening <h1> section contains an in-page #anchor TOC/index list (${jumpLinks.length} jump links); delete the first-fold anchor directory and enter the primary chapter content or visual directly`,
+          squash(textOf(c)),
+        );
+        break;
+      }
+    }
+    if (!openingSectionHasCarousel(sec)) {
+      for (const el of walk(sec)) {
+        if (el.type !== 'element' || el === sec || closest(el, isExcludedTocAnc)) continue;
+        if (elementChildren(el).length > 0) continue;
+        const txt = squash(textOf(el));
+        if (FAKE_OPENING_RANGE_RE.test(txt)) {
+          report(
+            'hero-copy-and-assure-clutter',
+            el.line,
+            `Opening <h1> section displays decorative range counter "${txt}" with no interactive carousel; strip leftover catalog counter chrome`,
+            txt,
+          );
+          break;
+        }
+      }
+    }
+  }
+}
 function checkHeroClutter(m) {
   for (const hero of heroesOf(m)) checkOneHero(m, hero);
+  checkOpeningAnchorToc(m);
 }
 function checkOneHero(m, hero) {
   const nodes = [];
@@ -1976,6 +2081,98 @@ function checkAriaMisuse(m) {
 // <form>, <table> or <details>, and at least two rows (<li>, <article> or <div>) ruled with a
 // top or bottom border: the page has become one long hairline list.
 const HAIRLINE_ROW_TAGS = ['li', 'article', 'div'];
+const STEP_SEQUENCE_HEADING_RE = /手順|流れ|ステップ|工程|フェーズ|進め方|導入フロー|相談の流れ|スケジュール|タイムライン|アジェンダ|ランキング|順位|時間割|\b(?:steps?|process|workflow|phases?|timeline|agenda|roadmap|how\s+it\s+works|ranking)\b/i;
+const ZERO_PAD_BADGE_RE = /^0[1-9]$/;
+const ZERO_PAD_BADGE_TAGS = new Set(['span', 'b', 'strong', 'em', 'small', 'div', 'p', 'i', 'code']);
+
+function isInteractiveTabNode(n) {
+  return (
+    n.attrs.role === 'tab' ||
+    n.attrs.role === 'tablist' ||
+    'aria-pressed' in n.attrs ||
+    'aria-selected' in n.attrs ||
+    'data-tab' in n.attrs
+  );
+}
+
+function isInteractiveSwitcherScope(container) {
+  if (closest(container, (n) => isInteractiveTabNode(n))) return true;
+  return [...walk(container)].some((n) => n.type === 'element' && isInteractiveTabNode(n));
+}
+
+function hasStepSequenceHeading(scopeEl, getText = (n) => squash(textOf(n))) {
+  if (!scopeEl) return false;
+  return [...walk(scopeEl)].some(
+    (n) => n.type === 'element' && ['h1', 'h2', 'h3'].includes(n.tag) && STEP_SEQUENCE_HEADING_RE.test(getText(n)),
+  );
+}
+
+function findStandaloneZeroPadBadge(item, getText = (n) => squash(textOf(n))) {
+  for (const n of walk(item)) {
+    if (n === item || n.type !== 'element') continue;
+    if (isDemoControls(n) || isUiPreview(n)) continue;
+    let insideNestedList = false;
+    for (let p = n.parent; p && p !== item; p = p.parent) {
+      if (p.type === 'element' && ['ul', 'ol', 'dl', 'table', 'svg'].includes(p.tag)) {
+        insideNestedList = true;
+        break;
+      }
+    }
+    if (insideNestedList) continue;
+    if (!ZERO_PAD_BADGE_TAGS.has(n.tag)) continue;
+    if (elementChildren(n).filter((c) => c.tag !== '#fragment').length > 0) continue;
+    const t = getText(n);
+    if (ZERO_PAD_BADGE_RE.test(t)) return t;
+  }
+  return null;
+}
+
+function checkStaticUnorderedZeroPadBadges(allEls, emit, { getText = (n) => squash(textOf(n)), reportedScopes = new Set() } = {}) {
+  for (const c of allEls) {
+    if (!['ul', 'dl', 'div'].includes(c.tag)) continue;
+    if (insideDemo(c) || closest(c, isUiPreview)) continue;
+    if (c.tag === 'ol' || closest(c, (n) => n.tag === 'ol')) continue;
+    if (closest(c, (n) => ['V05', 'U15'].includes((n.attrs['data-part'] || '').trim().toUpperCase()))) continue;
+    if (isInteractiveSwitcherScope(c)) continue;
+    const sec = closest(c, (n) => n.tag === 'section');
+    if (sec && hasStepSequenceHeading(sec, getText)) continue;
+    if (!sec && c.parent && hasStepSequenceHeading(c.parent, getText)) continue;
+
+    const kids = elementChildren(c).filter((ch) => ch.tag !== '#fragment');
+    let items = [];
+    if (c.tag === 'ul') {
+      items = kids.filter((ch) => ch.tag === 'li');
+    } else if (c.tag === 'dl') {
+      const divs = kids.filter((ch) => ch.tag === 'div');
+      items = divs.length >= 3 ? divs : kids.filter((ch) => ch.tag === 'dt');
+    } else if (c.tag === 'div') {
+      if (kids.some((ch) => ch.tag === 'section')) continue;
+      items = kids.filter((ch) => ch.tag === 'article' || ch.tag === 'div');
+    }
+    if (items.length < 3) continue;
+    if (
+      items.every((it) =>
+        [...walk(it)].some(
+          (n) => n.type === 'element' && (['img', 'picture', 'video'].includes(n.tag) || n.rawTag === 'Image'),
+        ),
+      )
+    ) {
+      continue;
+    }
+
+    const badges = items.map((it) => findStandaloneZeroPadBadge(it, getText)).filter(Boolean);
+    if (badges.length >= 3 && new Set(badges).size >= 3) {
+      const scopeKey = sec || c;
+      if (reportedScopes.has(scopeKey)) continue;
+      reportedScopes.add(scopeKey);
+      emit(
+        c.line,
+        'Gratuitous 01/02/03 zero-padded numbering on unordered items; drop decorative index numbers unless items are chronological or procedural steps in an <ol>',
+        getText(c),
+      );
+    }
+  }
+}
 function matchesDescendantChain(el, selector) {
   const parts = selector.trim().split(/\s*[\s>+~]\s*/).filter(Boolean)
     .map((p) => p.replace(/::?[\w-]+(\([^)]*\))?/g, '')).filter(Boolean);
@@ -2019,7 +2216,11 @@ function isHairlineRowSection(m, sec) {
   return rows >= 2;
 }
 function checkHairlineRows(m) {
-  if (m.opts.catalog || m.opts.partial) return;
+  if (m.opts.catalog) return;
+  checkStaticUnorderedZeroPadBadges(m.all, (line, message, excerpt) =>
+    report('repeated-hairline-row-sections', line, message, excerpt),
+  );
+  if (m.opts.partial) return;
   const hero = pageHero(m);
   const sections = topLevelSections(m);
   let run = [];
@@ -2148,6 +2349,7 @@ export const RENDER_RULE_IDS = [
   'render-invisible-logo-or-text',
   'render-focus-visible-missing',
   'render-mobile-tap-target',
+  'render-duplicate-adjacent-copy',
 ];
 
 const COMPONENT_EXTS = new Set(['.tsx', '.jsx', '.astro', '.vue']);
@@ -2459,13 +2661,18 @@ function parseJsxTree(code, startOffset, endOffset, lineOf) {
     if (closeMatch) {
       const rawName = closeMatch[1];
       const normName = rawName.toLowerCase();
+      const closeEnd = i + closeMatch[0].length;
       for (let s = stack.length - 1; s > 0; s--) {
         if (stack[s].rawTag === rawName || stack[s].tag === normName) {
+          for (let k = stack.length - 1; k > s; k--) {
+            stack[k].endOffset = i;
+          }
+          stack[s].endOffset = closeEnd;
           stack.length = s;
           break;
         }
       }
-      i += closeMatch[0].length;
+      i = closeEnd;
       continue;
     }
 
@@ -2525,6 +2732,8 @@ function parseJsxTree(code, startOffset, endOffset, lineOf) {
       children: [],
       parent: top(),
       line: lineOf(i),
+      startOffset: i,
+      endOffset: j + 1,
     };
     top().children.push(el);
     i = j + 1;
@@ -2534,6 +2743,7 @@ function parseJsxTree(code, startOffset, endOffset, lineOf) {
       closeRe.lastIndex = i;
       const cm = closeRe.exec(code);
       i = cm ? cm.index + cm[0].length : endOffset;
+      el.endOffset = i;
       continue;
     }
 
@@ -2541,6 +2751,10 @@ function parseJsxTree(code, startOffset, endOffset, lineOf) {
     if (!isHtmlVoid && !selfClosing) {
       stack.push(el);
     }
+  }
+
+  for (let s = stack.length - 1; s > 0; s--) {
+    if (stack[s].endOffset < endOffset) stack[s].endOffset = endOffset;
   }
 
   return root;
@@ -2751,7 +2965,87 @@ function jsxLooksLikeEyebrow(el) {
   return false;
 }
 
-export function checkComponent(source, { filePath = '<component>', allow = [] } = {}) {
+function extractBalancedSlice(code, openIdx, openChar, closeChar, limit = code.length) {
+  if (code[openIdx] !== openChar) return '';
+  let depth = 1;
+  let k = openIdx + 1;
+  let quote = null;
+  while (k < limit && depth > 0) {
+    const ch = code[k];
+    if (quote) {
+      if (ch === '\\') {
+        k += 2;
+        continue;
+      }
+      if (ch === quote) quote = null;
+    } else if (ch === '"' || ch === "'" || ch === '`') {
+      quote = ch;
+    } else if (ch === openChar) {
+      depth++;
+    } else if (ch === closeChar) {
+      depth--;
+    }
+    k++;
+  }
+  return code.slice(openIdx, k);
+}
+
+function extractJsVarInitializers(code) {
+  const out = [];
+  const declRe = /\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)(?:\s*:[^=;\n]+)?\s*=\s*/g;
+  let m;
+  while ((m = declRe.exec(code))) {
+    const name = m[1];
+    let k = m.index + m[0].length;
+    const stopLimit = Math.min(code.length, k + 8000);
+    let depth = 0;
+    let quote = null;
+    while (k < stopLimit) {
+      const ch = code[k];
+      if (quote) {
+        if (ch === '\\') {
+          k += 2;
+          continue;
+        }
+        if (ch === quote) quote = null;
+        k++;
+        continue;
+      }
+      if (ch === '"' || ch === "'" || ch === '`') {
+        quote = ch;
+        k++;
+        continue;
+      }
+      if (ch === '(' || ch === '[' || ch === '{') {
+        depth++;
+        k++;
+        continue;
+      }
+      if (ch === ')' || ch === ']' || ch === '}') {
+        if (depth > 0) depth--;
+        else break;
+        k++;
+        continue;
+      }
+      if (depth === 0) {
+        if (ch === ';') break;
+        if (
+          ch === '\n' &&
+          /^\s*(?:const|let|var|function|async\s+function|export|import|return|if|for|while|switch|type|interface)\b/.test(
+            code.slice(k + 1, Math.min(stopLimit, k + 80)),
+          )
+        ) {
+          break;
+        }
+      }
+      k++;
+    }
+    out.push({ name, init: code.slice(m.index + m[0].length, k), offset: m.index });
+  }
+  return out;
+}
+
+export function checkComponent(source, { filePath = '<component>', partialPreview = false, allow = [] } = {}) {
   const ext = extname(filePath).toLowerCase();
   const lineOf = makeLineIndex(source);
   const blanked = blankCodeComments(source);
@@ -2856,11 +3150,57 @@ export function checkComponent(source, { filePath = '<component>', allow = [] } 
     }
   }
 
-  // Index local JSX variable initializers (e.g. `const inner = <>...<ArrowUpRight />...</>`) for {inner} inside <Link>/<button>.
+  // Index local JSX variable initializers (arrow icon fragments, #anchor jump lists, zero-padded numbering helpers & arrays).
   const jsxArrowVars = new Map();
-  for (const vm of blanked.matchAll(/\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*([\s\S]{1,1200}?)(?:;\s*\n|\n\s*(?:return|const|let|var|if|export)\b)/g)) {
-    const am = /<\s*((?:Lucide|Icon|Fi|Hi|HiOutline|Tb|Ri)?(?:Arrow(?:Up)?Right|Move(?:Up)?Right|ChevronsRight)(?:Icon)?)\b/.exec(vm[2]);
-    if (am) jsxArrowVars.set(vm[1], `<${am[1]}>`);
+  const jsxHashJumpVars = new Set();
+  const jsxRangeCounterVars = new Set();
+  const zeroPadHelperFns = new Set();
+  const zeroPadDataArrays = new Map();
+
+  for (const fnMatch of blanked.matchAll(/\bfunction\s+([A-Za-z_$][\w$]*)\s*\([^)]*\)(?:\s*:\s*[^{]+)?\s*\{/g)) {
+    const braceIdx = fnMatch.index + fnMatch[0].length - 1;
+    const fnBody = extractBalancedSlice(blanked, braceIdx, '{', '}', Math.min(blanked.length, braceIdx + 1200));
+    if (/\.padStart\s*\(\s*2\s*,\s*['"]0['"]\s*\)/.test(fnBody)) {
+      zeroPadHelperFns.add(fnMatch[1]);
+    }
+  }
+
+  for (const { name, init } of extractJsVarInitializers(blanked)) {
+    const am = /<\s*((?:Lucide|Icon|Fi|Hi|HiOutline|Tb|Ri)?(?:Arrow(?:Up)?Right|Move(?:Up)?Right|ChevronsRight)(?:Icon)?)\b/.exec(init);
+    if (am) jsxArrowVars.set(name, `<${am[1]}>`);
+
+    if (/^['"`]\s*01\s*(?:[—–―-]|\/)\s*0[2-9]\s*['"`]/.test(init.trim())) {
+      jsxRangeCounterVars.add(name);
+    }
+
+    if (
+      /\bhref\s*:\s*(?:`#[A-Za-z0-9_$-]|['"]#[A-Za-z0-9_-])/.test(init) ||
+      (init.match(/['"]#[A-Za-z0-9][\w-]*['"]/g) || []).length >= 3
+    ) {
+      jsxHashJumpVars.add(name);
+    }
+
+    if (/(?:=>|\bfunction\b)/.test(init) && /\.padStart\s*\(\s*2\s*,\s*['"]0['"]\s*\)/.test(init)) {
+      zeroPadHelperFns.add(name);
+    }
+
+    if (init.trimStart().startsWith('[')) {
+      const propBuckets = new Map();
+      for (const pm of init.matchAll(/\b([A-Za-z_$][\w$]*)\s*:\s*['"](0[1-9])['"]/g)) {
+        const prop = pm[1];
+        if (!propBuckets.has(prop)) propBuckets.set(prop, []);
+        propBuckets.get(prop).push(pm[2]);
+      }
+      const matchedProps = new Set();
+      for (const [prop, vals] of propBuckets.entries()) {
+        if (vals.length >= 3 && new Set(vals).size >= 3 && vals.includes('01') && vals.includes('02')) {
+          matchedProps.add(prop);
+        }
+      }
+      if (matchedProps.size > 0) {
+        zeroPadDataArrays.set(name, matchedProps);
+      }
+    }
   }
 
   // Element-level Tailwind + JSX structure checks
@@ -3087,7 +3427,7 @@ export function checkComponent(source, { filePath = '<component>', allow = [] } 
     }
   }
 
-  // Stacked 3-column grids (2+ distinct non-pricing grid-cols-3 containers in same component, even inside one <section>)
+  //Stacked 3-column grids (2+ distinct non-pricing grid-cols-3 containers in same component, even inside one <section>)
   if (nonPricingThreeColBlocks.length >= 2) {
     const second = nonPricingThreeColBlocks[1].el;
     push(
@@ -3097,6 +3437,347 @@ export function checkComponent(source, { filePath = '<component>', allow = [] } 
       second.attrs.class,
       'FAIL',
     );
+  }
+
+  // Opening <h1> / hero <section> in-page #anchor TOC / index directory ban
+  const jsxOpeningSecs = all.filter(
+    (el) =>
+      el.tag === 'section' &&
+      !insideDemo(el) &&
+      ('data-hero' in el.attrs ||
+        [...walk(el)].some(
+          (n) =>
+            n.type === 'element' &&
+            n.tag === 'h1' &&
+            !insideDemo(n) &&
+            !closest(
+              n,
+              (a) =>
+                a !== el &&
+                (['header', 'aside'].includes(a.tag) || a.rawTag === 'Header' || a.rawTag === 'Aside' || isUiPreview(a)),
+            ),
+        )),
+  );
+  for (const sec of jsxOpeningSecs) {
+    const isExcludedTocAnc = (n) =>
+      n !== sec &&
+      (['header', 'aside'].includes(n.tag) ||
+        n.rawTag === 'Header' ||
+        n.rawTag === 'Aside' ||
+        isDemoControls(n) ||
+        isUiPreview(n));
+    const tocContainers = [...walk(sec)].filter(
+      (n) =>
+        n.type === 'element' &&
+        ['nav', 'ul', 'ol'].includes(n.tag) &&
+        !closest(n, isExcludedTocAnc) &&
+        !closest(n.parent, (p) => p !== sec && ['nav', 'ul', 'ol'].includes(p.tag) && !closest(p, isExcludedTocAnc)),
+    );
+    for (const c of tocContainers) {
+      const linkEls = [...walk(c)].filter(
+        (n) =>
+          n.type === 'element' &&
+          (n.tag === 'a' || n.rawTag === 'Link') &&
+          !closest(n, isExcludedTocAnc),
+      );
+      const staticHashLinks = linkEls.filter(
+        (aEl) =>
+          HASH_ANCHOR_HREF_RE.test((aEl.attrs.href || '').trim()) ||
+          /\bhref\s*=\s*\{\s*['"]#[A-Za-z0-9][\w-]*['"]\s*\}/.test(aEl.rawAttrs || ''),
+      );
+      if (staticHashLinks.length >= 3) {
+        push(
+          'hero-copy-and-assure-clutter',
+          c.line,
+          `Opening <h1> section contains an in-page #anchor TOC/index list (${staticHashLinks.length} jump links); delete the first-fold anchor directory and enter the primary chapter content or visual directly`,
+          `<${c.rawTag || c.tag}>`,
+          'FAIL',
+        );
+        break;
+      }
+      const cSlice = blanked.slice(c.startOffset, c.endOffset);
+      if (/\.map\s*\(/.test(cSlice)) {
+        const usesJumpVar = [...jsxHashJumpVars].some((v) => new RegExp(`\\b${v}\\b`).test(cSlice));
+        const hasMappedHashLink = linkEls.some((aEl) => {
+          const ra = aEl.rawAttrs || '';
+          if (/\bhref\s*=\s*\{[\s\S]*?(?:`#[A-Za-z0-9_$-]|['"]#[A-Za-z0-9_-])/.test(ra)) return true;
+          if (usesJumpVar && /\bhref\s*=\s*\{/.test(ra)) return true;
+          return false;
+        });
+        if (hasMappedHashLink) {
+          push(
+            'hero-copy-and-assure-clutter',
+            c.line,
+            'Opening <h1> section contains an in-page #anchor TOC/index list; delete the first-fold anchor directory and enter the primary chapter content or visual directly',
+            `<${c.rawTag || c.tag}>`,
+            'FAIL',
+          );
+          break;
+        }
+      }
+    }
+
+    // Fake range counter ("01 — 06", "01 / 06", or decorative *Count*/*Range* badge above <h1>) without interactive carousel
+    if (!openingSectionHasCarousel(sec)) {
+      const h1El = [...walk(sec)].find(
+        (n) => n.type === 'element' && n.tag === 'h1' && !insideDemo(n) && !closest(n, isExcludedTocAnc),
+      );
+      for (const el of walk(sec)) {
+        if (el.type !== 'element' || el === sec || closest(el, isExcludedTocAnc)) continue;
+        if (closest(el, (n) => n !== sec && n.tag === 'nav')) continue;
+        const elemKids = elementChildren(el).filter((c) => c.tag !== '#fragment');
+        if (elemKids.length > 0) continue;
+        const staticTxt = squash(textOf(el));
+        const exprChildren = el.children.filter((c) => c.type === 'expr' && c.raw);
+        const exprStrLit = exprChildren.map((c) => extractStringLiteralsFromExpr(c.raw).trim()).find((s) => FAKE_OPENING_RANGE_RE.test(s));
+        const usesRangeVar = exprChildren.some((c) =>
+          [...jsxRangeCounterVars].some((v) => new RegExp(`\\b${v}\\b`).test(c.raw)),
+        );
+        if (FAKE_OPENING_RANGE_RE.test(staticTxt) || exprStrLit || usesRangeVar) {
+          push(
+            'hero-copy-and-assure-clutter',
+            el.line,
+            `Opening <h1> section displays decorative range counter "${staticTxt || exprStrLit || '01 — 0N'}" with no interactive carousel; strip leftover catalog counter chrome`,
+            staticTxt || exprStrLit || `<${el.rawTag || el.tag}>`,
+            'FAIL',
+          );
+          break;
+        }
+        if (h1El && el.startOffset < h1El.startOffset && ['span', 'small', 'div', 'p', 'b'].includes(el.tag)) {
+          const rawA = el.rawAttrs || '';
+          const hasCountClass =
+            /\b(?:styles|classes|css)\.\w*(?:Count|Range|SlideNum)\b/.test(rawA) ||
+            /(?:^|[\s"'`_-])(?:h\d+[-_]?count|hero[-_]?count|range[-_]?count)(?=$|[\s"'`_-])/i.test(rawA);
+          const hasCountLabelExpr = exprChildren.some((c) =>
+            /\b\w*(?:CountLabel|RangeLabel|SlideCount)\b/i.test(c.raw),
+          );
+          if (hasCountClass || hasCountLabelExpr) {
+            push(
+              'hero-copy-and-assure-clutter',
+              el.line,
+              'Decorative count/range badge above <h1> in a non-carousel opening section; strip catalog counter chrome in subpage mode',
+              squash(jsxTextWithExprs(el)) || `<${el.rawTag || el.tag}>`,
+              'FAIL',
+            );
+            break;
+          }
+        }
+      }
+    }
+  }
+
+  // Cross-section JSX expression / caption title echo between consecutive top-level <section>s
+  const jsxTopSections = all.filter(
+    (el) => el.tag === 'section' && !insideDemo(el) && !closest(el.parent, (n) => n.tag === 'section'),
+  );
+  const extractCleanTitleExprs = (node) => {
+    const exprs = [];
+    for (const c of walk(node)) {
+      if (c.type !== 'expr' || !c.raw) continue;
+      const inner = c.raw.replace(/^\{\s*|\s*\}$/g, '').trim();
+      if (inner.length >= 6 && /[.(]/.test(inner) && !/[<>]/.test(inner)) {
+        exprs.push(inner);
+      }
+    }
+    return exprs;
+  };
+  for (let idx = 0; idx + 1 < jsxTopSections.length; idx++) {
+    const secA = jsxTopSections[idx];
+    const secB = jsxTopSections[idx + 1];
+    const secAExprs = new Set();
+    const secATexts = new Set();
+    for (const el of walk(secA)) {
+      if (el.type !== 'element') continue;
+      if (!(el.tag === 'a' || el.rawTag === 'Link' || ['figcaption', 'p', 'span'].includes(el.tag))) continue;
+      if (
+        insideDemo(el) ||
+        closest(
+          el,
+          (n) =>
+            ['nav', 'header', 'footer', 'aside', 'h1', 'h2', 'h3', 'h4'].includes(n.tag) ||
+            n.rawTag === 'Nav' ||
+            isUiPreview(n),
+        )
+      ) {
+        continue;
+      }
+      for (const ex of extractCleanTitleExprs(el)) secAExprs.add(ex);
+      if (el.tag === 'a' || el.rawTag === 'Link' || el.tag === 'figcaption') {
+        const stTxt = squash(textOf(el));
+        if (charCount(stTxt) >= 8) secATexts.add(stTxt);
+      }
+    }
+    if (!secAExprs.size && !secATexts.size) continue;
+    for (const h of walk(secB)) {
+      if (h.type !== 'element' || !['h2', 'h3'].includes(h.tag)) continue;
+      if (insideDemo(h) || closest(h, (n) => ['header', 'footer', 'aside'].includes(n.tag) || isUiPreview(n))) continue;
+      const matchedExpr = extractCleanTitleExprs(h).find((ex) => secAExprs.has(ex));
+      if (matchedExpr) {
+        push(
+          'eyebrow-heading-caption-sandwich',
+          h.line,
+          `Heading {${matchedExpr}} repeats the exact caption/link expression at the bottom of the preceding section; delete the duplicate plate caption bar`,
+          `{${matchedExpr}}`,
+          'FAIL',
+        );
+        break;
+      }
+      const hTxt = squash(textOf(h));
+      if (hTxt && secATexts.has(hTxt)) {
+        push(
+          'eyebrow-heading-caption-sandwich',
+          h.line,
+          `Heading 「${hTxt}」 repeats the exact caption or link text in the preceding section; delete the duplicate plate caption bar`,
+          hTxt,
+          'FAIL',
+        );
+        break;
+      }
+    }
+  }
+
+  // Gratuitous 01/02/03 zero-padded numbering on unordered parallel items (static + dynamic .map)
+  const jsxGetText = (n) => squash(jsxTextWithExprs(n, (x) => x !== n && x.tag === 'svg'));
+  const reportedZeroPadScopes = new Set();
+  checkStaticUnorderedZeroPadBadges(
+    all,
+    (line, message, excerpt) => push('repeated-hairline-row-sections', line, message, excerpt, 'FAIL'),
+    { getText: jsxGetText, reportedScopes: reportedZeroPadScopes },
+  );
+
+  const tplSlice = blanked.slice(templateStart, templateEnd);
+  for (const mapMatch of tplSlice.matchAll(/(?:([A-Za-z_$][\w$]*)\s*)?\.map\s*\(/g)) {
+    const absMapIdx = templateStart + mapMatch.index;
+    const openParenIdx = blanked.indexOf('(', absMapIdx);
+    if (openParenIdx === -1) continue;
+    const mapCallSlice = extractBalancedSlice(blanked, openParenIdx, '(', ')', templateEnd);
+    if (!mapCallSlice) continue;
+
+    let container = null;
+    for (const el of all) {
+      if (el.startOffset < absMapIdx && absMapIdx < el.endOffset) {
+        container = el;
+      }
+    }
+    if (!container) continue;
+    if (insideDemo(container) || closest(container, isUiPreview)) continue;
+    if (container.tag === 'ol' || closest(container, (n) => n.tag === 'ol')) continue;
+    if (closest(container, (n) => ['V05', 'U15'].includes((n.attrs['data-part'] || '').trim().toUpperCase()))) continue;
+    if (isInteractiveSwitcherScope(container)) continue;
+
+    const sec = closest(container, (n) => n.tag === 'section');
+    if (sec && hasStepSequenceHeading(sec, jsxGetText)) continue;
+    if (!sec && container.parent && hasStepSequenceHeading(container.parent, jsxGetText)) continue;
+
+    const scopeKey = sec || container;
+    if (reportedZeroPadScopes.has(scopeKey)) continue;
+
+    const hasInlinePadStart = /\+\s*1\b[\s\S]{0,80}?\.padStart\s*\(\s*2\s*,\s*['"]0['"]\s*\)/.test(mapCallSlice);
+    const callsHelperFn = [...zeroPadHelperFns].some((fn) => new RegExp(`\\b${fn}\\s*\\(`).test(mapCallSlice));
+    const recvName = mapMatch[1] || '';
+    let rendersZeroPadProp = false;
+    if (recvName && zeroPadDataArrays.has(recvName)) {
+      const props = zeroPadDataArrays.get(recvName);
+      rendersZeroPadProp = [...props].some((p) =>
+        new RegExp(`\\.\\s*${p}\\b|\\{\\s*${p}\\s*\\}`).test(mapCallSlice),
+      );
+    } else {
+      for (const [arrName, props] of zeroPadDataArrays.entries()) {
+        if (!new RegExp(`\\b${arrName}\\b`).test(mapCallSlice)) continue;
+        if ([...props].some((p) => new RegExp(`\\.\\s*${p}\\b|\\{\\s*${p}\\s*\\}`).test(mapCallSlice))) {
+          rendersZeroPadProp = true;
+          break;
+        }
+      }
+    }
+
+    if (hasInlinePadStart || callsHelperFn || rendersZeroPadProp) {
+      reportedZeroPadScopes.add(scopeKey);
+      push(
+        'repeated-hairline-row-sections',
+        lineOf(absMapIdx),
+        'Gratuitous 01/02/03 zero-padded numbering on unordered items; drop decorative index numbers unless items are chronological or procedural steps in an <ol>',
+        excerptOf(mapCallSlice, 90),
+        'FAIL',
+      );
+    }
+  }
+
+  // Page-wide <dl>/<table>/<details> ledger ratio & consecutive ruled-row section monotony in components
+  if (!partialPreview) {
+    const topSecs = all
+      .filter((el) => el.tag === 'section' && !insideDemo(el) && !closest(el.parent, (n) => n.tag === 'section'))
+      .map((sec) => {
+        const part = (sec.attrs['data-part'] || '').trim().toUpperCase();
+        const isHeroOrClosingCta = ('data-hero' in sec.attrs) || /^H\d+$/.test(part) || /^C0[1-7]$/.test(part);
+        const hasDlOrTable = [...walk(sec)].some(
+          (n) => n.type === 'element' && ['dl', 'table', 'details'].includes(n.tag) && !isUiPreview(n),
+        );
+        const hasRichVisualOrBento =
+          /^(?:U0[1-9]|U1[0-4]|V\d+|H\d+)$/.test(part) ||
+          [...walk(sec)].some(
+            (n) =>
+              n.type === 'element' &&
+              (['video', 'canvas', 'form'].includes(n.tag) ||
+                n.rawTag === 'Form' ||
+                isUiPreview(n) ||
+                (n.tag === 'svg' &&
+                  [...walk(n)].filter(
+                    (x) =>
+                      x.type === 'element' &&
+                      ['rect', 'circle', 'ellipse', 'polygon', 'line', 'path'].includes(x.tag),
+                  ).length >= 5)),
+          );
+        const hasImgOrPicture = [...walk(sec)].some(
+          (n) => n.type === 'element' && (n.tag === 'img' || n.rawTag === 'Image' || n.tag === 'picture'),
+        );
+        const isRuledRowListSection =
+          !isHeroOrClosingCta &&
+          (hasDlOrTable ||
+            /^(?:S0\d|T10|T11)$/.test(part) ||
+            (!hasRichVisualOrBento &&
+              !hasImgOrPicture &&
+              [...walk(sec)].some(
+                (n) =>
+                  n.type === 'element' &&
+                  n.tag === 'ul' &&
+                  (/\b(?:divide-y|border-t|border-b|rows?|lists?|ledgers?|steps?|items?)\b/i.test(n.attrs.class || '') ||
+                    /\b(?:styles|classes|css)\.\w*(?:rows?|lists?|ledgers?|steps?|items?)\b/i.test(n.rawAttrs || '')),
+              )));
+        return { sec, part, isHeroOrClosingCta, hasDlOrTable, hasRichVisualOrBento, isRuledRowListSection };
+      });
+
+    if (topSecs.length >= 3) {
+      const dlTableSections = topSecs.filter((s) => s.hasDlOrTable);
+      if (dlTableSections.length >= 2 && dlTableSections.length / topSecs.length > 0.4) {
+        push(
+          'table-heavy-page-ratio',
+          dlTableSections[1].sec.line,
+          `${dlTableSections.length} of ${topSecs.length} sections rely on <dl>/<table>/<details> ledgers (over 40%); keep at most one S09/<dl> ledger per page and compose other chapters with asymmetric spreads (V13/V16), area-contrast bento (U11/U14), or structural SVG diagrams (U01/U02)`,
+          dlTableSections.map((s) => s.part || s.sec.attrs.id || 'section').join(', '),
+          'FAIL',
+        );
+      }
+    }
+
+    let ruledRun = [];
+    const flushRuledRun = () => {
+      if (ruledRun.length >= 2 && (ruledRun.length >= 3 || ruledRun.every((r) => !r.hasRichVisualOrBento))) {
+        push(
+          'repeated-hairline-row-sections',
+          ruledRun[1].sec.line,
+          `${ruledRun.length} consecutive sections stack horizontal ruled-row lists (T10/T11/S09/<dl>); break the run with an asymmetric 2-column spread (V13/V16), area-contrast bento (U11/U14), or structural diagram`,
+          ruledRun.map((s) => s.part || s.sec.attrs.id || 'section').join(' -> '),
+          'FAIL',
+        );
+      }
+      ruledRun = [];
+    };
+    for (const info of topSecs) {
+      if (info.isRuledRowListSection) ruledRun.push(info);
+      else flushRuledRun();
+    }
+    flushRuledRun();
   }
 
   // Visible text checks: emoji-as-feature-icon, ungrounded-hype-statistic, footer-address-or-tagline-slop
@@ -3644,7 +4325,7 @@ function expandTargets(rawTargets, { followImports = false } = {}) {
 // CLI
 // ---------------------------------------------------------------------------
 
-const USAGE = `Usage: node landing-humanizer-check.mjs [--json] [--allow <rule-id[,rule-id...]>] [--catalog-part] [--partial-preview] [--follow-imports] [--render] [--settle-ms <ms>] [--contact-sheet <path>] [--motion-strip <path>] <target> [...]
+const USAGE = `Usage: node landing-humanizer-check.mjs [--json] [--allow <rule-id[,rule-id...]>] [--catalog-part] [--partial-preview] [--follow-imports] [--render] [--settle-ms <ms>] [--contact-sheet <path>] [--slices-dir <dir>] [--motion-strip <path>] <target> [...]
 
 Targets:
   <file.html>                 Single-file HTML landing page mock (static check; + browser check with --render).
@@ -3664,6 +4345,7 @@ Options:
   --render                 Also run headless Chromium render-check.mjs on .html targets or http(s):// URLs.
   --settle-ms <ms>         Wait <ms> (0..15000) after load before browser checks/screenshots (forwarded to render-check.mjs).
   --contact-sheet <path>   Implies --render; writes a 2-column 1440x900 + 390x844 composite PNG.
+  --slices-dir <dir>       Implies --render; writes native 1:1 viewport slices (desktop-01-fold.png..1440x900, mobile-01-fold.png..390x844).
   --motion-strip <path>    Implies --render; writes a 4x4 chronophotography strip PNG.
   -h, --help               Show this help.
 
@@ -3685,6 +4367,7 @@ function parseArgs(argv) {
     render: false,
     settleMs: 0,
     contactSheet: null,
+    slicesDir: null,
     motionStrip: null,
     files: [],
     allow: new Set(),
@@ -3717,6 +4400,15 @@ function parseArgs(argv) {
     } else if (arg.startsWith('--contact-sheet=')) {
       opts.contactSheet = arg.slice('--contact-sheet='.length);
       if (!opts.contactSheet) throw new Error('--contact-sheet requires a file path.');
+      opts.render = true;
+    } else if (arg === '--slices-dir') {
+      const val = argv[++i];
+      if (!val || val.startsWith('-')) throw new Error('--slices-dir requires a directory path.');
+      opts.slicesDir = val;
+      opts.render = true;
+    } else if (arg.startsWith('--slices-dir=')) {
+      opts.slicesDir = arg.slice('--slices-dir='.length);
+      if (!opts.slicesDir) throw new Error('--slices-dir requires a directory path.');
       opts.render = true;
     } else if (arg === '--motion-strip') {
       const val = argv[++i];
@@ -3797,6 +4489,7 @@ export async function main(argv = process.argv.slice(2)) {
       try {
         const rRes = await renderMod.renderCheck(entry.target, {
           contactSheet: opts.contactSheet,
+          slicesDir: opts.slicesDir,
           motionStrip: opts.motionStrip,
           settleMs: opts.settleMs,
           allow: allowList.filter((id) => RENDER_RULE_IDS.includes(id)),
@@ -3806,6 +4499,7 @@ export async function main(argv = process.argv.slice(2)) {
           kind: 'url',
           summary: summarize(rRes.findings),
           findings: rRes.findings,
+          ...(opts.slicesDir ? { slices: rRes.slices } : {}),
         });
       } catch (err) {
         console.error(`Render check failed for ${entry.target}: ${err.message}`);
@@ -3824,7 +4518,7 @@ export async function main(argv = process.argv.slice(2)) {
     }
 
     if (entry.kind === 'component') {
-      const list = checkComponent(content, { filePath: entry.target, allow: allowList });
+      const list = checkComponent(content, { filePath: entry.target, partialPreview: opts.partial, allow: allowList });
       results.push({ file: entry.target, kind: 'component', summary: summarize(list), findings: list });
       continue;
     }
@@ -3846,15 +4540,18 @@ export async function main(argv = process.argv.slice(2)) {
       allow: allowList,
     }).map((f) => ({ file: entry.target, ...f }));
 
+    let renderedSlices = null;
     if (opts.render) {
       renderMod ||= await import('./render-check.mjs');
       try {
         const rRes = await renderMod.renderCheck(entry.target, {
           contactSheet: opts.contactSheet,
+          slicesDir: opts.slicesDir,
           motionStrip: opts.motionStrip,
           settleMs: opts.settleMs,
           allow: allowList.filter((id) => RENDER_RULE_IDS.includes(id)),
         });
+        renderedSlices = rRes.slices;
         list = [...list, ...rRes.findings.map((f) => ({ file: entry.target, ...f }))].sort(
           (a, b) => ORDER[a.severity] - ORDER[b.severity] || (a.line || 1) - (b.line || 1),
         );
@@ -3864,7 +4561,13 @@ export async function main(argv = process.argv.slice(2)) {
       }
     }
 
-    results.push({ file: entry.target, kind: 'html', summary: summarize(list), findings: list });
+    results.push({
+      file: entry.target,
+      kind: 'html',
+      summary: summarize(list),
+      findings: list,
+      ...(opts.slicesDir && renderedSlices ? { slices: renderedSlices } : {}),
+    });
   }
 
   const fail = results.reduce((n, r) => n + r.summary.fail, 0);
@@ -3893,6 +4596,9 @@ export async function main(argv = process.argv.slice(2)) {
       }
       const s = r.summary;
       console.log(`\n${r.file}\nFAIL ${s.fail} / WARN ${s.warn}${s.waived ? ` / WAIV ${s.waived}` : ''}`);
+      if (opts.slicesDir && r.slices) {
+        console.log(`RENDER_SLICES_DIR\t${resolve(opts.slicesDir)}\tcount=${r.slices.length}`);
+      }
     }
   }
   const status = `${fail || readError ? 'FAIL' : 'PASS'}${opts.partial ? ' (partial-preview)' : ''}`;

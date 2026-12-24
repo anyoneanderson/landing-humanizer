@@ -3346,4 +3346,651 @@ section('# 11. Round 13: subpage mode, CSS Module scanning, and 4 second-generat
   }
 }
 
+// ---------------------------------------------------------------------------
+section('# 12. Round 14: subpage anti-escape guards (ZenchainWeb Reports #8 & #8b)');
+// ---------------------------------------------------------------------------
+{
+  expect(RULES.length === 34, 'RULES stays at exact canonical length 34');
+
+  // 12a. Opening <h1> / first-fold in-page #anchor TOC / index directory ban (HTML + TSX)
+  const htmlOpeningTocRes = checkHtml(
+    page({
+      hero: `<section data-part="T10">
+        <h1>技術スタック</h1>
+        <div data-ui-preview><p>Stack Overview</p></div>
+        <nav aria-label="目次">
+          <ul>
+            <li><a href="#tech-group-1">AI基盤</a></li>
+            <li><a href="#tech-group-2">ブロックチェーン</a></li>
+            <li><a href="#tech-group-3">クラウドインフラ</a></li>
+          </ul>
+        </nav>
+      </section>`,
+    }),
+  );
+  expect(
+    htmlOpeningTocRes.some((f) => f.rule === 'hero-copy-and-assure-clutter' && f.severity === 'FAIL' && /#anchor TOC\/index list/.test(f.message)),
+    'HTML opening <h1> <section> with <nav><ul> 3+ #anchor links FAILs hero-copy-and-assure-clutter',
+    report(htmlOpeningTocRes),
+  );
+
+  const tsxMappedTemplateTocRes = checkComponent(
+    `export function TechStackHead({ groups }: { groups: string[] }) {
+       return (
+         <section data-part="T10">
+           <h1>Tech Stack</h1>
+           <nav aria-label="カテゴリ一覧">
+             <ul>
+               {groups.map((g, idx) => (
+                 <li key={g}>
+                   <a href={\`#tech-group-\${idx + 1}\`}>{g}</a>
+                 </li>
+               ))}
+             </ul>
+           </nav>
+         </section>
+       );
+     }`,
+    { filePath: 'TechStackHead.tsx' },
+  );
+  expect(
+    tsxMappedTemplateTocRes.some((f) => f.rule === 'hero-copy-and-assure-clutter' && f.severity === 'FAIL'),
+    'TSX opening <h1> <section> with <nav><ul>{groups.map(... <a href={`#tech-group-...`}>)} FAILs hero-copy-and-assure-clutter',
+    report(tsxMappedTemplateTocRes),
+  );
+
+  const tsxJumpEntriesTocRes = checkComponent(
+    `export function CasesOpening({ items }: { items: { id: string; shortTitle: string }[] }) {
+       const jumpEntries = [
+         { href: \`#case-flagship\`, label: 'DID / VC' },
+         ...items.map((item) => ({ href: \`#case-\${item.id}\`, label: item.shortTitle })),
+       ];
+       return (
+         <section data-part="H02">
+           <h1>Works</h1>
+           <nav aria-label="事例一覧">
+             <ol>
+               {jumpEntries.map((entry) => (
+                 <li key={entry.href}>
+                   <a href={entry.href}>{entry.label}</a>
+                 </li>
+               ))}
+             </ol>
+           </nav>
+         </section>
+       );
+     }`,
+    { filePath: 'CasesOpening.tsx' },
+  );
+  expect(
+    tsxJumpEntriesTocRes.some((f) => f.rule === 'hero-copy-and-assure-clutter' && f.severity === 'FAIL'),
+    'TSX opening <h1> <section> with jumpEntries (#case-...) mapped inside <nav><ol> FAILs hero-copy-and-assure-clutter',
+    report(tsxJumpEntriesTocRes),
+  );
+
+  // Exemptions for 12a: 09-luxury-editorial-showcase.html (H20 bento links not in nav/ul/ol) and <article> sidebar <aside> TOC
+  const showcase09Html = read(join(REFS, 'showcases/09-luxury-editorial-showcase.html'));
+  const showcase09Res = checkHtml(showcase09Html);
+  expect(
+    summarize(showcase09Res).fail === 0 && summarize(showcase09Res).warn === 0,
+    '09-luxury-editorial-showcase.html (H20 bento links outside nav/ul/ol) remains PASS (FAIL 0 / WARN 0)',
+    report(showcase09Res),
+  );
+
+  const asideArticleTocHtmlRes = checkHtml(
+    page({
+      hero: `<section>
+        <article>
+          <h1><span class="ib">分散ID基盤の</span><span class="ib">設計指針</span></h1>
+          <div data-ui-preview><p>DID / VC Architecture</p></div>
+        </article>
+        <aside>
+          <nav aria-label="記事目次">
+            <ul>
+              <li><a href="#sec-1">鍵管理</a></li>
+              <li><a href="#sec-2">失効リスト</a></li>
+              <li><a href="#sec-3">検証フロー</a></li>
+            </ul>
+          </nav>
+        </aside>
+      </section>`,
+    }),
+  );
+  const asideArticleTocTsxRes = checkComponent(
+    `export function ArticleWithSidebar({ toc }: { toc: string[] }) {
+       return (
+         <section>
+           <article><h1>DID/VC 実装第5回</h1></article>
+           <aside>
+             <nav aria-label="記事目次">
+               <ul>
+                 {toc.map((id) => (<li key={id}><a href={\`#\${id}\`}>{id}</a></li>))}
+               </ul>
+             </nav>
+           </aside>
+         </section>
+       );
+     }`,
+    { filePath: 'ArticleWithSidebar.tsx' },
+  );
+  expect(
+    !asideArticleTocHtmlRes.some((f) => f.rule === 'hero-copy-and-assure-clutter') &&
+      summarize(asideArticleTocTsxRes).fail === 0,
+    'article sidebar <aside><nav><ul> #anchor TOC remains PASS in both HTML and TSX',
+    `HTML: ${report(asideArticleTocHtmlRes)}\nTSX: ${report(asideArticleTocTsxRes)}`,
+  );
+
+  // 12b. Gratuitous 01 / 02 / 03 zero-padded numbering on unordered items -> FAIL repeated-hairline-row-sections
+  const padStartUlTsxRes = checkComponent(
+    `const EXPERTISE_KEYS = ['cto', 'ai', 'blockchain', 'product'] as const;
+     export function ExpertiseSection() {
+       return (
+         <section data-part="T11">
+           <h2>Practice</h2>
+           <ul>
+             {EXPERTISE_KEYS.map((key, idx) => (
+               <li key={key}>
+                 <span>{String(idx + 1).padStart(2, '0')}</span>
+                 <span>{key}</span>
+               </li>
+             ))}
+           </ul>
+         </section>
+       );
+     }`,
+    { filePath: 'ExpertiseSection.tsx' },
+  );
+  expect(
+    padStartUlTsxRes.some((f) => f.rule === 'repeated-hairline-row-sections' && f.severity === 'FAIL' && /01\/02\/03/.test(f.message)),
+    'TSX String(idx + 1).padStart(2, "0") inside unordered <ul> FAILs repeated-hairline-row-sections',
+    report(padStartUlTsxRes),
+  );
+
+  const formatNumHelperTsxRes = checkComponent(
+    `function formatNum(index: number): string {
+       return String(index + 1).padStart(2, '0');
+     }
+     export function TechGroups({ groups }: { groups: { title: string }[] }) {
+       return (
+         <section>
+           <h2>Core Stack</h2>
+           <div>
+             {groups.map((group, idx) => (
+               <article key={group.title}>
+                 <span>{formatNum(idx)}</span>
+                 <h3>{group.title}</h3>
+               </article>
+             ))}
+           </div>
+         </section>
+       );
+     }`,
+    { filePath: 'TechGroups.tsx' },
+  );
+  expect(
+    formatNumHelperTsxRes.some((f) => f.rule === 'repeated-hairline-row-sections' && f.severity === 'FAIL'),
+    'TSX formatNum(idx) helper inside non-<ol> container FAILs repeated-hairline-row-sections',
+    report(formatNumHelperTsxRes),
+  );
+
+  const focusAreasDlTsxRes = checkComponent(
+    `const FOCUS_AREAS = [
+       { id: 'da', num: '01', title: 'デジタルアセット' },
+       { id: 'ai', num: '02', title: 'AIインフラ' },
+       { id: 'ad', num: '03', title: '自動運転' },
+     ] as const;
+     export function FocusSection() {
+       return (
+         <section>
+           <h2>Focus</h2>
+           <dl>
+             {FOCUS_AREAS.map((area) => (
+               <div key={area.id}>
+                 <dt><span>{area.num}</span><span>{area.title}</span></dt>
+                 <dd>長期保有</dd>
+               </div>
+             ))}
+           </dl>
+         </section>
+       );
+     }`,
+    { filePath: 'FocusSection.tsx' },
+  );
+  expect(
+    focusAreasDlTsxRes.some((f) => f.rule === 'repeated-hairline-row-sections' && f.severity === 'FAIL'),
+    'TSX FOCUS_AREAS = [{ num: "01" }, ...] rendered inside <dl> FAILs repeated-hairline-row-sections',
+    report(focusAreasDlTsxRes),
+  );
+
+  const staticHtmlZeroPadUlRes = checkHtml(
+    page({
+      body: `<section>
+        <h2>専門領域</h2>
+        <ul>
+          <li><span>01</span>技術顧問・CTO支援</li>
+          <li><span>02</span>生成AI基盤の設計</li>
+          <li><span>03</span>分散ID・暗号証明</li>
+        </ul>
+      </section>`,
+    }),
+  );
+  expect(
+    staticHtmlZeroPadUlRes.some((f) => f.rule === 'repeated-hairline-row-sections' && f.severity === 'FAIL' && /01\/02\/03/.test(f.message)),
+    'static HTML <ul><li><span>01</span>...<span>02</span>...<span>03</span> FAILs repeated-hairline-row-sections',
+    report(staticHtmlZeroPadUlRes),
+  );
+
+  // Exemptions for 12b: <ol> steps (02-tech-split-architecture.html & TSX <ol>), interactive tabs (aria-pressed), and <h2>導入の流れ</h2>
+  const showcase02Html = read(join(REFS, 'showcases/02-tech-split-architecture.html'));
+  const showcase02Res = checkHtml(showcase02Html);
+  expect(
+    summarize(showcase02Res).fail === 0 && summarize(showcase02Res).warn === 0,
+    '02-tech-split-architecture.html (<ol> rules/steps and aria-pressed V04 switcher) remains PASS (FAIL 0 / WARN 0)',
+    report(showcase02Res),
+  );
+
+  const exemptZeroPadTsxRes = checkComponent(
+    `export function LegitNumberedSections({ steps, tabs, active }: { steps: string[]; tabs: string[]; active: number }) {
+       return (
+         <main>
+           <section>
+             <h2>原則</h2>
+             <ol>
+               {steps.map((s, idx) => (
+                 <li key={s}><span>{String(idx + 1).padStart(2, '0')}</span><span>{s}</span></li>
+               ))}
+             </ol>
+           </section>
+           <section>
+             <h2>領域切替</h2>
+             <ul>
+               {tabs.map((tab, idx) => (
+                 <li key={tab}>
+                   <button type="button" aria-pressed={active === idx}>
+                     <span>{String(idx + 1).padStart(2, '0')}</span><span>{tab}</span>
+                   </button>
+                 </li>
+               ))}
+             </ul>
+           </section>
+           <section>
+             <h2>導入の流れ</h2>
+             <ul>
+               {steps.map((s, idx) => (
+                 <li key={s}><span>{String(idx + 1).padStart(2, '0')}</span><span>{s}</span></li>
+               ))}
+             </ul>
+           </section>
+         </main>
+       );
+     }`,
+    { filePath: 'LegitNumberedSections.tsx' },
+  );
+  expect(
+    summarize(exemptZeroPadTsxRes).fail === 0 && summarize(exemptZeroPadTsxRes).warn === 0,
+    '<ol> lists, aria-pressed interactive tabs, and <h2>導入の流れ</h2> step sections remain PASS (FAIL 0 / WARN 0)',
+    report(exemptZeroPadTsxRes),
+  );
+
+  // 12c. TSX multi-section <dl> / S09 / T11 ruled-row monotony vs spatially varied TSX subpage
+  const monotonousSubpageTsxRes = checkComponent(
+    `import Image from 'next/image';
+     import Link from 'next/link';
+     export function MonotonousCompanyPage() {
+       return (
+         <main>
+           <section data-part="T10">
+             <h1>Overview</h1>
+             <dl>
+               <div><dt>社名</dt><dd>合同会社みなと設計</dd></div>
+               <div><dt>代表</dt><dd>須永 圭太</dd></div>
+             </dl>
+           </section>
+           <section data-part="S09">
+             <h2>Career</h2>
+             <Image src="/portrait.jpg" alt="代表肖像" width={600} height={750} />
+             <dl>
+               <div><dt>2024</dt><dd>みなと設計 設立</dd></div>
+               <div><dt>2019</dt><dd>基盤アーキテクト</dd></div>
+             </dl>
+           </section>
+           <section data-part="T11">
+             <h2>Practice</h2>
+             <ul className="divide-y">
+               <li>技術顧問</li>
+               <li>アーキテクチャ監査</li>
+             </ul>
+           </section>
+           <section data-part="C05">
+             <h2>技術相談を申し込む</h2>
+             <Link href="/contact">相談する</Link>
+           </section>
+         </main>
+       );
+     }`,
+    { filePath: 'MonotonousCompanyPage.tsx' },
+  );
+  expect(
+    monotonousSubpageTsxRes.some((f) => f.rule === 'table-heavy-page-ratio' && f.severity === 'FAIL') &&
+      monotonousSubpageTsxRes.some((f) => f.rule === 'repeated-hairline-row-sections' && f.severity === 'FAIL'),
+    'TSX T10 (<dl>) -> S09 (<dl>) -> T11 (<ul>) -> C05 FAILs both table-heavy-page-ratio and repeated-hairline-row-sections',
+    report(monotonousSubpageTsxRes),
+  );
+
+  const variedSubpageTsxRes = checkComponent(
+    `import Image from 'next/image';
+     import Link from 'next/link';
+     export function VariedCompanyPage() {
+       return (
+         <main>
+           <section data-part="H02">
+             <div><h1>Company</h1></div>
+             <Image src="/studio.jpg" alt="設計室の作業風景" width={1200} height={900} />
+           </section>
+           <section data-part="U14">
+             <h2>Works</h2>
+             <div>
+               <article><Image src="/w1.jpg" alt="事例1" width={800} height={600} /><h3>分散認証基盤</h3></article>
+               <article><Image src="/w2.jpg" alt="事例2" width={800} height={600} /><h3>決済API刷新</h3></article>
+             </div>
+           </section>
+           <section data-part="V16">
+             <h2>Practice</h2>
+             <div>
+               <article><h3>アーキテクチャ設計</h3></article>
+               <article><h3>技術デューデリジェンス</h3></article>
+             </div>
+           </section>
+           <section data-part="S09">
+             <h2>Overview</h2>
+             <Image src="/portrait.jpg" alt="代表肖像" width={600} height={750} />
+             <dl>
+               <div><dt>社名</dt><dd>合同会社みなと設計</dd></div>
+               <div><dt>代表</dt><dd>須永 圭太</dd></div>
+             </dl>
+           </section>
+           <section data-part="C05">
+             <h2>技術相談を申し込む</h2>
+             <Link href="/contact">相談する</Link>
+           </section>
+         </main>
+       );
+     }`,
+    { filePath: 'VariedCompanyPage.tsx' },
+  );
+  expect(
+    summarize(variedSubpageTsxRes).fail === 0 && summarize(variedSubpageTsxRes).warn === 0,
+    'spatially varied TSX subpage (H02 -> U14 -> V16 -> S09 (<dl>) -> C05) PASSes with FAIL 0 / WARN 0',
+    report(variedSubpageTsxRes),
+  );
+
+  // 12d. Co-located layout.tsx auto-inclusion when running page.tsx --follow-imports (while excluding child subroutes)
+  const r14Dir = mkdtempSync(join(tmpdir(), 'lh-r14-'));
+  try {
+    const svcDir = join(r14Dir, 'app/services');
+    const childDir = join(svcDir, 'detail');
+    mkdirSync(childDir, { recursive: true });
+    writeFileSync(join(r14Dir, 'package.json'), JSON.stringify({ name: 'r14-layout-fixture', private: true }));
+    writeFileSync(
+      join(svcDir, 'page.tsx'),
+      `export default function ServicesPage() {
+         return <main><section data-part="H02"><h1>Services</h1></section></main>;
+       }`,
+    );
+    writeFileSync(
+      join(svcDir, 'layout.tsx'),
+      `export default function ServicesLayout({ children }: { children: React.ReactNode }) {
+         return (
+           <div>
+             <div className="border-l-2 border-zinc-900 bg-zinc-50 p-4">共通レイアウトの要約枠</div>
+             {children}
+           </div>
+         );
+       }`,
+    );
+    writeFileSync(
+      join(childDir, 'page.tsx'),
+      `export default function ChildDetailPage() {
+         return <section><h2>🚀 子ルート</h2></section>;
+       }`,
+    );
+
+    const layoutFollowRun = cli('--follow-imports', '--json', join(svcDir, 'page.tsx'));
+    const layoutFollowJson = JSON.parse(layoutFollowRun.stdout);
+    expect(
+      layoutFollowRun.status === 1 &&
+        layoutFollowJson.files.some(
+          (f) =>
+            f.file.endsWith('app/services/layout.tsx') &&
+            f.findings.some((x) => x.rule === 'rounded-single-side-accent-border' && x.severity === 'FAIL'),
+        ) &&
+        !layoutFollowJson.files.some((f) => f.file.includes('detail/page.tsx')),
+      'page.tsx --follow-imports automatically includes colocated sibling layout.tsx while still excluding child subroutes',
+      layoutFollowRun.stdout + layoutFollowRun.stderr,
+    );
+  } finally {
+    rmSync(r14Dir, { recursive: true, force: true });
+  }
+
+  // 12e. Documentation coverage for Round 14 subpage invariants and anti-escape prohibitions
+  for (const doc of ['references/unslop-audit.md', 'references/unslop-audit.ja.md']) {
+    const text = read(join(SKILL_DIR, doc));
+    expect(
+      /layout\.tsx/.test(text) &&
+        /LinkedInIcon/.test(text) &&
+        /Overview/.test(text) &&
+        /01 \/ 02 \/ 03/.test(text) &&
+        /#anchor/.test(text),
+      `${doc} documents colocated layout.tsx inclusion, top-page heading-language & social-icon invariants, and 4 anti-escape prohibitions`,
+    );
+  }
+  for (const doc of ['references/parts-index.md', 'references/parts-index.ja.md']) {
+    const text = read(join(SKILL_DIR, doc));
+    expect(
+      /#anchor/.test(text) && /01 \/ 02 \/ 03/.test(text),
+      `${doc} clarifies T10/T11/S09 constraints against #anchor TOCs, unordered 01/02/03 prefixes, and multi-S09 ledgers`,
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+section('# 13. Round 15: --slices-dir 1:1 viewport slices, rendered duplicate/counter checks, and subtraction gate (Report #9)');
+// ---------------------------------------------------------------------------
+{
+  expect(RULES.length === 34, 'RULES remains exact length 34 in Round 15');
+
+  // 13a. Static checkComponent: cross-section {content.flagship.title} echo + non-carousel opening count chrome
+  const pr295LikeTsx = `
+    import Image from 'next/image';
+    import Link from 'next/link';
+    export function CasesSubpage({ content, tCases, tWorks }: any) {
+      return (
+        <main>
+          <section data-part="H02">
+            <div>
+              <div>
+                <span className="h02-count">{content.casesCountLabel}</span>
+                <Link href="/services">{tCases('services')}</Link>
+              </div>
+              <h1>{tCases('indexTitle')}</h1>
+            </div>
+            <div>
+              <Image src="/work.jpg" width={1200} height={800} alt="図版" />
+              <div>
+                <a href={\`#case-\${content.flagship.id}\`}>{content.flagship.title}</a>
+              </div>
+            </div>
+          </section>
+          <section id={\`case-\${content.flagship.id}\`} data-part="T04">
+            <h2 id="case-didvc-title">{content.flagship.title}</h2>
+            <Link href="/cases/did-vc">{tWorks('primaryCta')}</Link>
+          </section>
+        </main>
+      );
+    }
+  `;
+  const pr295LikeRes = checkComponent(pr295LikeTsx, { filePath: 'CasesSubpage.tsx' });
+  expect(
+    pr295LikeRes.some(
+      (f) => f.rule === 'hero-copy-and-assure-clutter' && f.severity === 'FAIL' && /count\/range badge above <h1>/.test(f.message),
+    ) &&
+      pr295LikeRes.some(
+        (f) =>
+          f.rule === 'eyebrow-heading-caption-sandwich' &&
+          f.severity === 'FAIL' &&
+          /\{content\.flagship\.title\}/.test(f.message),
+      ),
+    'checkComponent catches decorative count badge above <h1> (hero-copy-and-assure-clutter) and cross-section {content.flagship.title} echo (eyebrow-heading-caption-sandwich)',
+    report(pr295LikeRes),
+  );
+
+  // Static HTML check: fake 01 — 06 counter in non-carousel opening <h1> section & cross-section caption -> <h2> echo
+  const htmlCounterAndEchoRes = checkHtml(
+    page({
+      hero: `<section data-part="H02">
+        <span>01 — 06</span>
+        <h1><span class="ib">支援事例の</span><span class="ib">一覧と記録</span></h1>
+        <figure>
+          ${IMG('../assets/corp-boardroom-minimal.png')}
+          <figcaption>DID/VC認証基盤の開発再建</figcaption>
+        </figure>
+      </section>`,
+      body: `<section data-part="T04">
+        <h2>DID/VC認証基盤の開発再建</h2>
+      </section>`,
+    }),
+  );
+  expect(
+    htmlCounterAndEchoRes.some(
+      (f) => f.rule === 'hero-copy-and-assure-clutter' && f.severity === 'FAIL' && /01 — 06/.test(f.message),
+    ) &&
+      htmlCounterAndEchoRes.some(
+        (f) =>
+          f.rule === 'eyebrow-heading-caption-sandwich' &&
+          f.severity === 'FAIL' &&
+          /DID\/VC認証基盤の開発再建/.test(f.message),
+      ),
+    'checkHtml catches non-carousel "01 — 06" opening counter and cross-section <figcaption> -> <h2> title echo',
+    report(htmlCounterAndEchoRes),
+  );
+
+  // 13b. Real-browser --slices-dir 1:1 PNG slice dimensions & render-duplicate-adjacent-copy checks
+  const pwProbe13 = spawnSync(
+    process.execPath,
+    ['-e', `import(${JSON.stringify(join(REFS, 'scripts/playwright-loader.mjs'))}).then(m => m.loadChromium()).then(() => process.exit(0)).catch(() => process.exit(3))`],
+    { encoding: 'utf8' },
+  );
+  if (pwProbe13.status !== 0) {
+    skip('--slices-dir & render-duplicate-adjacent-copy browser checks (Playwright not installed on this runner)');
+  } else {
+    const { renderCheck } = await import(RENDER_SCRIPT);
+    const r15Dir = mkdtempSync(join(tmpdir(), 'lh-r15-'));
+    try {
+      const slicesOutDir = join(r15Dir, 'slices');
+      mkdirSync(slicesOutDir, { recursive: true });
+      // Plant a stale slice file from a previous taller run to verify cleanup
+      writeFileSync(join(slicesOutDir, 'desktop-99.png'), 'stale');
+
+      const tallSlopHtmlPath = join(r15Dir, 'tall-slop.html');
+      writeFileSync(
+        tallSlopHtmlPath,
+        `<!doctype html>
+        <html lang="ja">
+        <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <meta name="lh-hashtags" content="${OK_TAGS}">
+          <style>
+            /* TOKENS:BEGIN jp-saas-crisp */
+            :root { --lp-bg: #FFFFFF; --lp-ink: #151B3C; --lp-border: #E5E7EB; --brand-accent: #0B5FFF; --lp-font-display: sans-serif; --lp-font-sans: sans-serif; --lp-font-mono: monospace; }
+            /* TOKENS:END */
+            body { margin: 0; background: var(--lp-bg); color: var(--lp-ink); font-family: var(--lp-font-sans); }
+            a:focus-visible { outline: 2px solid var(--brand-accent); }
+            h1, h2 { word-break: auto-phrase; text-wrap: balance; margin: 0; }
+            .s1 { min-height: 920px; display: flex; flex-direction: column; justify-content: space-between; padding: 32px; box-sizing: border-box; border-bottom: 1px solid var(--lp-border); }
+            .plate-bar { display: flex; justify-content: space-between; padding-top: 16px; }
+            .s2 { min-height: 1100px; padding: 40px 32px; box-sizing: border-box; }
+          </style>
+        </head>
+        <body>
+          <header data-part="C06"><a href="#top">Kiroku</a></header>
+          <main id="top">
+            <section class="s1" data-part="H02">
+              <div>
+                <span>01 — 06</span>
+                <h1><span class="ib">支援事例の</span><span class="ib">一覧と記録</span></h1>
+              </div>
+              <div data-ui-preview><p>Preview Stage</p></div>
+              <div class="plate-bar">
+                <a href="#case-didvc">DID/VC認証基盤の開発再建</a>
+              </div>
+            </section>
+            <section id="case-didvc" class="s2" data-part="T04">
+              <h2>DID/VC認証基盤の開発再建</h2>
+            </section>
+          </main>
+          <footer data-part="C06"><small>© 2027 Kiroku</small></footer>
+        </body>
+        </html>`,
+      );
+
+      const sliceRes = await renderCheck(tallSlopHtmlPath, { slicesDir: slicesOutDir });
+      const dFoldPath = join(slicesOutDir, 'desktop-01-fold.png');
+      const d02Path = join(slicesOutDir, 'desktop-02.png');
+      const mFoldPath = join(slicesOutDir, 'mobile-01-fold.png');
+      const dFoldSize = existsSync(dFoldPath) ? imageSize(readFileSync(dFoldPath)) : null;
+      const d02Size = existsSync(d02Path) ? imageSize(readFileSync(d02Path)) : null;
+      const mFoldSize = existsSync(mFoldPath) ? imageSize(readFileSync(mFoldPath)) : null;
+      const dupFindings = sliceRes.findings.filter((f) => f.rule === 'render-duplicate-adjacent-copy' && f.severity === 'FAIL');
+
+      expect(
+        !existsSync(join(slicesOutDir, 'desktop-99.png')) &&
+          Array.isArray(sliceRes.slices) &&
+          sliceRes.slices.includes(dFoldPath) &&
+          sliceRes.slices.includes(d02Path) &&
+          sliceRes.slices.includes(mFoldPath) &&
+          dFoldSize?.width === 1440 &&
+          dFoldSize?.height === 900 &&
+          d02Size?.width === 1440 &&
+          d02Size?.height === 900 &&
+          mFoldSize?.width === 390 &&
+          mFoldSize?.height === 844,
+        '--slices-dir cleans stale PNGs and writes native 1:1 desktop-01-fold.png (1440x900), desktop-02.png (1440x900), and mobile-01-fold.png (390x844)',
+        JSON.stringify({ dFoldSize, d02Size, mFoldSize, slices: sliceRes.slices }),
+      );
+
+      expect(
+        dupFindings.length === 2 &&
+          dupFindings.some((f) => /repeated \d+px above <h2>/.test(f.message)) &&
+          dupFindings.some((f) => /01 — 06/.test(f.message)),
+        'render-duplicate-adjacent-copy FAILs both 40px-apart plate caption echoing next <h2> and non-carousel "01 — 06" opening counter',
+        JSON.stringify(sliceRes.findings, null, 2),
+      );
+
+      // Verify landing-humanizer-check.mjs --slices-dir forwards to render-check and prints RENDER_SLICES_DIR
+      const forwardedSlicesDir = join(r15Dir, 'cli-slices');
+      const cliSlicesRun = cli('--slices-dir', forwardedSlicesDir, '--allow', 'render-duplicate-adjacent-copy,eyebrow-heading-caption-sandwich,hero-copy-and-assure-clutter', tallSlopHtmlPath);
+      expect(
+        cliSlicesRun.status === 0 &&
+          /RENDER_SLICES_DIR\t/.test(cliSlicesRun.stdout) &&
+          existsSync(join(forwardedSlicesDir, 'desktop-01-fold.png')) &&
+          existsSync(join(forwardedSlicesDir, 'mobile-01-fold.png')),
+        'landing-humanizer-check.mjs --slices-dir implies --render, writes 1:1 slices, and prints RENDER_SLICES_DIR',
+        cliSlicesRun.stdout + cliSlicesRun.stderr,
+      );
+    } finally {
+      rmSync(r15Dir, { recursive: true, force: true });
+    }
+  }
+
+  // 13c. Documentation checks for --slices-dir and Catalog Demo Chrome Subtraction Gate
+  for (const doc of ['SKILL.md', 'references/unslop-audit.md', 'references/unslop-audit.ja.md']) {
+    const text = read(join(SKILL_DIR, doc));
+    expect(
+      /--slices-dir/.test(text) && /subpage-mock\.html/.test(text),
+      `${doc} documents --slices-dir native 1:1 slice inspection and the subpage subtraction gate`,
+    );
+  }
+}
+
 console.log(`\nNODE_RESULT ${passed} ${failed} ${skipped}`);
