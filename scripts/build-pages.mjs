@@ -2,15 +2,17 @@
 // build-pages.mjs
 // Builds the static GitHub Pages catalog of landing-humanizer into _site/.
 //
-//   _site/index.html            catalog top: the 52 spatial and visual parts grouped by their 6
-//                               categories, then the 6 complete showcases; 5-axis hashtag filter
-//                               (multi-select) and 10-token switcher
+//   _site/index.html            catalog top: the 101 spatial, visual and choreography parts grouped
+//                               by their 8 categories, then the 9 complete showcases; 5-axis hashtag
+//                               filter (multi-select) and 10-token switcher
 //   _site/catalog-overlay.js    compact bar in a Shadow DOM on every page: back to the catalog,
 //                               token switcher (?token=), previous / next page, part jump list;
 //                               #H01 scrolls to [data-part="H01"]
-//   _site/parts/*.html          the 6 parts catalogs, unchanged except for the injected overlay
-//   _site/showcases/*.html      the 6 showcases, same injection
+//   _site/parts/*.html          the 8 parts catalogs, unchanged except for the injected overlay
+//   _site/showcases/*.html      the 9 showcases, same injection
 //   _site/assets/*              copied from references/assets/ so ../assets/<name> keeps working
+//   _site/videos/*              copied from references/videos/ so ../videos/<name> keeps working
+//   _site/thumbs/*              copied from references/thumbs/ for top-page preview cards
 //   _site/trials/*.html         optional model-comparison trials: every *.html in the trials directory
 //                               (and its assets/ folder) copied as is, with only a small "back to the
 //                               catalog" link injected; the top page then opens with a section that pairs
@@ -331,6 +333,10 @@ function indexHtml(tokens, pages, trials = [], thumbsSet = new Set()) {
   .wrap { max-width: 1240px; margin: 0 auto; padding: 40px 16px 80px; }
   header h1 { margin: 0; font-size: 26px; line-height: 1.3; font-weight: 650; word-break: auto-phrase; text-wrap: balance; }
   header p { margin: 8px 0 0; color: var(--ink-2); max-width: 760px; }
+  .header-links { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 13px; color: var(--ink-3); }
+  .header-links a { color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--line-2); padding-bottom: 1px; }
+  .header-links a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .header-links .sep { color: var(--line-2); user-select: none; }
   .controls { margin-top: 28px; border-top: 1px solid var(--line); }
   .axis { display: grid; grid-template-columns: 132px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
   .axis-name { font-size: 13px; color: var(--ink-3); padding-top: 4px; }
@@ -388,7 +394,14 @@ function indexHtml(tokens, pages, trials = [], thumbsSet = new Set()) {
 <div class="wrap">
   <header>
     <h1>landing-humanizer カタログ</h1>
-    <p>空間・視覚パーツ ${catalog.parts.length} 種と組み上げ完成見本 ${catalog.showcases.length} 種を、5 軸のハッシュタグで絞り込み、${tokens.length} 系統のトークンで見比べられます。同じ軸の中で複数選ぶとどれかに当てはまるもの、軸をまたいで選ぶとすべてに当てはまるものを表示します。</p>
+    <p>空間・視覚・演出パーツ ${catalog.parts.length} 種と組み上げ完成見本 ${catalog.showcases.length} 種を、5 軸のハッシュタグで絞り込み、${tokens.length} 系統のトークンで見比べられます。同じ軸の中で複数選ぶとどれかに当てはまるもの、軸をまたいで選ぶとすべてに当てはまるものを表示します。</p>
+    <nav class="header-links" aria-label="関連リンク">
+      <a href="https://github.com/anyoneanderson/landing-humanizer">GitHub リポジトリ</a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span>姉妹カタログ:</span>
+      <a href="https://anyoneanderson.github.io/dashboard-humanizer/">dashboard-humanizer</a>
+      <a href="https://anyoneanderson.github.io/video-humanizer/">video-humanizer</a>
+    </nav>
   </header>
   ${trialsSection(trials, pages)}
   <section class="controls" aria-label="絞り込み" id="axes"></section>
