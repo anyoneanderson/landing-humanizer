@@ -37,8 +37,9 @@ The language rules above govern conversation and reports. Copy inside the mock i
 | [references/parts-index.md](references/parts-index.md) | Index of all 101 parts with intent and hashtags, the 9 showcases and composition rules |
 | [references/landing-rules.md](references/landing-rules.md) | Text budget, copy, composition, typesetting, color, motion, media, modern HTML/CSS/JS and the 34-rule map |
 | [references/art-direction.md](references/art-direction.md) | The 46 bundled photos, spatial masks, camera-distance rhythm, image generation and fallbacks |
-| [references/framework-porting.md](references/framework-porting.md) | Porting an approved HTML page (or `subpage` catalog sections) to Next.js, Astro, React and Tailwind without token drift |
+| [references/framework-porting.md](references/framework-porting.md) | Porting an approved HTML page (`index.html` or `.lh-work/<slug>-spec.html`) and `DESIGN.md` route tiers (`site-unified` vs `standalone-lp`) to Next.js, Astro, React and Tailwind |
 | [references/unslop-audit.md](references/unslop-audit.md) | Auditing, de-slopping and building lower pages on existing live URLs and Next.js / Astro / React routes (`audit`, `polish`, `subpage` and `full` triage) |
+| [references/adversarial-evaluator.md](references/adversarial-evaluator.md) | Role 4 read-only Adversarial Evaluator: context firewall, `site-unified` vs `standalone-lp` tier judgment, 15-point anti-slop rubric and `VERDICT: PASS \| REJECT` gates |
 | `references/tokens/*.css` | The 10 token sets below; each defines the same 54 custom properties |
 | `references/parts/*.html` | The 8 parts catalogs; each part is a `<section data-part="<ID>" id="<ID>">` |
 | `references/showcases/*.html` | 9 complete pages, each with a different hero silhouette |
@@ -50,7 +51,7 @@ The language rules above govern conversation and reports. Copy inside the mock i
 | `references/scripts/wiring-check.mjs` | Extracts and compares links, form / `register()` field names, `data-testid` hooks and before/after boards |
 | `references/scripts/tests/run_tests.sh` | Contract tests for tokens, catalog, parts, showcases and checker rules |
 
-Required reading by mode (`.ja.md` versions for Japanese): in `audit`, `polish` and `subpage` read `references/unslop-audit.md` first; in `polish`, `subpage` and `full` always read `references/landing-rules.md` in full before editing or writing any markup or CSS; in `subpage` and `full` always read `references/parts-index.md` and the target `references/parts/*.html` files before mapping or coding sections; in `full` also read `references/page-brief.md` before Step 1 and `references/art-direction.md` before making or choosing any photo or video.
+Required reading by mode (`.ja.md` versions for Japanese): in `audit`, `polish` and `subpage` read `references/unslop-audit.md` first; in `polish`, `subpage` and `full` always read `references/landing-rules.md` in full before editing or writing any markup or CSS and `references/adversarial-evaluator.md` before Gate 1 / Gate 2 sign-off; in `subpage` and `full` always read `references/parts-index.md` and the target `references/parts/*.html` files before mapping or coding sections; in `full` also read `references/page-brief.md` before Step 1 and `references/art-direction.md` before making or choosing any photo or video.
 
 ### Token Sets
 
@@ -105,20 +106,21 @@ When the request gives only a few facts, never fill the gaps with invented words
 | Mood (`#sizzle-mood`, `#video-loop`) | showcases `04`, `05` | 50 chars or fewer, no button (booking sits in the header and the part below) | No `。`, no `.eyebrow`, no `<figcaption>` sentences, short poetic phrases beside photos |
 | Information (all other pages) | showcases `01`, `06` | 120 visible chars or fewer, UI mockup text included; no `<table>` or `<dl>`; at most 2 buttons | Narrative `<p>` of two short sentences at most and about 8 `。` per page, or twice the non-hero sections up to 14 when there are five or more (above that up to 20 is a WARN, more fails); one-line figures, table cells and tab labels |
 
-## Roles: Web Director and Web Designer
+## Roles: Web Director, Copywriter, Designer and Adversarial Evaluator
 
-This skill runs in one of two roles; details are in `page-brief.md` section 5.
+This skill separates roles so copywriting, `1440×900` HTML subtraction and framework `.tsx` porting never crowd each other out (`page-brief.md` section 5, `adversarial-evaluator.md`).
 
-- **Web Director (default)**: the main session. It runs Steps 1 and 2, gets the plan and story approved on the review board HTML, has a fresh subagent write the chapter copy with `copywriting-humanizer`, has three fresh Designer Mode subagents build design options A, B and C (hero and chapter 2), lets the user pick one on the board, optionally delegates custom hero or product motion (`entry.mp4` + `idle.mp4` + `poster.jpg`) to a fresh Video Creator subagent with `video-humanizer` when installed, resumes the chosen designer to build every chapter, inspects the rendered page and presents it.
-- **Web Designer (Designer Mode)**: entered only when a director's handover says Designer Mode and supplies an approved `BRIEF.md`, the chapter copy and the output path. Skip Step 1 and the delegation in Step 2 item 9, follow the direction, parts and token set the handover names, run Steps 3 and 4 and the checker of Step 5, and return the HTML path and the checker result to the director. For a design option build only the header (optional), the hero and chapter 2 and check with `--partial-preview`; when resumed after the user chose your option, keep the approved hero and chapter 2, build the remaining chapters and check without it.
-- **No re-delegation loop**: in Designer Mode never ask the user anything and never start a copywriter or another designer subagent, even where this file says to delegate. Without an approved brief or chapter copy, write no copy of your own; return the request to the director, naming what is missing.
+- **Web Director (default)**: the main session. It runs Steps 1 and 2, gets the plan and story approved on the review board HTML, has a fresh subagent write the chapter copy with `copywriting-humanizer`, has three fresh Designer Mode subagents build design options A, B and C (hero and chapter 2), lets the user pick one on the board, optionally delegates custom hero or product motion (`entry.mp4` + `idle.mp4` + `poster.jpg`) to a fresh Video Creator subagent with `video-humanizer` when installed, resumes the chosen designer to build every chapter, runs Role 4 (**Independent Adversarial Evaluator**, `references/adversarial-evaluator.md`) on native `1:1` `--slices-dir` slices, inspects the rendered page and presents it.
+- **Web Designer (Designer Mode)**: entered only when a director's handover says Designer Mode and supplies an approved `BRIEF.md` (or `subpage` mapping table), the chapter copy and the output path. Skip Step 1 and the delegation in Step 2 item 9, follow the direction, parts and token set the handover names, run Steps 3 and 4 and the checker of Step 5, and return the HTML path and the checker result to the director. For a design option build only the header (optional), the hero and chapter 2 and check with `--partial-preview`; when resumed after the user chose your option, keep the approved hero and chapter 2, build the remaining chapters and check without it.
+- **Adversarial Evaluator (Role 4)**: a fresh, read-only, zero-code subagent (`references/adversarial-evaluator.md`) receiving zero builder excuses — only native `1:1` `--slices-dir` PNGs (`1440×900` & `390×844`), flagship top-page reference slices (or `DESIGN.md` `standalone-lp` exceptions) and the 15-point rubric — returning `VERDICT: PASS` or `VERDICT: REJECT` at Gate 1 (`.lh-work/<slug>-spec.html`) and Gate 2 (ported route / final HTML).
+- **No re-delegation loop**: in Designer Mode or Role 4 never ask the user anything and never start a copywriter or another designer subagent, even where this file says to delegate. Without an approved brief or chapter copy, write no copy of your own; return the request to the director, naming what is missing.
 
 ## Execution Flow
 
 Route the request to the lightest fitting mode first (`references/unslop-audit.md` section 1):
 - **`audit`**: Read-only `file:line` + `--render` contact-sheet diagnosis and recommended mode; stop with zero churn if static + `--render` checks return 0 findings.
 - **`polish`**: Surgical in-place token, surface and slop cleanup on an existing URL or `.tsx`/`.astro` route when section layouts already hold, preserving links, forms and site `--lp-*` tokens (`unslop-audit.md`).
-- **`subpage`**: Rebuilding or adding a lower page (`/services`, `/cases`, `/company`, `/media`, `/contact`, etc.) on a site whose brand tokens (`globals.css` `:root` `--lp-*` / `DESIGN.md`) and shared chrome (`C08`/`C11` header, `C09`/`C10` footer) are already established: (1) skip the 4-question brand interview, 3-option A/B/C comparison board and video storyboard, locking immediately to the top page's `:root` `--lp-*` tokens, shared header/footer, heading-language convention and icon-only social-link idiom; (2) before writing any JSX/CSS, read `references/parts-index.md` + matching `references/parts/*.html` files, output a 1-screen chapter mapping table (`Chapter -> Adopted Catalog Part ID e.g. H02, V13, V16, U14, S09, C07 -> Spatial Skeleton -> Visual Medium`), apply the Catalog Demo Chrome Subtraction Gate (optionally drafting `.lh-work/subpage-mock.html` first, stripping `01 — 06` counters, unrequested top-right links, plate captions echoing the next `<h2>`, first-fold `#anchor` TOCs, `S09`/`T11` `<dl>` ruled-row monotony, `01/02/03` unordered numbering, freehand summary boxes and 3-card grids), and carry `data-part="<ID>"` onto ported `<section>` elements in colocated CSS Modules (`.module.css`) or Astro `<style>`; (3) verify with `landing-humanizer-check.mjs --follow-imports` (scanning `.tsx`, colocated `layout.tsx` and `.module.css`/`.css`), `wiring-check.mjs` and `render-check.mjs --contact-sheet --slices-dir .lh-work/slices` (inspecting native `1:1` `1440×900` and `390×844` slices, never `--contact-sheet` alone).
+- **`subpage`**: Rebuilding or adding a lower page (`/services`, `/cases`, `/company`, `/media`, `/contact`, etc.) on a site whose brand tokens (`globals.css` `:root` `--lp-*` / `DESIGN.md`) and shared chrome (`C08`/`C11` header, `C09`/`C10` footer) are already established — skip ONLY the 4-question brand interview, 3-option A/B/C comparison board and video storyboard while **preserving 4-role separation** (sequential passes when subagents are unavailable): (1) **Role 1 — Web Director** checks `DESIGN.md` route tier (`site-unified` 100% top-page inheritance vs `standalone-lp` explicit `DESIGN.md` exceptions), locks top-page `:root` `--lp-*` tokens, shared header/footer, heading-language silence convention and icon-only social-link idiom (`<LinkedInIcon />`), extracts `wiring-check.mjs` baseline + verified product facts, reads `references/parts-index.md` + matching `references/parts/*.html` files and outputs the 1-screen chapter mapping table (`Chapter -> Adopted Catalog Part ID e.g. H02, V13, V16, U14, S09, C07 -> Spatial Skeleton -> Visual Medium`); (2) **Role 2 — Copywriter (`copywriting-humanizer`)** writes `.lh-work/COPY-<slug>.md` (`0` warnings); (3) **Role 3 — Designer** builds single-file `.lh-work/<slug>-spec.html` (formerly `subpage-mock.html`) at `1440×900` with `data-part="<ID>"`, applies the Catalog Demo Chrome Subtraction Gate (stripping `01 — 06` counters, unrequested top-right links, plate captions echoing the next `<h2>`, first-fold `#anchor` TOCs, `S09`/`T11` `<dl>` ruled-row monotony, `01/02/03` unordered numbering, freehand summary boxes and 3-card grids), passes `landing-humanizer-check.mjs` + `render-check.mjs --slices-dir .lh-work/spec-slices`, and clears **Role 4 Adversarial Evaluator Gate 1** (`references/adversarial-evaluator.md`, `VERDICT: PASS`) *before* touching `.tsx`/`.astro`; (4) **Framework Porter (`framework-porting.md`)** ports `.lh-work/<slug>-spec.html` 1:1 into colocated CSS Modules (`.module.css`) or Astro `<style>`, passes `landing-humanizer-check.mjs --follow-imports` (scanning `.tsx`, colocated `layout.tsx` and `.module.css`/`.css`), `wiring-check.mjs` and `render-check.mjs --contact-sheet --slices-dir .lh-work/after-slices`, and clears **Role 4 Gate 2** on native `1:1` `1440×900` and `390×844` slices (never `--contact-sheet` alone).
 - **`full`**: Greenfield page or full brand/top-page renewal (Steps 1–5 below: `BRIEF.md` -> 3-option A/B/C HTML comparison -> full HTML -> framework port via `framework-porting.md`).
 
 ### Step 1: Read Context, Interview Gaps and Lock `BRIEF.md`
@@ -270,25 +272,17 @@ The Web Director runs this step; Designer Mode skips it. When an approved `BRIEF
 
 ```text
 User: 製造現場の帳票クラウドの LP を作って。無料試用の申し込みが目的。
-Agent: (reads PRODUCT.md, asks 3 questions, gets plan and story approved on BRIEF.review.html; a copywriter
-        subagent writes the copy, three Designer Mode subagents build options A/B/C, the user picks B and
-        the B designer builds every chapter; inspects 1440px and 390px)
-       Brief: mocks/BRIEF.md
-       Hashtags: #lp #btob #ai-saas #photo-heavy #interactive-ui #clean-gothic
-       Plan: C06 → H15 → A02 → M03 → U09 → C03 → C05 (lists 0 of 7)
-       Tokens: jp-saas-crisp
-       Media: 3 generated warehouse photos, coded product window
-       Checker: FAIL 0 / WARN 0 -> mocks/kiroku-cloud-lp.html
-```
+Agent: (reads PRODUCT.md, asks 3 questions, gets plan and story approved on BRIEF.review.html; copywriter writes
+        copy, 3 Designer subagents build A/B/C, user picks B, B designer builds all chapters, Role 4 passes slices)
+       Brief: mocks/BRIEF.md | Hashtags: #lp #btob #ai-saas #photo-heavy #interactive-ui #clean-gothic
+       Plan: C06 → H15 → A02 → M03 → U09 → C03 → C05 (lists 0 of 7) | Tokens: jp-saas-crisp
+       Media: 3 generated warehouse photos, coded product window | Checker: FAIL 0 / WARN 0 -> mocks/kiroku-cloud-lp.html
 
-```text
 User: Make a brand page for our mountain sauna cabins with a calm video hero. Build it without asking.
 Agent: Brief: mocks/BRIEF.md (5 [Proposed] items listed below)
        Hashtags: #brand-site #btoc #hospitality-space #video-loop #immersive-hero #natural-warm
-       Plan: C06 → H04 → C01 → V02 → V01 → V09 → S05 (lists 1 of 7)
-       Tokens: sanu-earth
-       Media: bundled poster and photos (no generator in this session)
-       Checker: FAIL 0 / WARN 0 -> mocks/cabin-brand.html
+       Plan: C06 → H04 → C01 → V02 → V01 → V09 → S05 (lists 1 of 7) | Tokens: sanu-earth
+       Media: bundled poster and photos (no generator in this session) | Checker: FAIL 0 / WARN 0 -> mocks/cabin-brand.html
 ```
 
 To verify the skill itself after editing tokens, parts, showcases or the checker:

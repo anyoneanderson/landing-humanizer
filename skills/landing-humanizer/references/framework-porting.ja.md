@@ -1,12 +1,26 @@
 # 承認済み LP HTML から Next.js・Astro・React・Tailwind CSS への本番移植規約
 
-`landing-humanizer` で新規作成やトップページの全面リニューアル（`full` モード）を行うときは、対象リポジトリが Next.js・Astro・React・Vue・Tailwind CSS で構築されていても、必ず最初に依存ゼロの単一 HTML で台本（`BRIEF.md`）、3案比較、全章実装、34 規則の静的検査（`landing-humanizer-check.mjs` `FAIL 0`）を完了させる（トップページ側で `:root` `--lp-*` トークンと共通ヘッダー・フッターが確立済みのサイトに下層ページを追加・再構築するときは `references/unslop-audit.ja.md` の **`subpage` モード** を、章レイアウトがそのまま使える既存ルートの外科的修正には **`polish` モード** を使う）。利用者が最終 HTML（または `subpage` のカタログパーツ対応表）に合意した後に、採寸トークンの精度を丸めず、未移行ルートへ影響を出さず、テンプレスロップへ劣化させないまま本番フレームワークへ実装する手順をここに定める。
+`landing-humanizer` で新規作成やトップページの全面リニューアル（`full` モード）を行うときは、対象リポジトリが Next.js・Astro・React・Vue・Tailwind CSS で構築されていても、必ず最初に依存ゼロの単一 HTML で台本（`BRIEF.md`）、3案比較、全章実装、34 規則の静的検査（`landing-humanizer-check.mjs` `FAIL 0`）を完了させる（トップページ側で `:root` `--lp-*` トークンと共通ヘッダー・フッターが確立済みのサイトに下層ページを追加・再構築するときは、単一 HTML `.lh-work/<slug>-spec.html` で引き算と第4役の敵対的検収を終えてから移植する `references/unslop-audit.ja.md` の **`subpage` モード** を、章レイアウトがそのまま使える既存ルートの外科的修正には **`polish` モード** を使う）。最終 HTML（`full` の `index.html` または `subpage` の `Gate 1` 通過済み `.lh-work/<slug>-spec.html`）が承認された後に、採寸トークンの精度を丸めず、未移行ルートへ影響を出さず、テンプレスロップへ劣化させないまま本番フレームワークへ 1:1 で実装する手順をここに定める。
 
 ## 1. `full` 構築時の二段階進行と下層ページ向け `subpage` 短縮経路
 
 1. **「React / Next.js リポジトリだから HTML スキルは対象外」と判断してスキップしない。** 台本やカタログパーツへの対応付けを省いて依頼文からいきなり JSX と Tailwind クラス列を書き起こすと、学習データ内の典型的な SaaS LP テンプレート（`max-w-7xl grid-cols-3 rounded-2xl shadow-lg bg-gradient-to-r py-20`）や第2世代スロップ（左太線つきの要約囲み枠、全リンクへの `<ArrowUpRight />` 添付、数値台帳直上の重複要約箱）へ引き戻される。
 2. **第1段階（`full` 構築時の単一 HTML での設計・比較・検収）を完了する。** 新規作成やトップページ全面刷新では、アプリのルーター外に作業ディレクトリ（例として `.lh-work/output/` や `mocks/`）を切り、`BRIEF.md`、`BRIEF.review.html`、第1パスの `preview-a/b/c.html`、第2パスの `index.html` を作る。既存の本番ルートを置き換える場合は、着手前に `node <skill-dir>/references/scripts/wiring-check.mjs extract <route-dir> --out .lh-work/before-wiring.json` で現行のリンク、フォーム項目、テスト属性を記録しておく。`landing-humanizer-check.mjs`（動画を含む場合は `video-humanizer-check.mjs`）を `FAIL 0` で通し、1440px と 390px の実画面で利用者の合意を取る。
-3. **第2段階（本番フレームワークへの移植、および既存サイト下層での `subpage` 直接移植）へ進む。** `full` 構築では承認済みの `index.html` を視覚・組版の基準ファイルとし、トークン、章コンポーネント、画像・映像、対話部品を本番ルートへ移植する。すでに `globals.css` の `:root` `--lp-*` トークンと共通 `<SiteHeader>`（`C08` / `C11`）・`<SiteFooter>`（`C09` / `C10`）が確立済みのサイトで下層ページ（`/services`・`/cases`・`/company`・`/media` 等）を組む **`subpage` モード**（`references/unslop-audit.ja.md` 1節）では、第1段階のヒアリング・3案比較ボード・動画絵コンテを省略し、`references/parts-index.ja.md` と `references/parts/*.html` を読んで1画面のカタログパーツ対応表（章・採用パーツ ID・空間骨格・視覚メディア）を出力したうえで、各 `<section data-part="<ID>">` の構造 CSS を同階層の CSS Modules（`*.module.css`）または Astro `<style>` で直接組む。
+3. **第2段階（承認済み単一 HTML `index.html` または `subpage` の `.lh-work/<slug>-spec.html` からの 1:1 本番移植）へ進む。** 承認済みの単一 HTML を視覚・組版の基準ファイルとし、原稿や飾りを勝手に足さずトークン、章コンポーネント、画像・映像、対話部品を本番ルートへ 1:1 で移植する。すでに `globals.css` の `:root` `--lp-*` トークンと共通 `<SiteHeader>`（`C08` / `C11`）・`<SiteFooter>`（`C09` / `C10`）が確立済みのサイトで下層ページ（`/services`・`/cases`・`/company`・`/media` 等）を組む **`subpage` モード**（`references/unslop-audit.ja.md` 1節）では、第1段階の4問ヒアリング・3案比較ボード・動画絵コンテだけを省略し、役割分担（Web ディレクターのカタログパーツ対応表、コピーライターの `COPY-<slug>.md`、デザイナーの単一 HTML `.lh-work/<slug>-spec.html` での `1440×900` 引き算、および `references/adversarial-evaluator.ja.md` の敵対的検収官 `Gate 1` `VERDICT: PASS`）を通したうえで、各 `<section data-part="<ID>">` の構造 CSS を同階層の CSS Modules（`*.module.css`）または Astro `<style>` へ 1:1 で移植する。
+
+### `DESIGN.md` のルート種別契約（`site-unified` と `standalone-lp`）
+
+複数ページの Next.js・Astro リポジトリでは、企業・ブランド下層ルートの統一性とキャンペーン単体 LP の例外範囲をリポジトリの `DESIGN.md` 1箇所で宣言する。
+
+```markdown
+## ルート種別契約（`landing-humanizer`）
+- 旗艦参照ルート: `/`（参照スライス: `.lh-work/top-slices/`、トークン正本: `app/globals.css` `:root` `--lp-*`）
+- `site-unified`（既定のサイト共通系・トップページを100%継承）: `/services`, `/cases`, `/company`, `/media`, `/contact`
+  - 見出し言語と無言規約: 英語単独 `<h2>`（`Overview`, `Career`, `Practice`, `Contact`）、直下の説明 `<p>` なし
+  - 外部・SNS リンク部品: アイコン単独の共通 `<LinkedInIcon />` / `<GitHubIcon />`（`aria-label` 指定、表示文字なし）
+- `standalone-lp`（明示軸のみ例外許可・15項目スロップ減点基準は100%適用）:
+  - `/lp/enterprise-audit`: 日本語の便益訴求 `<h1>`/`<h2>` を許可、メガナビなしの最小 LP ヘッダー、`--brand-accent: #B91C1C`
+```
 
 ## 2. トークン接続と Tailwind・shadcn 共存時の段階移行隔離
 
@@ -78,12 +92,15 @@ Tailwind v3 の場合は `tailwind.config.{js,ts}` の `theme.extend.colors` と
 node <skill-dir>/references/scripts/landing-humanizer-check.mjs --follow-imports <route-dir>
 node <skill-dir>/references/scripts/render-check.mjs <dev-url> \
   [--settle-ms 2800] \
-  --contact-sheet .lh-work/after-sheet.png
+  --contact-sheet .lh-work/after-sheet.png \
+  --slices-dir .lh-work/after-slices
 node <skill-dir>/references/scripts/wiring-check.mjs compare \
   --before .lh-work/before-wiring.json \
   --after <chrome-dir> <route-dir> \
   --compare-html .lh-work/compare.html
 ```
+
+あわせて `--contact-sheet` 単独ではなく `.lh-work/after-slices/` の等倍スライス（`1440×900`・`390×844`）を **第4役（独立した敵対的検収官、`references/adversarial-evaluator.ja.md` の `Gate 2`）** に渡し、次の同等性項目とともに `VERDICT: PASS` を確認する。
 
 - 全ロケールで、明暗の面、`1px` 細線（`border-color: var(--lp-border)`）、`:root` でのフォント解決、章の上下余白（白黒反転ページでの固定ヘッダー遷移時の食い込み防止を含む）、ロゴの視認性が承認済み `index.html` と一致している。
 - 既存ルート置換時にリンク、フォーム `name` / `register()`、`data-testid` の欠落が 0 件であり、`1440px`・`390px` の両方で横スクロールが 0（`documentElement.scrollWidth <= innerWidth`）、画像・動画のリンク切れが 0、コンソールエラーおよびハイドレーション警告が 0 件である。

@@ -869,7 +869,7 @@ function headingCount(text) {
   }
   return n;
 }
-for (const base of ['landing-rules', 'art-direction', 'parts-index', 'page-brief', 'framework-porting', 'unslop-audit']) {
+for (const base of ['landing-rules', 'art-direction', 'parts-index', 'page-brief', 'framework-porting', 'unslop-audit', 'adversarial-evaluator']) {
   const en = join(REFS, `${base}.md`);
   const ja = join(REFS, `${base}.ja.md`);
   if (!existsSync(en) || !existsSync(ja) || !read(en).trim() || !read(ja).trim()) {
@@ -3987,8 +3987,101 @@ section('# 13. Round 15: --slices-dir 1:1 viewport slices, rendered duplicate/co
   for (const doc of ['SKILL.md', 'references/unslop-audit.md', 'references/unslop-audit.ja.md']) {
     const text = read(join(SKILL_DIR, doc));
     expect(
-      /--slices-dir/.test(text) && /subpage-mock\.html/.test(text),
+      /--slices-dir/.test(text) && /(?:<slug>-spec|subpage-mock)\.html/.test(text),
       `${doc} documents --slices-dir native 1:1 slice inspection and the subpage subtraction gate`,
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+section('# 14. Round 16: 4-role subpage separation, HTML subtraction spec, DESIGN.md route tiers & Adversarial Evaluator (Report #10)');
+// ---------------------------------------------------------------------------
+{
+  const rubricIds = [
+    'R01-heading-sandwich',
+    'R02-fold-toc-counter',
+    'R03-adjacent-echo',
+    'R04-unordered-index',
+    'R05-grid-or-row-escape',
+    'R06-callout-dup-metric',
+    'R07-cta-arrow-clutter',
+    'R08-neon-glow-hex',
+    'R09-voids-grid-radii',
+    'R10-tier-drift',
+    'R11-ja-typesetting',
+    'R12-stock-media-mimic',
+    'R13-logo-contrast',
+    'R14-clip-and-bounce',
+    'R15-mobile-fold-cta',
+  ];
+
+  for (const doc of ['references/adversarial-evaluator.md', 'references/adversarial-evaluator.ja.md']) {
+    const file = join(SKILL_DIR, doc);
+    expect(existsSync(file), `${doc} exists`);
+    if (!existsSync(file)) continue;
+    const text = read(file);
+    const missingRubric = rubricIds.filter((id) => !text.includes(`\`${id}\``));
+    expect(
+      missingRubric.length === 0,
+      `${doc} defines all 15 Adversarial Evaluator deduction rubric items (R01..R15)`,
+      `missing: ${missingRubric.join(', ')}`,
+    );
+    expect(
+      /site-unified/.test(text) &&
+        /standalone-lp/.test(text) &&
+        /DESIGN\.md/.test(text) &&
+        /--slices-dir/.test(text) &&
+        /--contact-sheet/.test(text) &&
+        /\.lh-work\/<slug>-spec\.html/.test(text) &&
+        /VERDICT: PASS/.test(text) &&
+        /VERDICT: REJECT/.test(text),
+      `${doc} documents context firewall, site-unified vs standalone-lp tiers, .lh-work/<slug>-spec.html Gate 1/2, and VERDICT: PASS | REJECT`,
+    );
+  }
+
+  for (const [doc, evalRef] of [
+    ['references/unslop-audit.md', /adversarial-evaluator\.md/],
+    ['references/unslop-audit.ja.md', /adversarial-evaluator\.ja\.md/],
+  ]) {
+    const text = read(join(SKILL_DIR, doc));
+    expect(
+      /site-unified/.test(text) &&
+        /standalone-lp/.test(text) &&
+        /COPY-<slug>\.md/.test(text) &&
+        /\.lh-work\/<slug>-spec\.html/.test(text) &&
+        /\.lh-work\/spec-slices/.test(text) &&
+        /\.lh-work\/after-slices/.test(text) &&
+        /VERDICT: PASS/.test(text) &&
+        evalRef.test(text),
+      `${doc} documents site-unified/standalone-lp tiers, 4-role subpage pipeline (.lh-work/<slug>-spec.html before framework port), and Adversarial Evaluator gates`,
+    );
+  }
+
+  for (const [doc, evalRef] of [
+    ['references/framework-porting.md', /adversarial-evaluator\.md/],
+    ['references/framework-porting.ja.md', /adversarial-evaluator\.ja\.md/],
+  ]) {
+    const text = read(join(SKILL_DIR, doc));
+    expect(
+      /DESIGN\.md/.test(text) &&
+        /site-unified/.test(text) &&
+        /standalone-lp/.test(text) &&
+        /\.lh-work\/<slug>-spec\.html/.test(text) &&
+        /VERDICT: PASS/.test(text) &&
+        evalRef.test(text),
+      `${doc} documents DESIGN.md Route Tier Contract (site-unified vs standalone-lp), .lh-work/<slug>-spec.html 1:1 port, and Adversarial Evaluator Gate 2`,
+    );
+  }
+
+  for (const [doc, evalRef] of [
+    ['SKILL.md', /references\/adversarial-evaluator\.md/],
+    ['references/page-brief.md', /references\/adversarial-evaluator\.md/],
+    ['references/page-brief.ja.md', /references\/adversarial-evaluator\.ja\.md/],
+  ]) {
+    const text = read(join(SKILL_DIR, doc));
+    expect(
+      evalRef.test(text) && /site-unified/.test(text) && /standalone-lp/.test(text) && /VERDICT: PASS/.test(text),
+      `${doc} wires Role 4 Independent Adversarial Evaluator and site-unified/standalone-lp route tiers`,
     );
   }
 }

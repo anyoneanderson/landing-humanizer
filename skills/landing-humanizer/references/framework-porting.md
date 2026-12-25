@@ -1,12 +1,26 @@
 # Porting an Approved Landing Page HTML to Next.js, Astro, React and Tailwind CSS
 
-`landing-humanizer` runs its `full` greenfield and top-page renewal pipeline — `BRIEF.md`, 3-option comparison, full-page assembly and 34-rule static check (`landing-humanizer-check.mjs` exit 0) — on zero-dependency single-file HTML first, even when the target repository is built with Next.js, Astro, React, Vue or Tailwind CSS. (For rebuilding or adding lower pages on a site whose top page already locked `:root` `--lp-*` tokens and shared header/footer, use **`subpage` mode** in `references/unslop-audit.md`; for surgical cleanup of an existing route whose section layouts already hold, use **`polish` mode** in `references/unslop-audit.md`.) Once the user approves the final HTML page (or the `subpage` Catalog Part Mapping Table), follow this guide to port sections into the production framework without rounding away measured tokens, breaking unmigrated routes or regressing into template slop.
+`landing-humanizer` runs its `full` greenfield and top-page renewal pipeline — `BRIEF.md`, 3-option comparison, full-page assembly and 34-rule static check (`landing-humanizer-check.mjs` exit 0) — on zero-dependency single-file HTML first, even when the target repository is built with Next.js, Astro, React, Vue or Tailwind CSS. (For rebuilding or adding lower pages on a site whose top page already locked `:root` `--lp-*` tokens and shared header/footer, use **`subpage` mode** in `references/unslop-audit.md`, which builds and subtracts a single-file `.lh-work/<slug>-spec.html` cleared by Role 4 Adversarial Evaluator before porting; for surgical cleanup of an existing route whose section layouts already hold, use **`polish` mode** in `references/unslop-audit.md`.) Once the final HTML page (`index.html` in `full` mode or Gate-1-cleared `.lh-work/<slug>-spec.html` in `subpage` mode) is approved, follow this guide to port sections 1:1 into the production framework without rounding away measured tokens, breaking unmigrated routes or regressing into template slop.
 
 ## 1. Two-Stage Rule on `full` Builds and the `subpage` Shortcut for Lower Pages
 
 1. **Never skip this skill on a `full` build or renewal because the repository uses a framework.** Writing JSX and Tailwind utility classes directly from a prompt without locking `BRIEF.md` or mapping onto catalog parts activates memorized SaaS landing-page boilerplate (`max-w-7xl grid-cols-3 rounded-2xl shadow-lg bg-gradient-to-r py-20`) and invents second-generation slop (`border-left` callout boxes, `<ArrowUpRight />` on every link, duplicate metric summaries).
 2. **Stage 1 (`full` HTML Design & Verification Workspace):** On greenfield pages and brand/top-page renewals, create an isolated work directory outside the app router (for example `.lh-work/output/` or `mocks/`) for `BRIEF.md`, `BRIEF.review.html`, Pass-1 `preview-a/b/c.html` and Pass-2 `index.html`. When replacing an existing production route, record its current link, form and test-hook contract first with `node <skill-dir>/references/scripts/wiring-check.mjs extract <route-dir> --out .lh-work/before-wiring.json`. Pass `landing-humanizer-check.mjs` (and `video-humanizer-check.mjs` when video is used) with `FAIL 0` and obtain user sign-off on the rendered 1440px and 390px page.
-3. **Stage 2 (Framework Port — and `subpage` Direct Catalog Port on Established Sites):** On `full` builds, treat the approved `index.html` as the exact visual specification and port its tokens, section structures, media and interactions into the framework routes. On **lower pages of an already-established site (`subpage` mode, `references/unslop-audit.md` section 1)** — where `globals.css` `:root` `--lp-*` tokens, `<SiteHeader>` (`C08`/`C11`) and `<SiteFooter>` (`C09`/`C10`) already exist — skip Stage 1's 4-question interview, A/B/C board and video storyboard, read `references/parts-index.md` + `references/parts/*.html` to output the mandatory 1-screen Catalog Part Mapping Table (`Chapter -> Adopted Catalog Part ID -> Spatial Skeleton -> Visual Medium`), and port each adopted `<section data-part="<ID>">` directly with colocated CSS Modules (`*.module.css`) or Astro `<style>` rules below.
+3. **Stage 2 (1:1 Framework Port from Approved HTML — `index.html` or `subpage` `.lh-work/<slug>-spec.html`):** Treat the approved single-file HTML as the exact visual specification and port its tokens, section structures, media and interactions 1:1 into the framework routes without inventing copy or chrome. On **lower pages of an already-established site (`subpage` mode, `references/unslop-audit.md` section 1)** — where `globals.css` `:root` `--lp-*` tokens, `<SiteHeader>` (`C08`/`C11`) and `<SiteFooter>` (`C09`/`C10`) already exist — skip Stage 1's 4-question interview, A/B/C board and video storyboard, preserve role separation (`Web Director` Catalog Part Mapping Table -> `Copywriter` `COPY-<slug>.md` -> `Designer` single-file `.lh-work/<slug>-spec.html` subtraction at `1440×900` -> `Role 4: Adversarial Evaluator` Gate 1 `VERDICT: PASS` in `references/adversarial-evaluator.md`), and then port each adopted `<section data-part="<ID>">` 1:1 with colocated CSS Modules (`*.module.css`) or Astro `<style>` rules below.
+
+### `DESIGN.md` Route Tier Contract (`site-unified` vs `standalone-lp`)
+
+Declare route tiers once in the repository's `DESIGN.md` so multi-page Next.js and Astro projects keep corporate routes unified with the flagship top page while isolating intentional campaign LP exceptions:
+
+```markdown
+## Route Tiers (`landing-humanizer`)
+- Flagship reference: `/` (slices: `.lh-work/top-slices/`, tokens: `app/globals.css` `:root` `--lp-*`)
+- `site-unified` (default — 100% top-page inheritance): `/services`, `/cases`, `/company`, `/media`, `/contact`
+  - Heading language & silence: standalone English `<h2>` (`Overview`, `Career`, `Practice`, `Contact`), zero subtitle `<p>`
+  - External/social controls: shared icon-only `<LinkedInIcon />` / `<GitHubIcon />` (`aria-label`, zero visible text)
+- `standalone-lp` (explicit exceptions only; 15-point anti-slop rubric still 100% enforced):
+  - `/lp/enterprise-audit`: Japanese persuasive `<h1>`/`<h2>` allowed; minimal LP header (no mega-nav); `--brand-accent: #B91C1C`
+```
 
 ## 2. Token Wiring and Staged Tailwind / shadcn Coexistence
 
@@ -78,12 +92,15 @@ Start the framework dev or preview server and run mechanical source, wiring and 
 node <skill-dir>/references/scripts/landing-humanizer-check.mjs --follow-imports <route-dir>
 node <skill-dir>/references/scripts/render-check.mjs <dev-url> \
   [--settle-ms 2800] \
-  --contact-sheet .lh-work/after-sheet.png
+  --contact-sheet .lh-work/after-sheet.png \
+  --slices-dir .lh-work/after-slices
 node <skill-dir>/references/scripts/wiring-check.mjs compare \
   --before .lh-work/before-wiring.json \
   --after <chrome-dir> <route-dir> \
   --compare-html .lh-work/compare.html
 ```
+
+Hand `.lh-work/after-slices/` (native `1:1` `1440×900` and `390×844` slices, never `--contact-sheet` alone) to **Role 4: Independent Adversarial Evaluator** (`references/adversarial-evaluator.md`, Gate 2) and require `VERDICT: PASS` alongside these parity checks:
 
 - Surface polarity, `1px` hairlines (`border-color: var(--lp-border)`), font resolution on `:root`, section padding (including fixed-header anchor offsets on dark/light alternating sections) and logo contrast match the approved `index.html` across every locale.
 - Zero lost links, form field `name` / `register()` bindings or `data-testid` attributes when replacing an existing route, zero horizontal overflow (`documentElement.scrollWidth <= innerWidth`), zero broken media and zero console or hydration errors at `1440px` and `390px`.
