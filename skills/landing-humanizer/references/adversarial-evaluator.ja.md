@@ -79,6 +79,7 @@
 
 検収手順:
 - このセッションがバックエンド実装、API 保安、レート制限等の内部コードレビューを担当していないことを確認する。
+- `.lh-work/` は先頭がドットの隠しディレクトリでありファイル探索（glob）系ツールでは既定で除外されるため、`.lh-work/COPY-<slug>.md`・`.lh-work/<slug>-spec.html`・`<対象 slices ディレクトリ>` は探索ツールに頼らず明示パスを直接読み取って存在と中身を確認する。
 - Gate 1（見出し・本文を執筆または改稿した場合）では、.lh-work/COPY-<slug>.md が存在し `copywriting-check.mjs` を警告 0 件で通過していることを確認する。第2役（`copywriting-humanizer`）が省略されていれば直ちに VERDICT: REJECT [R16-cya-and-coined-copy] を返す。
 - 縮小された contact-sheet ではなく、<対象 slices ディレクトリ> 内のすべての PNG スライスを等倍で開き、旗艦トップページと見比べる。
 - トップページのトークン、明暗リズム、見出し言語と無言規約、ボタン造形、アイコン単独 SNS リンクの100%継承（standalone-lp では DESIGN.md 明示軸のみ例外許可）を確認する。

@@ -79,6 +79,7 @@ Inputs provided (and nothing else):
 
 Instructions:
 - Confirm this session did NOT implement or review backend, API security, or rate-limit internals.
+- Because `.lh-work/` is a dot-prefixed hidden directory that recursive glob/search tools skip by default, always inspect `.lh-work/COPY-<slug>.md`, `.lh-work/<slug>-spec.html`, and `<path-to-target-slices-dir>` by reading their explicit file paths directly rather than relying on glob searches.
 - At Gate 1 (whenever headings or prose were drafted/rewritten), verify that .lh-work/COPY-<slug>.md exists and passes `copywriting-check.mjs` with 0 warnings; if Role 2 (`copywriting-humanizer`) was skipped, immediately return VERDICT: REJECT [R16-cya-and-coined-copy].
 - Open and inspect EVERY PNG slice in <path-to-target-slices-dir> at native 1:1 resolution alongside the flagship reference. Never judge from a contact sheet alone.
 - Check 100% inheritance of top-page tokens, surface polarity rhythm, heading language & silence convention, button geometry, and icon-only social controls (unless explicitly exempted in DESIGN.md for standalone-lp).
