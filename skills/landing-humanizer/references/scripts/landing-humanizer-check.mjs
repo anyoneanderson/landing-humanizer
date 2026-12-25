@@ -3710,9 +3710,16 @@ export function checkComponent(source, { filePath = '<component>', partialPrevie
       .map((sec) => {
         const part = (sec.attrs['data-part'] || '').trim().toUpperCase();
         const isHeroOrClosingCta = ('data-hero' in sec.attrs) || /^H\d+$/.test(part) || /^C0[1-7]$/.test(part);
-        const hasDlOrTable = [...walk(sec)].some(
-          (n) => n.type === 'element' && ['dl', 'table', 'details'].includes(n.tag) && !isUiPreview(n),
+        const utilityRoots = [...walk(sec)].filter(
+          (n) =>
+            n.type === 'element' &&
+            UTILITY_TAGS.includes(n.tag) &&
+            !isUiPreview(n) &&
+            !closest(n.parent, (p) => UTILITY_TAGS.includes(p.tag)),
         );
+        const totalSecChars = charCount(jsxGetText(sec));
+        const utilityChars = utilityRoots.reduce((sum, n) => sum + charCount(jsxGetText(n)), 0);
+        const utilityShare = totalSecChars > 0 ? utilityChars / totalSecChars : 0;
         const hasRichVisualOrBento =
           /^(?:U0[1-9]|U1[0-4]|V\d+|H\d+)$/.test(part) ||
           [...walk(sec)].some(
@@ -3728,6 +3735,11 @@ export function checkComponent(source, { filePath = '<component>', partialPrevie
                       ['rect', 'circle', 'ellipse', 'polygon', 'line', 'path'].includes(x.tag),
                   ).length >= 5)),
           );
+        const hasDlOrTable =
+          utilityRoots.length > 0 &&
+          (/^(?:S0\d|T10|T11)$/.test(part) ||
+            (!hasRichVisualOrBento && utilityShare >= 0.45) ||
+            utilityShare >= 0.65);
         const hasImgOrPicture = [...walk(sec)].some(
           (n) => n.type === 'element' && (n.tag === 'img' || n.rawTag === 'Image' || n.tag === 'picture'),
         );
