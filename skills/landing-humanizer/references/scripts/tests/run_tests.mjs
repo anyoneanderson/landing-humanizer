@@ -4086,4 +4086,295 @@ section('# 14. Round 16: 4-role subpage separation, HTML subtraction spec, DESIG
   }
 }
 
+// ---------------------------------------------------------------------------
+section('# 15. Round 17: Hero <form>/CTA reassurance clutter, CYA implementation excuses & Role 2/4 isolation (Report #13)');
+// ---------------------------------------------------------------------------
+{
+  expect(RULES.length === 34, 'RULES remains exact length 34 in Round 17');
+
+  // 15a. HTML single-line reassurance / micro-trust bar under hero <form> or CTA -> FAIL hero-copy-and-assure-clutter
+  const htmlHeroFormReassureRes = checkHtml(
+    page({
+      hero: `<section data-hero data-part="H03">
+        <h1><span class="ib">外部公開面の</span><span class="ib">設定リスクを点検</span></h1>
+        <form action="/diagnose">
+          <label for="domain-in" class="sr-only">対象ドメイン</label>
+          <input id="domain-in" name="domain" type="text" placeholder="example.jp">
+          <button type="submit">診断する</button>
+        </form>
+        <div class="diag-meta-bar">
+          <span id="diag-safety-note">登録不要・受動確認のみ・結果非保存</span> · <a href="#methodology">確認範囲と安全性</a>
+        </div>
+        <div data-ui-preview><p>TLS 1.3 / SPF / DMARC</p></div>
+      </section>`,
+      body: '<section data-part="C05"><h2>詳細レポートを相談する</h2><a class="btn" href="#top">相談する</a></section>',
+    }),
+  );
+  expect(
+    htmlHeroFormReassureRes.some(
+      (f) =>
+        f.rule === 'hero-copy-and-assure-clutter' &&
+        f.severity === 'FAIL' &&
+        /Reassurance\/disclaimer microcopy strip under hero form or CTA/.test(f.message),
+    ),
+    'HTML hero <form> followed by 1-line reassurance strip (登録不要・受動確認のみ・結果非保存 · 確認範囲と安全性) FAILs hero-copy-and-assure-clutter',
+    report(htmlHeroFormReassureRes),
+  );
+
+  const htmlCleanHeroFormRes = checkHtml(
+    page({
+      hero: `<section data-hero data-part="H03">
+        <h1><span class="ib">外部公開面の</span><span class="ib">設定リスクを点検</span></h1>
+        <form action="/diagnose">
+          <label for="domain-clean" class="sr-only">対象ドメイン</label>
+          <input id="domain-clean" name="domain" type="text" placeholder="example.jp">
+          <button type="submit">診断する</button>
+        </form>
+        <div data-ui-preview><p>TLS 1.3 / SPF / DMARC</p></div>
+      </section>`,
+      body: '<section data-part="C05"><h2>詳細レポートを相談する</h2><a class="btn" href="#top">相談する</a></section>',
+    }),
+  );
+  expect(
+    summarize(htmlCleanHeroFormRes).fail === 0 && summarize(htmlCleanHeroFormRes).warn === 0,
+    'HTML hero <form> with clean empty air beneath it PASSes with FAIL 0 / WARN 0',
+    report(htmlCleanHeroFormRes),
+  );
+
+  // 15b. TSX single-line reassurance bar (literal text AND i18n-wrapped diag-safety-note / hero.safetyNote) -> FAIL hero-copy-and-assure-clutter
+  const tsxI18nReassureRes = checkComponent(
+    `export function DiagnosisHero({ t, styles }: any) {
+       return (
+         <section data-hero data-part="H03">
+           <h1>{t('hero.title')}</h1>
+           <form>
+             <input name="domain" aria-describedby="diag-err" />
+             <button type="submit">{t('hero.submit')}</button>
+           </form>
+           <div className={styles.diagMetaBar}>
+             <span id="diag-safety-note">{t('hero.safetyNote')}</span> · <a href="#methodology">{t('hero.safetyLink')}</a>
+           </div>
+         </section>
+       );
+     }`,
+    { filePath: 'diagnosis-client.tsx' },
+  );
+  expect(
+    tsxI18nReassureRes.some(
+      (f) =>
+        f.rule === 'hero-copy-and-assure-clutter' &&
+        f.severity === 'FAIL' &&
+        /Reassurance\/safety microcopy bar placed right under the hero form\/CTA/.test(f.message),
+    ),
+    'TSX i18n reassurance bar (<span id="diag-safety-note">{t("hero.safetyNote")}</span> · <a href="#methodology">) after <form> FAILs hero-copy-and-assure-clutter',
+    report(tsxI18nReassureRes),
+  );
+
+  const tsxLiteralReassureRes = checkComponent(
+    `export function LiteralReassureHero() {
+       return (
+         <section data-hero>
+           <h1>公開設定を点検</h1>
+           <form>
+             <input name="domain" />
+             <button type="submit">診断する</button>
+           </form>
+           <p>登録不要・受動確認のみ・結果非保存</p>
+         </section>
+       );
+     }`,
+    { filePath: 'LiteralReassureHero.tsx' },
+  );
+  expect(
+    tsxLiteralReassureRes.some((f) => f.rule === 'hero-copy-and-assure-clutter' && f.severity === 'FAIL'),
+    'TSX literal reassurance line beneath hero <form> FAILs hero-copy-and-assure-clutter',
+    report(tsxLiteralReassureRes),
+  );
+
+  const tsxCleanFormHeroRes = checkComponent(
+    `export function CleanDiagnosisHero({ t, err }: any) {
+       return (
+         <section data-hero data-part="H03">
+           <h1>{t('hero.title')}</h1>
+           <form>
+             <input name="domain" />
+             <button type="submit">{t('hero.submit')}</button>
+           </form>
+           {err ? <p role="alert">{err}</p> : null}
+         </section>
+       );
+     }`,
+    { filePath: 'CleanDiagnosisHero.tsx' },
+  );
+  expect(
+    summarize(tsxCleanFormHeroRes).fail === 0 && summarize(tsxCleanFormHeroRes).warn === 0,
+    'TSX hero <form> with clean empty air (and optional role="alert" validation state) PASSes with FAIL 0 / WARN 0',
+    report(tsxCleanFormHeroRes),
+  );
+
+  // 15c. Defensive CYA implementation-excuse prose -> FAIL section-footnote-disclaimer (with /privacy exemption)
+  const htmlCyaRateLimitRes = checkHtml(
+    page({
+      body: `<section data-part="S06">
+        <h2>確認方式</h2>
+        <details>
+          <summary>通信範囲</summary>
+          <p>DNS照会、TLS接続、決められたパスへのGETで確認します。回数制限のため、接続元IPに基づく識別子、対象ドメイン、アクセス時刻をインスタンスのメモリ内で管理します。</p>
+        </details>
+      </section>`,
+    }),
+  );
+  expect(
+    htmlCyaRateLimitRes.some(
+      (f) =>
+        f.rule === 'section-footnote-disclaimer' &&
+        f.severity === 'FAIL' &&
+        /Defensive CYA implementation disclaimer in LP prose/.test(f.message),
+    ),
+    'HTML LP with backend CYA implementation excuse (回数制限のため、接続元IPに基づく識別子…メモリ内で管理 / DNS照会、TLS接続、決められたパスへのGET) FAILs section-footnote-disclaimer',
+    report(htmlCyaRateLimitRes),
+  );
+
+  const tsxCyaExcuseRes = checkComponent(
+    `export function MethodologySection() {
+       return (
+         <section id="methodology">
+           <h2>Methodology</h2>
+           <p>回数制限のため、接続元IPに基づく識別子、対象ドメイン、アクセス時刻をインスタンスのメモリ内で管理します。</p>
+           <p>For rate-limiting, an identifier derived from the source IP is kept in instance memory.</p>
+         </section>
+       );
+     }`,
+    { filePath: 'MethodologySection.tsx' },
+  );
+  expect(
+    tsxCyaExcuseRes.filter((f) => f.rule === 'section-footnote-disclaimer' && f.severity === 'FAIL').length >= 2,
+    'TSX LP with Japanese and English rate-limit memory-map CYA excuses FAILs section-footnote-disclaimer',
+    report(tsxCyaExcuseRes),
+  );
+
+  const htmlPrivacyExemptRes = checkHtml(
+    page({
+      hero: `<section data-hero data-part="H03">
+        <h1><span class="ib">プライバシー</span><span class="ib">ポリシー</span></h1>
+        <div data-ui-preview><p>改定日 2026-12-01</p></div>
+      </section>`,
+      body: `<section data-part="S06">
+        <h2>ログの取り扱い</h2>
+        <details>
+          <summary>診断機能の通信ログ</summary>
+          <p>回数制限のため、接続元IPに基づく識別子、対象ドメイン、アクセス時刻をインスタンスのメモリ内で管理します。</p>
+        </details>
+      </section>`,
+    }),
+  );
+  const tsxPrivacyExemptRes = checkComponent(
+    `export default function PrivacyPolicyPage() {
+       return (
+         <main>
+           <h1>プライバシーポリシー</h1>
+           <p>回数制限のため、接続元IPに基づく識別子、対象ドメイン、アクセス時刻をインスタンスのメモリ内で管理します。</p>
+         </main>
+       );
+     }`,
+    { filePath: 'app/privacy/page.tsx' },
+  );
+  expect(
+    !htmlPrivacyExemptRes.some((f) => f.rule === 'section-footnote-disclaimer') &&
+      summarize(tsxPrivacyExemptRes).fail === 0,
+    'Privacy Policy page (<h1>プライバシーポリシー</h1> / app/privacy/page.tsx) is exempt from CYA section-footnote-disclaimer',
+    `HTML: ${report(htmlPrivacyExemptRes)}\nTSX: ${report(tsxPrivacyExemptRes)}`,
+  );
+
+  // 15d. render-check.mjs catches rendered reassurance microcopy below a hero <form> and spares showcases 01..09
+  const pwProbe15 = spawnSync(
+    process.execPath,
+    ['-e', `import(${JSON.stringify(join(REFS, 'scripts/playwright-loader.mjs'))}).then(m => m.loadChromium()).then(() => process.exit(0)).catch(() => process.exit(3))`],
+    { encoding: 'utf8' },
+  );
+  if (pwProbe15.status !== 0) {
+    skip('render-hero-reassurance-clutter browser check (Playwright not installed on this runner)');
+  } else {
+    const { renderCheck } = await import(RENDER_SCRIPT);
+    const r17Dir = mkdtempSync(join(tmpdir(), 'lh-r17-'));
+    try {
+      const reassureHtmlPath = join(r17Dir, 'hero-reassure.html');
+      writeFileSync(
+        reassureHtmlPath,
+        `<!doctype html>
+        <html lang="ja">
+        <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <meta name="lh-hashtags" content="${OK_TAGS}">
+          <style>
+            /* TOKENS:BEGIN jp-saas-crisp */
+            :root { --lp-bg: #FFFFFF; --lp-ink: #151B3C; --lp-border: #E5E7EB; --brand-accent: #0B5FFF; --lp-font-display: sans-serif; --lp-font-sans: sans-serif; --lp-font-mono: monospace; }
+            /* TOKENS:END */
+            body { margin: 0; background: var(--lp-bg); color: var(--lp-ink); font-family: var(--lp-font-sans); }
+            a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--brand-accent); }
+            .hero { padding: 72px 48px; }
+            form { display: flex; gap: 12px; max-width: 520px; margin-top: 24px; }
+            input { flex: 1; min-height: 48px; padding: 0 14px; border: 1px solid var(--lp-border); }
+            button { min-height: 48px; padding: 0 24px; background: var(--lp-ink); color: var(--lp-bg); border: 0; }
+            .meta { margin-top: 12px; font-size: 13px; }
+          </style>
+        </head>
+        <body>
+          <header data-part="C06"><a href="#top">ZenDiag</a></header>
+          <main id="top">
+            <section class="hero" data-hero data-part="H03">
+              <h1>公開設定の診断</h1>
+              <form action="#methodology">
+                <input type="text" name="domain" aria-label="対象ドメイン" value="example.jp">
+                <button type="submit">診断する</button>
+              </form>
+              <div class="meta"><span>登録不要・受動確認のみ・結果非保存</span> · <a href="#methodology">確認範囲と安全性</a></div>
+            </section>
+            <section id="methodology" data-part="C05" style="padding:48px">
+              <h2>個別診断を相談する</h2>
+              <a href="#top" style="display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:1px solid var(--lp-ink)">相談する</a>
+            </section>
+          </main>
+          <footer data-part="C06"><small>© 2027 ZenDiag</small></footer>
+        </body>
+        </html>`,
+      );
+      const r17Render = await renderCheck(reassureHtmlPath);
+      expect(
+        r17Render.findings.some(
+          (f) =>
+            f.rule === 'render-hero-reassurance-clutter' &&
+            f.severity === 'FAIL' &&
+            /sits beneath the hero form\/CTA/.test(f.message),
+        ),
+        'render-check.mjs FAILs render-hero-reassurance-clutter when reassurance microcopy sits beneath a hero <form>',
+        JSON.stringify(r17Render.findings, null, 2),
+      );
+    } finally {
+      rmSync(r17Dir, { recursive: true, force: true });
+    }
+  }
+
+  // 15e. Documentation & 16-Point Rubric checks (R16-cya-and-coined-copy, backend reviewer non-overlap, copywriting-check.mjs Gate 1)
+  for (const doc of ['references/adversarial-evaluator.md', 'references/adversarial-evaluator.ja.md']) {
+    const text = read(join(SKILL_DIR, doc));
+    expect(
+      text.includes('`R16-cya-and-coined-copy`') &&
+        /copywriting-check\.mjs/.test(text) &&
+        /COPY-<slug>\.md/.test(text) &&
+        /safe-fetch\.ts/.test(text) &&
+        /UpGuard WebScan/.test(text),
+      `${doc} documents R16-cya-and-coined-copy, backend-reviewer non-overlap, copywriting-check.mjs Gate 1 requirement, and empty air under hero forms`,
+    );
+  }
+  for (const doc of ['SKILL.md', 'references/unslop-audit.md', 'references/unslop-audit.ja.md']) {
+    const text = read(join(SKILL_DIR, doc));
+    expect(
+      /copywriting-check\.mjs/.test(text) && /COPY-<slug>\.md/.test(text) && /\/privacy/.test(text),
+      `${doc} enforces Role 2 COPY-<slug>.md + copywriting-check.mjs before Role 3 HTML and routes legal data-handling caveats to /privacy`,
+    );
+  }
+}
+
 console.log(`\nNODE_RESULT ${passed} ${failed} ${skipped}`);

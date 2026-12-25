@@ -1130,6 +1130,33 @@ const AS_OF_NOTE_RE = /[（(]\s*(?:20\d{2}|令和\d+)年(?:\d{1,2}月)?(?:\d{1,2
 const AS_OF_SKIP = (n) => ['details', 'footer', 'time'].includes(n.tag) || isUiPreview(n) || isDemoControls(n);
 // Action button labels stuffed with parenthetical remaining counts: e.g. さらに表示（残り {remaining} 件） / もっと見る (残り64件) / Load more ({count} remaining)
 const ACTION_REMAINING_COUNT_RE = /(?:さらに表示|もっと見る|一覧を見る|すべて表示|続きを読む|読み込む|表示する|Load\s+more|Show\s+more|View\s+more|See\s+more)\s*[（(][^）)]*(?:残り|あと|全\s*(?:\d+|\$?\{[^}]+\})|(?:\d+|\$?\{[^}]+\})\s*件|remaining\b|left\b|items\b)[^）)]*[）)]/i;
+// Defensive CYA ("Cover-Your-Ass") backend implementation / rate-limit memory-map excuses leaked into LP copy
+const CYA_EXCUSE_RES = [
+  /(?:回数制限|レート制限|レートリミット|悪用防止|乱用防止)のため[^\n。]{0,90}(?:接続元\s*IP|IP\s*アドレス|識別子|メモリ内|インスタンス|保持|管理|記録)/i,
+  /(?:DNS\s*照会|TLS\s*接続)[、・,\s]+[^\n。]{0,60}(?:決められたパスへの\s*GET|HTTP\s*(?:GET|HEAD)\s*リクエストのみ)/i,
+  /for\s+rate[- ]limiting[^\n.]{0,100}(?:source\s+IP|identifier|in[- ]memory|instance\s+memory)/i,
+];
+const LEGAL_POLICY_HEADING_RE = /プライバシーポリシー|個人情報保護方針|利用規約|サービス利用規約|Privacy\s+Policy|Terms\s+of\s+(?:Service|Use)\b/i;
+const LEGAL_POLICY_PATH_RE = /(?:^|[\\/])(?:privacy(?:-policy)?|terms(?:-of-(?:service|use))?|legal)(?:[\\/]|[-_.]|$)/i;
+const CYA_EXCUSE_MESSAGE =
+  'Defensive CYA implementation disclaimer in LP prose; delete the over-claim that needed defending (move data-handling specifics to /privacy if legally required)';
+function findCyaExcuse(text) {
+  const sq = squash(text || '');
+  if (!sq) return null;
+  for (const re of CYA_EXCUSE_RES) {
+    const hit = re.exec(sq);
+    if (hit) return hit[0];
+  }
+  return null;
+}
+function isLegalPolicyHtml(m) {
+  return m.all.some((el) => {
+    if (insideDemo(el) || closest(el, isUiPreview)) return false;
+    if (el.tag === 'h1' || el.tag === 'title') return LEGAL_POLICY_HEADING_RE.test(squash(textOf(el)));
+    if (el.tag === 'main') return LEGAL_POLICY_HEADING_RE.test(el.attrs['aria-label'] || '');
+    return false;
+  });
+}
 function checkFootnotes(m) {
   let memo = false;
   for (const node of visibleTexts(m)) {
@@ -1192,6 +1219,22 @@ function checkFootnotes(m) {
       if (rc) {
         report('section-footnote-disclaimer', el.line, 'Button label stuffs a parenthetical remaining count; keep the button to the plain action ("さらに表示") and show counts only once in the list header', rc[0]);
       }
+    }
+  }
+  if (!m.opts.catalog && !isLegalPolicyHtml(m)) {
+    const isCyaSkipped = (n) => ['code', 'pre', 'script', 'style', 'template', 'head', 'title'].includes(n.tag)
+      || isUiPreview(n) || isDemoControls(n);
+    const cyaTextOf = (el) => squash(textWithout(el, isCyaSkipped));
+    for (const el of m.all) {
+      if (['#root', 'html', 'head', 'body', 'script', 'style', 'template', 'title'].includes(el.tag)) continue;
+      if (closest(el, isCyaSkipped)) continue;
+      const hit = findCyaExcuse(cyaTextOf(el));
+      if (!hit) continue;
+      const childAlsoMatches = elementChildren(el).some(
+        (ch) => !closest(ch, isCyaSkipped) && Boolean(findCyaExcuse(cyaTextOf(ch))),
+      );
+      if (childAlsoMatches) continue;
+      report('section-footnote-disclaimer', el.line, CYA_EXCUSE_MESSAGE, hit);
     }
   }
 }
@@ -1471,6 +1514,13 @@ const HERO_GPS_RE = /\b\d{1,2}\.\d+\s*°?\s*[NS]\s*[/,]\s*\d{2,3}\.\d+\s*°?\s*[
 const HERO_P_MAX_CHARS = 45;
 const HASH_ANCHOR_HREF_RE = /^#[A-Za-z0-9][\w-]*$/;
 const FAKE_OPENING_RANGE_RE = /^01\s*(?:[—–―-]|\/)\s*0[2-9]$/;
+const HERO_REASSURE_RE = /登録不要|アカウント不要|クレカ不要|クレジットカード不要|カード登録不要|カード不要|結果非保存|データ非保存|保存しません|保存されません|受動確認のみ|非侵襲|最短\s*\d+\s*(?:秒|分)で|営業電話なし|いつでも解約|縛りなし|確認範囲と安全性|安全性(?:について|はこちら)|no\s+credit\s+card|no\s+sign[- ]?up|no\s+registration|not\s+stored|passive[- ]only|cancel\s+anytime/gi;
+const HERO_I18N_REASSURE_RE = /(?:safety[-_.]?(?:note|link|bar)|hero[-_.]?assure|reassur|trust[-_.]?(?:note|bar|strip)|no[-_.]?(?:credit[-_.]?)?card|disclaimer)/i;
+const HERO_REASSURE_MESSAGE =
+  'Reassurance/disclaimer microcopy strip under hero form or CTA; delete it and leave clean empty air beneath the primary input/button';
+const HERO_I18N_REASSURE_MESSAGE =
+  'Reassurance/safety microcopy bar placed right under the hero form/CTA; delete it and leave clean empty air beneath the input/button';
+const countHeroReassureMatches = (s) => [...(s || '').matchAll(HERO_REASSURE_RE)].length;
 const heroHidden = (n) => isAriaHidden(n) || hasClass(n, 'sr-only') || isDemoControls(n)
   || ((n.tag === 'title' || n.tag === 'desc') && !!closest(n.parent, (p) => p.tag === 'svg'));
 const isHeroCta = (el) => !('data-video-toggle' in el.attrs)
@@ -1573,6 +1623,32 @@ function checkOneHero(m, hero) {
       const text = squash(textWithout(el, hidden));
       if (periodCount(text) >= 2 || charCount(text) > HERO_P_MAX_CHARS) {
         report('hero-copy-and-assure-clutter', el.line, `Hero paragraph of ${charCount(text)} chars with ${periodCount(text)} 。${label}; keep one line of ${HERO_P_MAX_CHARS} chars or fewer with at most one 。`, text);
+      }
+    }
+  }
+  if (!m.opts.catalog) {
+    const isHeroActionAnchor = (n) => !closest(n, isUiPreview)
+      && (n.tag === 'form' || isHeroCta(n) || (n.tag === 'input' && /^(submit|button)$/i.test(n.attrs.type || '')));
+    const heroActions = nodes.filter(isHeroActionAnchor);
+    const reportedReassure = new Set();
+    for (let idx = 0; idx < nodes.length; idx++) {
+      const el = nodes[idx];
+      if (!['p', 'div', 'span', 'small'].includes(el.tag)) continue;
+      if (closest(el, isUiPreview) || isStateLine(el) || closest(el, isStateLine)) continue;
+      if (closest(el, (n) => ['h1', 'h2', 'button', 'label'].includes(n.tag) || isHeroCta(n))) continue;
+      if (closest(el.parent, (p) => reportedReassure.has(p))) continue;
+      if ([...walk(el)].some((n) => n !== el && n.type === 'element' && (n.tag === 'h1' || heroActions.includes(n)))) {
+        continue;
+      }
+      const afterFormOrCta = heroActions.some((act) => nodes.indexOf(act) < idx && !closest(el, (anc) => anc === act));
+      const reassureTxt = squash(textWithout(el, (n) => hidden(n) || isUiPreview(n)));
+      const hits = countHeroReassureMatches(reassureTxt);
+      if (hits === 0) continue;
+      const hasSepOrHashLink = /[·・|／/]/.test(reassureTxt)
+        || [...walk(el)].some((n) => n.type === 'element' && n.tag === 'a' && /^#/.test((n.attrs.href || '').trim()));
+      if (hits >= 2 || afterFormOrCta || hasSepOrHashLink) {
+        reportedReassure.add(el);
+        report('hero-copy-and-assure-clutter', el.line, HERO_REASSURE_MESSAGE, reassureTxt);
       }
     }
   }
@@ -2350,6 +2426,7 @@ export const RENDER_RULE_IDS = [
   'render-focus-visible-missing',
   'render-mobile-tap-target',
   'render-duplicate-adjacent-copy',
+  'render-hero-reassurance-clutter',
 ];
 
 const COMPONENT_EXTS = new Set(['.tsx', '.jsx', '.astro', '.vue']);
@@ -3566,6 +3643,147 @@ export function checkComponent(source, { filePath = '<component>', partialPrevie
     }
   }
 
+  // Single-line hero reassurance / safety micro-trust clutter in JSX ([data-hero] or opening <h1> <section>)
+  const jsxHeroScopes = all.filter(
+    (el) =>
+      !insideDemo(el) &&
+      (('data-hero' in el.attrs && !closest(el.parent, (p) => 'data-hero' in p.attrs)) ||
+        (el.tag === 'section' &&
+          !closest(el.parent, (p) => 'data-hero' in p.attrs) &&
+          [...walk(el)].some(
+            (n) =>
+              n.type === 'element' &&
+              n.tag === 'h1' &&
+              !insideDemo(n) &&
+              !closest(
+                n,
+                (a) =>
+                  a !== el &&
+                  (['header', 'aside'].includes(a.tag) || a.rawTag === 'Header' || a.rawTag === 'Aside' || isUiPreview(a)),
+              ),
+          ))),
+  );
+  const jsxLiteralTextOf = (node, skip = () => false) => {
+    if (node.type === 'text') return node.text;
+    if (node.type === 'expr') return extractStringLiteralsFromExpr(node.raw || '');
+    if (node.type !== 'element' || ['script', 'style', 'template', 'noscript'].includes(node.tag) || skip(node)) {
+      return '';
+    }
+    return node.children.map((c) => jsxLiteralTextOf(c, skip)).join(' ');
+  };
+  for (const heroScope of jsxHeroScopes) {
+    const isExcludedHeroAnc = (n) =>
+      n !== heroScope &&
+      (['header', 'nav', 'aside'].includes(n.tag) ||
+        ['Header', 'Nav', 'Aside'].includes(n.rawTag) ||
+        isDemoControls(n) ||
+        isUiPreview(n));
+    const formsInHero = [...walk(heroScope)].filter(
+      (n) => n.type === 'element' && !closest(n, isExcludedHeroAnc) && (n.tag === 'form' || n.rawTag === 'Form'),
+    );
+    const ctasInHero = [...walk(heroScope)].filter(
+      (n) =>
+        n.type === 'element' &&
+        !closest(n, isExcludedHeroAnc) &&
+        !('data-video-toggle' in n.attrs) &&
+        !isInteractiveTabNode(n) &&
+        (n.tag === 'button' ||
+          n.rawTag === 'Button' ||
+          (n.tag === 'input' && /^(submit|button)$/i.test(n.attrs.type || '')) ||
+          ((n.tag === 'a' || n.rawTag === 'Link') &&
+            (CTA_CLASS_RE.test(n.attrs.class || '') ||
+              /\b(?:styles|classes|css)\.\w*(?:btn|cta|button|action|primary|capsule)\b/i.test(n.rawAttrs || '')))),
+    );
+    const reportedHeroReassure = new Set();
+    for (const el of walk(heroScope)) {
+      if (el.type !== 'element' || el === heroScope) continue;
+      if (!['p', 'div', 'span', 'small', 'ul'].includes(el.tag)) continue;
+      if (closest(el, isExcludedHeroAnc) || isStateLine(el) || closest(el, isStateLine)) continue;
+      if (
+        closest(
+          el,
+          (n) => ['h1', 'h2', 'button', 'label'].includes(n.tag) || n.rawTag === 'Button' || ctasInHero.includes(n),
+        )
+      ) {
+        continue;
+      }
+      if (closest(el.parent, (p) => reportedHeroReassure.has(p))) continue;
+      if (
+        [...walk(el)].some(
+          (n) =>
+            n !== el &&
+            n.type === 'element' &&
+            (n.tag === 'h1' || formsInHero.includes(n) || ctasInHero.includes(n)),
+        )
+      ) {
+        continue;
+      }
+
+      const isAfterFormOrCta =
+        formsInHero.some((f) => el.startOffset >= f.endOffset) ||
+        ctasInHero.some((c) => el.startOffset >= c.endOffset && !closest(c, (anc) => anc === el));
+      const litTxt = squash(jsxLiteralTextOf(el, (n) => n !== el && (n.tag === 'svg' || isExcludedHeroAnc(n))));
+      const hits = countHeroReassureMatches(litTxt);
+      const hasSepOrHashLink =
+        /[·・|／/]/.test(litTxt) ||
+        [...walk(el)].some(
+          (n) =>
+            n.type === 'element' &&
+            (n.tag === 'a' || n.rawTag === 'Link') &&
+            (/^#/.test((n.attrs.href || '').trim()) || /\bhref\s*=\s*\{?\s*['"`]#/.test(n.rawAttrs || '')),
+        );
+      if (hits >= 2 || (hits >= 1 && (isAfterFormOrCta || hasSepOrHashLink))) {
+        reportedHeroReassure.add(el);
+        push(
+          'hero-copy-and-assure-clutter',
+          el.line,
+          HERO_REASSURE_MESSAGE,
+          litTxt || `<${el.rawTag || el.tag}>`,
+          'FAIL',
+        );
+        continue;
+      }
+
+      if (isAfterFormOrCta) {
+        const wrapsMajorContent = [...walk(el)].some(
+          (n) =>
+            n !== el &&
+            n.type === 'element' &&
+            (['section', 'article', 'table', 'dl', 'figure', 'img', 'video', 'canvas'].includes(n.tag) ||
+              n.rawTag === 'Image'),
+        );
+        if (wrapsMajorContent) continue;
+        let i18nHit = null;
+        for (const n of walk(el)) {
+          if (n.type === 'element') {
+            const probe = [n.attrs.id, n.attrs.class, n.rawAttrs].filter(Boolean).join(' ');
+            const m = HERO_I18N_REASSURE_RE.exec(probe);
+            if (m) {
+              i18nHit = m[0];
+              break;
+            }
+          } else if (n.type === 'expr' && n.raw) {
+            const m = HERO_I18N_REASSURE_RE.exec(n.raw);
+            if (m) {
+              i18nHit = m[0];
+              break;
+            }
+          }
+        }
+        if (i18nHit) {
+          reportedHeroReassure.add(el);
+          push(
+            'hero-copy-and-assure-clutter',
+            el.line,
+            HERO_I18N_REASSURE_MESSAGE,
+            squash(jsxTextWithExprs(el, (x) => x !== el && x.tag === 'svg')) || i18nHit,
+            'FAIL',
+          );
+        }
+      }
+    }
+  }
+
   // Cross-section JSX expression / caption title echo between consecutive top-level <section>s
   const jsxTopSections = all.filter(
     (el) => el.tag === 'section' && !insideDemo(el) && !closest(el.parent, (n) => n.tag === 'section'),
@@ -3826,6 +4044,40 @@ export function checkComponent(source, { filePath = '<component>', partialPrevie
         if (hm) {
           push('ungrounded-hype-statistic', node.line, `Superlative hype statistic 「${hm[0]}」; replace with a concrete measured figure`, node.text, 'FAIL');
         }
+      }
+    }
+  }
+
+  // Defensive CYA implementation-excuse prose in JSX elements and component helper constants (exempting legal policy pages)
+  const isLegalPolicyComponent =
+    LEGAL_POLICY_PATH_RE.test(filePath) ||
+    all.some((n) => {
+      if (insideDemo(n) || closest(n, isUiPreview)) return false;
+      if (n.tag === 'h1' || n.tag === 'title') return LEGAL_POLICY_HEADING_RE.test(jsxGetText(n));
+      if (n.tag === 'main') return LEGAL_POLICY_HEADING_RE.test(n.attrs['aria-label'] || '');
+      return false;
+    });
+  if (!isLegalPolicyComponent) {
+    const isJsxCyaSkipped = (n) =>
+      ['code', 'pre', 'script', 'style', 'template'].includes(n.tag) || isUiPreview(n) || isDemoControls(n);
+    const jsxCyaText = (el) => squash(jsxLiteralTextOf(el, isJsxCyaSkipped));
+    const reportedCyaRanges = [];
+    for (const el of all) {
+      if (closest(el, isJsxCyaSkipped)) continue;
+      const hit = findCyaExcuse(jsxCyaText(el));
+      if (!hit) continue;
+      const childAlsoMatches = elementChildren(el).some(
+        (ch) => ch.tag !== '#fragment' && !closest(ch, isJsxCyaSkipped) && Boolean(findCyaExcuse(jsxCyaText(ch))),
+      );
+      if (childAlsoMatches) continue;
+      reportedCyaRanges.push([el.startOffset, el.endOffset]);
+      push('section-footnote-disclaimer', el.line, CYA_EXCUSE_MESSAGE, hit, 'FAIL');
+    }
+    for (const { init, offset } of extractJsVarInitializers(blanked)) {
+      if (reportedCyaRanges.some(([s, e]) => offset >= s && offset <= e)) continue;
+      const hit = findCyaExcuse(extractStringLiteralsFromExpr(init));
+      if (hit) {
+        push('section-footnote-disclaimer', lineOf(offset), CYA_EXCUSE_MESSAGE, hit, 'FAIL');
       }
     }
   }

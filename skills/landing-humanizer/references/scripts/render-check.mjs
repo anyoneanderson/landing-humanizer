@@ -24,6 +24,7 @@ export const RENDER_RULES = [
   'render-focus-visible-missing',
   'render-mobile-tap-target',
   'render-duplicate-adjacent-copy',
+  'render-hero-reassurance-clutter',
 ];
 
 const USAGE = `Usage: node render-check.mjs <html-file-or-url> [--settle-ms <ms>] [--contact-sheet <out.png>] [--slices-dir <dir>] [--motion-strip <out.png>] [--json] [--allow <rule-id[,rule-id...]>]
@@ -637,6 +638,64 @@ async function inspectViewportDom(page, viewportLabel) {
               severity: 'FAIL',
               viewport: vpLabel,
               message: `Opening <h1> section displays decorative range counter "${txt}" with no interactive carousel; strip leftover catalog counter chrome`,
+            });
+            break;
+          }
+        }
+      }
+
+      // (iii) Single-line reassurance / disclaimer microcopy strip beneath hero <form> or CTA
+      const heroScope =
+        [...document.querySelectorAll('[data-hero]')].find(
+          (el) => !insideDemo(el) && !el.hasAttribute('data-ui-preview'),
+        ) || openingSec;
+      if (heroScope) {
+        const heroReassureRe =
+          /登録不要|アカウント不要|クレカ不要|クレジットカード不要|カード登録不要|カード不要|結果非保存|データ非保存|保存しません|保存されません|受動確認のみ|非侵襲|最短\s*\d+\s*(?:秒|分)で|営業電話なし|いつでも解約|縛りなし|確認範囲と安全性|安全性(?:について|はこちら)|no\s+credit\s+card|no\s+sign[- ]?up|no\s+registration|not\s+stored|passive[- ]only|cancel\s+anytime/i;
+        const heroActionEls = [
+          ...heroScope.querySelectorAll(
+            'form, button:not([data-video-toggle]):not([role="tab"]):not([aria-pressed]), input[type="submit"], input[type="button"], a[class*="btn"], a[class*="cta"], a[class*="button"], a[class*="capsule"], a[class*="primary"]',
+          ),
+        ].filter((el) => {
+          if (
+            insideDemo(el) ||
+            el.closest('header, nav, footer, aside, dialog, [data-ui-preview], [aria-hidden="true"]')
+          ) {
+            return false;
+          }
+          const r = el.getBoundingClientRect();
+          return isVisible(el, r);
+        });
+        if (heroActionEls.length > 0) {
+          const formEls = heroActionEls.filter((el) => el.tagName === 'FORM');
+          const anchorSet = formEls.length > 0 ? formEls : heroActionEls;
+          const actionBottom = Math.min(...anchorSet.map((el) => el.getBoundingClientRect().bottom));
+          for (const cand of heroScope.querySelectorAll('p, div, span, small, ul, li')) {
+            if (
+              insideDemo(cand) ||
+              cand.closest(
+                'header, nav, footer, aside, dialog, [data-ui-preview], [aria-hidden="true"], h1, h2, h3, h4, h5, h6, button, label',
+              )
+            ) {
+              continue;
+            }
+            if (['status', 'alert', 'log'].includes(cand.getAttribute('role') || '') || cand.hasAttribute('aria-live')) {
+              continue;
+            }
+            if (heroActionEls.some((act) => act !== cand && act.tagName !== 'FORM' && act.contains(cand))) {
+              continue;
+            }
+            if (cand.querySelector('h1, h2, form, input, select, textarea, button')) continue;
+            const cRect = cand.getBoundingClientRect();
+            if (!isVisible(cand, cRect)) continue;
+            if (cRect.top < actionBottom - 4 || cRect.height > 100) continue;
+            const txt = normCopy(cand.innerText || cand.textContent);
+            if (!txt || !heroReassureRe.test(txt)) continue;
+            out.push({
+              rule: 'render-hero-reassurance-clutter',
+              severity: 'FAIL',
+              viewport: vpLabel,
+              message: `Reassurance/disclaimer microcopy "${txt.slice(0, 96)}" sits beneath the hero form/CTA; delete it and leave clean empty air below the input/button`,
             });
             break;
           }
